@@ -1,0 +1,1137 @@
+% =====================================================================
+%  FULL USER MANUAL — LaTeX TEMPLATE
+%  Course : Electronic Product Development (Sessional) — Lab
+%  Follows: IEC/IEEE 82079-1 (preparation of instructions for use),
+%           ISO/IEC/IEEE 26514 (information for users),
+%           ANSI Z535.6 / ISO 3864 signal words (DANGER / WARNING /
+%           CAUTION / NOTICE), ISO 7010 and IEC 60417 / ISO 7000 symbols,
+%           IEC 62368-1 (instructional safeguards), IEC 60529 (IP code).
+%
+%  HOW TO USE
+%  1. Edit the DOCUMENT FIELDS below, then replace every <ANGLE> text.
+%  2. Write for the user, not the designer: short sentences, verb-first
+%     instructions, one action per numbered step, units on every value.
+%  3. Every statement must be verified on the real product (the Test
+%     Report TC-10 checks manual vs. product).
+%  4. Replace the TikZ sketches by your product drawings/photos
+%     (\includegraphics) — keep the callout numbering convention.
+%  5. Compile: pdflatex; makeindex; pdflatex; pdflatex.
+% =====================================================================
+\documentclass[11pt,a4paper,oneside]{report}
+\usepackage[a4paper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable,tabularx,multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{lastpage}
+\usepackage{makeidx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc,fit}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{qrcode}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeindex
+
+\definecolor{NavyBlue}{RGB}{31,56,100}
+\definecolor{LightBlue}{RGB}{220,230,241}
+\definecolor{WarnYellow}{RGB}{255,204,0}
+\newcommand{\ph}[1]{\textless #1\textgreater}
+\newcommand{\hdr}[1]{\cellcolor{LightBlue}\textbf{#1}}
+\newcommand{\menu}[1]{\textsf{\textbf{#1}}}
+\newcommand{\ui}[1]{\textsf{#1}}
+
+% ---------- DOCUMENT FIELDS ----------
+\newcommand{\ProductName}{\ph{Product Name}}
+\newcommand{\ModelNo}{\ph{Model No.}}
+\newcommand{\InstituteName}{\ph{Institute / University}}
+\newcommand{\DeptName}{\ph{Department}}
+\newcommand{\DocNo}{EPD/UM/\ph{Batch-Year : 2024-28}/\ph{Group-No : 3}}
+\newcommand{\DocRev}{1.0}
+\newcommand{\FWVer}{\ph{x.y.z}}
+\newcommand{\SupportMail}{\ph{support@example.edu}}
+
+% ---------- CHAPTER / HEADER STYLE ----------
+\titleformat{\chapter}[display]{\bfseries\Huge\color{NavyBlue}\sffamily}{\filleft\Large\chaptertitlename\ \thechapter}{8pt}{\titlerule[1.2pt]\vspace{6pt}}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\titleformat{\section}{\Large\bfseries\color{NavyBlue}\sffamily}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{NavyBlue}\sffamily}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily \ProductName\ User Manual}
+\fancyhead[R]{\small\sffamily \DocNo\ Rev \DocRev}
+\fancyfoot[C]{\small\sffamily Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily Page \thepage\ of \pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- SYMBOLS ----------
+\newcommand{\warnsym}[1][0.55cm]{\begin{tikzpicture}[baseline=-0.1ex]
+ \fill[WarnYellow,draw=black,line width=0.6pt,rounded corners=1pt] (0,0)--(#1,0)--(#1/2,#1*0.87)--cycle;
+ \node[font=\bfseries\scriptsize] at (#1/2,#1*0.3) {!};\end{tikzpicture}}
+\newcommand{\elecsym}[1][0.55cm]{\begin{tikzpicture}[baseline=-0.1ex]
+ \fill[WarnYellow,draw=black,line width=0.6pt,rounded corners=1pt] (0,0)--(#1,0)--(#1/2,#1*0.87)--cycle;
+ \fill[black] (#1*0.55,#1*0.68)--(#1*0.33,#1*0.34)--(#1*0.48,#1*0.34)--(#1*0.40,#1*0.12)--(#1*0.68,#1*0.45)--(#1*0.52,#1*0.45)--cycle;
+ \end{tikzpicture}}
+\newcommand{\hotsym}[1][0.55cm]{\begin{tikzpicture}[baseline=-0.1ex]
+ \fill[WarnYellow,draw=black,line width=0.6pt,rounded corners=1pt] (0,0)--(#1,0)--(#1/2,#1*0.87)--cycle;
+ \foreach \x in {0.34,0.5,0.66}{\draw[line width=0.5pt] (#1*\x,#1*0.15) .. controls (#1*\x+0.04,#1*0.3) and (#1*\x-0.04,#1*0.4) .. (#1*\x,#1*0.55);}
+ \end{tikzpicture}}
+\newcommand{\mandsym}[1][0.5cm]{\begin{tikzpicture}[baseline=-0.5ex]
+ \fill[blue!70!black] (0,0) circle (#1/2);\node[white,font=\bfseries\small] at (0,0) {i};\end{tikzpicture}}
+\newcommand{\prohibsym}[1][0.5cm]{\begin{tikzpicture}[baseline=-0.5ex]
+ \draw[red!80!black,line width=1.4pt,fill=white] (0,0) circle (#1/2);\draw[red!80!black,line width=1.4pt] (-#1*0.35,#1*0.35)--(#1*0.35,-#1*0.35);\end{tikzpicture}}
+\newcommand{\weeesym}[1][0.5cm]{\begin{tikzpicture}[baseline=0pt,scale=#1/0.5cm]
+ \draw[line width=0.6pt] (0.1,0.05) rectangle (0.4,0.32);\draw[line width=0.6pt] (0.05,0.32)--(0.45,0.32);
+ \draw[line width=0.6pt] (0.2,0.32) arc(180:0:0.05);
+ \draw[line width=0.8pt,red] (0,0)--(0.5,0.5);\draw[line width=0.8pt,red] (0,0.5)--(0.5,0);
+ \fill (0,-0.12) rectangle (0.5,-0.04);\end{tikzpicture}}
+\newcommand{\callout}[1]{\tikz[baseline=-0.6ex]\node[circle,draw=NavyBlue,fill=white,text=NavyBlue,inner sep=1pt,font=\bfseries\scriptsize]{#1};}
+\newcommand{\led}[1]{\tikz[baseline=-0.5ex]\fill[#1,draw=black!60,line width=0.3pt] (0,0) circle (0.11cm);}
+
+% ---------- SIGNAL-WORD BOXES (ANSI Z535.6 / ISO 3864) ----------
+\newtcolorbox{danger}{enhanced,colback=red!6,colframe=red!75!black,boxrule=1pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\elecsym\ \ DANGER},fonttitle=\bfseries\sffamily,coltitle=white,colbacktitle=red!75!black}
+\newtcolorbox{warning}{enhanced,colback=orange!8,colframe=orange!85!black,boxrule=1pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\warnsym\ \ WARNING},fonttitle=\bfseries\sffamily,coltitle=black,colbacktitle=orange!85!black}
+\newtcolorbox{caution}{enhanced,colback=yellow!10,colframe=yellow!60!black,boxrule=1pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={\warnsym\ \ CAUTION},fonttitle=\bfseries\sffamily,coltitle=black,colbacktitle=WarnYellow}
+\newtcolorbox{notice}{enhanced,colback=blue!5,colframe=blue!60!black,boxrule=1pt,arc=2pt,left=4pt,right=4pt,top=3pt,bottom=3pt,
+  title={NOTICE},fonttitle=\bfseries\sffamily,coltitle=white,colbacktitle=blue!60!black}
+\newtcolorbox{tip}{enhanced,colback=green!5,colframe=green!45!black,boxrule=0.8pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  title={\mandsym[0.38cm]\ \ TIP},fonttitle=\bfseries\sffamily,coltitle=white,colbacktitle=green!45!black}
+  
+
+\begin{document}
+\pagenumbering{roman}
+
+% =====================================================================
+%  TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\sffamily\begin{center}
+{\large \\Kalinga Institute of Industrial Technology, Bhubaneshwar\ \newline Electronics and Telecommunication}\\[1.2cm]
+\begin{tikzpicture}[scale=1.1]
+ \draw[fill=black!8,draw=black!70,line width=1pt,rounded corners=10pt] (0,0) rectangle (6,3.6);
+ \draw[fill=cyan!12,draw=black!70,rounded corners=3pt] (0.5,1.3) rectangle (3.4,3.1);
+\node at (1.95,2.2) {
+    \includegraphics[width=10cm,height=2.5cm,keepaspectratio]{product_final1.jpeg
+}
+};
+  \fill[green!60!black] (4.3,2.8) circle (0.17);\fill[orange] (4.85,2.8) circle (0.17);\fill[red!80!black] (5.4,2.8) circle (0.17);
+ \draw[fill=white,line width=1pt] (4.85,1.7) circle (0.42);
+\end{tikzpicture}\\[1cm]
+{SurakshaNet : Smart Crowd Monitoring System}\\[0.3cm]
+{\Large Model 1\1}\\[0.8cm]
+\rule{0.7\linewidth}{0.8pt}\\[0.5cm]
+{\Huge\bfseries USER MANUAL}\\[0.4cm]
+{\large Installation \textbullet\ Operation \textbullet\ Maintenance \textbullet\ Disposal}\\[0.5cm]
+\rule{0.7\linewidth}{0.8pt}
+\vfill
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rl}
+Document no.: & \DocNo \\ Revision: & \DocRev\\ Applies to firmware: &\ version 1.0.0 \\ Date of issue: & 07-11-2026\\
+\end{tabular}\\[0.6cm]
+{\small\warnsym\ \ \textbf{Read this manual, especially Chapter~\ref{ch:safety}, before using the product. Keep it for future reference.}}
+\end{center}
+\end{titlepage}
+
+% =====================================================================
+%  NOTICES, REVISION HISTORY
+% =====================================================================
+\chapter*{Notices and Document Information}
+\addcontentsline{toc}{chapter}{Notices and Document Information}
+\section*{Copyright and Disclaimer}
+© 2026 Kalinga Institute of Industrial Technology. All rights reserved.
+
+No part of this document may be reproduced, stored, or transmitted in any form without prior written permission from the institute or university, except for academic and educational purposes as permitted by institutional guidelines.
+
+The information contained in this document is subject to change without prior notice as the project design, software implementation, and testing are updated.
+
+Trademarks: ESP32 and ESP32-CAM are trademarks of Espressif Systems. Edge Impulse is a trademark of Edge Impulse, Inc. Python is a trademark of the Python Software Foundation. OpenCV is a trademark of OpenCV (Open Source Computer Vision Library). MobileNetV2 and other referenced technologies belong to their respective owners.
+
+This product was developed as a course project for Electronic Product Development (Sessional). It is an educational prototype designed to monitor crowd levels using an ESP32-CAM, image processing, and a machine learning classification model trained using the ShanghaiTech Crowd Counting Dataset (Part B).
+
+The system classifies captured images into three categories: Low, Moderate, and High. Model inference is performed on a connected laptop using the exported Edge Impulse model, and the predictions are displayed through a Flask-based dashboard.
+
+This prototype is intended for demonstration, experimentation, and academic evaluation only. Its predictions may not always be accurate, and it has not been validated for real-world public safety, emergency response, or critical crowd-control applications. Continuous internet connectivity is not required for local inference, but Wi-Fi communication between the camera and laptop is required.
+
+\section*{Revision History}
+\begin{table}[H]\centering\small
+\begin{tabular}{|c|c|p{0.45\linewidth}|p{0.18\linewidth}|}\hline
+\hdr{Rev.} & \hdr{Date} & \hdr{Change} & \hdr{Applies to firmware}\\ \hline
+0.1 & 18-08-2026 & Initial documentation draft & Prototype\\ \hline
+0.2 & 31-08-2026 & Updated system design and implementation details & Prototype\\ \hline
+1.0 & 07-11-2026 & Final documentation released with the project & Firmware version\\ \hline
+\end{tabular}
+\end{table}
+
+\section*{Related Documents}
+\begin{table}[H]\centering\small
+\begin{tabular}{|l|l|}\hline
+\hdr{Document} & \hdr{Number}\\ \hline
+Quick Start Guide (one page) & EPD/QSG/\ph{Batch-2024-2028 }/\ph{Group-No : 3}\\ \hline
+Product Design Report & EPD/PDR/\ph{Batch-2024-2028}/\ph{Group-No : 3}\\ \hline
+Product Test Report & EPD/PTR/\ph{Batch-2024-2028}/\ph{Group-No : 3}\\ \hline
+User Manual & EPD/UM/\ph{Batch-2024-2028}/\ph{Group-No : 3}\\ \hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\chapter*{About This Manual}
+\addcontentsline{toc}{chapter}{About This Manual}
+
+\section*{Who Should Read It}
+
+This manual is intended for students, project evaluators, laboratory technicians, and users interested in operating and understanding the Smart Crowd Monitoring and Early Alert System. It provides instructions for setting up the hardware, operating the monitoring system, viewing crowd predictions, and understanding the alert mechanism.
+
+Basic knowledge of computers and Wi-Fi connectivity is helpful. No advanced electronics or programming knowledge is required for normal operation. Sections involving hardware connections, software configuration, and troubleshooting may require basic technical knowledge.
+
+```latex
+\section*{How the Manual Is Organised}
+
+This manual is divided into eight chapters, each covering a specific aspect of the Smart Crowd Monitoring and Early Alert System.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Chapter} & \hdr{Use it when you want to \ldots}\\ \hline
+1~Safety Information & \ldots learn about safety precautions while handling and operating the system.\\ \hline
+2~Product Overview & \ldots understand the system, its components, features, and specifications.\\ \hline
+3~Installation and Setup & \ldots connect the ESP32-CAM, ESP32-WROOM, and RGB LED, and configure the required software.\\ \hline
+4~Operation & \ldots start the camera, run the Edge Impulse model, monitor crowd levels, and view dashboard results.\\ \hline
+5~Maintenance & \ldots learn about hardware care, software maintenance, and system updates.\\ \hline
+6~Troubleshooting & \ldots identify and resolve common camera, Wi-Fi, model execution, and dashboard issues.\\ \hline
+7~Disposal and Environment & \ldots understand the proper handling and disposal of electronic components.\\ \hline
+8~Warranty, Support, Compliance & \ldots understand the prototype limitations, support information, and applicable compliance requirements.\\ \hline
+\end{tabularx}
+\end{table}
+
+\section*{Conventions Used}
+
+The following symbols and text conventions are used throughout this manual to highlight important information, safety instructions, and operating procedures.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{|c|l|X|}\hline
+\hdr{Symbol} & \hdr{Signal word} & \hdr{Meaning}\\ \hline
+\elecsym & \textbf{DANGER} & Indicates an immediate hazard that will cause death or serious injury if not avoided.\\ \hline
+\warnsym & \textbf{WARNING} & Indicates a potential hazard that could cause death, serious injury, or significant damage if not avoided.\\ \hline
+\warnsym & \textbf{CAUTION} & Indicates a hazard that could cause minor or moderate injury if not avoided.\\ \hline
+--- & \textbf{NOTICE} & Indicates information important for preventing damage to the hardware, software, or stored data.\\ \hline
+\mandsym & \textbf{TIP / NOTE} & Provides additional information, useful suggestions, or recommendations for operating the system effectively.\\ \hline
+\ui{Dashboard} & Interface text & Identifies dashboard labels, buttons, menu items, and other software interface elements.\\ \hline
+1., 2., 3. & Numbered steps & Indicates a sequence of instructions that should be followed in the given order.\\ \hline
+\callout{1} & Callout number & Identifies a numbered component or connection in a figure or diagram.\\ \hline
+\end{tabularx}
+\end{table}
+% =====================================================================
+```latex
+\chapter{Safety Information}\label{ch:safety}
+\index{safety}
+
+\section{Intended Use}
+
+The Smart Crowd Monitoring and Early Alert System is an educational prototype intended for monitoring crowd levels in indoor environments. It uses an ESP32-CAM equipped with an OV5640 camera module to capture images, which are processed by a machine learning model running on a connected laptop. The system classifies crowd levels into three categories: Low, Moderate, and High, and displays the predictions through a Flask-based web dashboard.
+
+The product is intended for students, laboratory users, project evaluators, and individuals interested in crowd monitoring and machine learning applications. It is designed for academic demonstrations, experimentation, and educational purposes.
+
+Use the product only as described in this manual.
+
+\begin{warning}
+Do not use this prototype as the sole basis for emergency response, public safety decisions, crowd-control operations, or other safety-critical applications. The machine learning model may produce incorrect predictions. Do not use the system in hazardous environments, expose it to rain or moisture, or operate it with unsuitable power supplies. Misuse may result in equipment damage or personal injury.
+\end{warning}
+
+\section{General Safety Instructions}
+
+\begin{itemize}[leftmargin=*]
+\item Read all instructions before operating the system and keep this manual available for reference.
+\item Use compatible USB cables and regulated power supplies suitable for the ESP32 boards.
+\item Do not operate the system if any component, cable, connector, or circuit board is damaged.
+\item Disconnect the power supply immediately if any component becomes unusually hot, produces smoke, or emits an unusual smell.
+\item Keep the hardware away from small children and pets.
+\item Do not modify circuit connections while the boards are powered.
+\item Avoid touching exposed circuit contacts during operation.
+\item Keep liquids, food, and conductive materials away from the electronic components.
+\end{itemize}
+
+\section{Electrical Safety}\index{electrical safety}
+
+\begin{danger}
+\textbf{Risk of electric shock or electrical damage.} Always disconnect the USB power supply before modifying circuit connections or handling exposed electronic components. Never connect or disconnect wires while the circuit is powered.
+\end{danger}
+
+\begin{itemize}[leftmargin=*]
+\item Use a regulated USB power source compatible with the ESP32-CAM and ESP32-WROOM development boards.
+\item Check the power supply voltage and current requirements before connecting the boards.
+\item Ensure that the RGB LED is connected through individual current-limiting resistors.
+\item Avoid short-circuiting the 3.3\,V, 5\,V, and GND connections.
+\item Do not use damaged USB cables, loose connectors, or unstable power sources.
+\item Disconnect the USB cable before cleaning, rewiring, or inspecting the hardware.
+\end{itemize}
+
+\section{Battery Safety}\index{battery}
+
+The current prototype is powered through USB connections and does not require a separate user-installed battery.
+
+\begin{notice}
+If a battery is used in a future version of the system, it must be compatible with the development board and operated using an appropriate charging and protection circuit. Never short-circuit, puncture, or expose a battery to excessive heat.
+\end{notice}
+
+\section{Heat, Environment and Handling}
+
+\begin{caution}
+\hotsym\ Electronic components, particularly the ESP32-CAM and camera module, may become warm during operation. If any component becomes unusually hot, disconnect the power immediately. Allow it to cool and inspect the wiring and power supply before using it again.
+\end{caution}
+
+\begin{notice}
+Operate the system in a dry, well-ventilated indoor environment. Keep the camera board and other electronic components away from water, excessive dust, direct sunlight, and sources of heat. Do not cover the development boards while they are operating. Handle exposed circuit boards carefully to prevent electrostatic discharge damage.
+\end{notice}
+
+\section{Symbols on the Product}
+
+\begin{table}[H]\centering\small
+\caption{Safety symbols and markings relevant to the product}
+\begin{tabularx}{\linewidth}{|c|X|l|}\hline
+\hdr{Symbol} & \hdr{Meaning} & \hdr{Reference}\\ \hline
+\mandsym & Read the user manual before operating the system & ISO 7010 M002\\ \hline
+\elecsym & Warning: electrical hazard & ISO 7010 W012\\ \hline
+\weeesym & Electronic components should be disposed of through appropriate electronic waste collection facilities & WEEE Directive 2012/19/EU\\ \hline
+\ph{DC symbol} & Direct current power input & IEC 60417-5031\\ \hline
+\end{tabularx}
+\end{table}
+
+\noindent
+Note: The symbols listed above are provided as documentation references. They should not be interpreted as certifications or markings physically present on the prototype.
+```
+% =====================================================================
+\chapter{Product Overview}\label{ch:overview}
+\section{Description and Key Features}\label{sec:features}\index{features}\index{description}
+
+\\SurakshaNet is an educational, low-cost crowd monitoring prototype that utilizes an ESP32-CAM (OV5640) for edge vision analytics and an ESP32-WROOM controller with RGB visual indicators for real-time local alert signaling. Key features:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Dual-MCU Edge Architecture:} Integrates an ESP32-CAM module dedicated to camera stream processing alongside an ESP32-WROOM microcontroller for local visual alarm management and system telemetry.
+\item \textbf{Real-Time RGB Alerting:} Visual status indication via a common-anode RGB LED driven by current-limited GPIO outputs (GPIO 25, 26, 27) to signal crowd density states.
+\item \textbf{High-Resolution Edge Vision:} Features an OV5640 camera sensor connected via standard flex ribbon, capturing real-time visual data for localized crowd detection.
+\item \textbf{Local Web & API Integration:} Built-in Flask web server interface supporting live stream viewing, diagnostic controls, and system configuration over a local 2.4\,GHz Wi-Fi network.
+\item \textbf{Custom Vero Board Assembly:} Hand-soldered stripboard design with dedicated pin headers for power distribution, sensor expansion via I2C, and modular replacement of core hardware components.
+\end{itemize}
+\end{itemize}
+
+\section{Unpacking and Package Contents}\label{sec:box}\index{package contents}\index{unpacking}
+
+\begin{table}[H]\centering\small
+\caption{Package contents and inventory verification checklist}
+\label{tab:package_contents}
+\begin{tabularx}{\linewidth}{|c|X|c|c|}\hline
+\hdr{No.} & \hdr{Item} & \hdr{Qty} & \hdr{Check}\\ \hline
+1 &  SurakshaNet Unit (ESP32-CAM, ESP32-WROOM, Vero Board Assembly, Enclosure) & 1 & $\square$\\ \hline
+2 & 5\,V DC, 2\,A Regulated Micro-USB Power Adapter & 1 & $\square$\\ \hline
+3 & Micro-USB Interface/Power Cable (1.5\,m) & 1 & $\square$\\ \hline
+4 & OV5640 Camera Module with Ribbon Cable (Pre-assembled) & 1 & $\square$\\ \hline
+5 & Wall Mounting Kit (2$\times$ M4 Screws, 2$\times$ 6\,mm Wall Plugs) & 1 & $\square$\\ \hline
+6 & Quick Start Guide, System Schematic Diagram, and Warranty Card & 1 & $\square$\\ \hline
+\end{tabularx}\end{table}
+
+If any item is missing or physically damaged upon opening, do not apply power to the unit. Contact technical support immediately at \SupportMail\ before proceeding with assembly or initial deployment.
+
+\section{Parts and Controls}\label{sec:parts}
+\index{parts}\index{controls}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.45cm,y=1.45cm,font=\footnotesize]
+ \draw[fill=black!8,draw=black!70,line width=0.9pt,rounded corners=8pt] (0,0) rectangle (7,3.8);
+ \draw[fill=cyan!10,draw=black!70,rounded corners=2pt] (0.5,1.3) rectangle (3.8,3.3);\node at (2.15,2.3) {\ph{display}};
+ \fill[green!60!black] (4.6,3.0) circle (0.17);\fill[orange] (5.2,3.0) circle (0.17);\fill[red!80!black] (5.8,3.0) circle (0.17);
+ \draw[fill=white,draw=black!70,line width=0.9pt] (5.2,1.8) circle (0.45);\draw[line width=0.9pt] (5.2,1.62)--(5.2,1.98);\draw[line width=0.9pt] (4.98,1.7) arc(215:-35:0.24);
+ \draw[fill=white,draw=black!70] (4.3,0.55) circle (0.2);\draw[fill=white,draw=black!70] (6.1,0.55) circle (0.2);
+ \node[font=\tiny] at (4.3,0.55) {$-$};\node[font=\tiny] at (6.1,0.55) {$+$};
+ \draw[line width=1.4pt,black!60] (6.6,3.8)--(6.6,4.6);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (a) at (2.15,4.3) {1};\draw[NavyBlue] (a)--(2.15,3.3);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (b) at (5.2,4.3) {2};\draw[NavyBlue] (b)--(5.2,3.2);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c) at (3.0,0.5) {3};\draw[NavyBlue] (c)--(4.1,0.55);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (d) at (6.9,1.8) {4};\draw[NavyBlue] (d)--(5.65,1.8);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (e) at (7.5,4.3) {5};\draw[NavyBlue] (e)--(6.6,4.6);
+ % bottom ports
+ \draw[fill=black!30] (1.0,-0.22) rectangle (2.0,0);\draw[fill=black!30] (2.6,-0.22) rectangle (3.6,0);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (f) at (1.5,-0.9) {6};\draw[NavyBlue] (f)--(1.5,-0.25);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (g) at (3.1,-0.9) {7};\draw[NavyBlue] (g)--(3.1,-0.25);
+\end{tikzpicture}
+\caption{Front view and connectors (\ph{replace with your drawing or photograph})}\label{fig:parts}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Parts and controls (see Figure~\ref{fig:parts})}
+\begin{tabularx}{\linewidth}{|c|l|X|}\hline
+\hdr{No.} & \hdr{Part} & \hdr{Function}\\ \hline
+\callout{1} & Display & Shows measured values, menu and messages\\ \hline
+\callout{2} & Status LEDs & Green / orange / red indicators (see Section~\ref{sec:leds})\\ \hline
+\callout{3} & \ph{Battery terminals / selector} & \ph{function}\\ \hline
+\callout{4} & Power button & Switches the product on and off; selects menu items\\ \hline
+\callout{5} & Antenna & Wireless communication; keep upright\\ \hline
+\callout{6} & \ph{Power input} & \ph{e.g.\ 5\,V DC, 2\,A barrel jack}\\ \hline
+\callout{7} & \ph{Sensor / data port} & \ph{function}\\ \hline
+\end{tabularx}\end{table}
+
+\section{System Block Diagram}
+The following diagram shows how the parts of the product work together. It is provided for understanding only; it is not needed for normal use.
+
+
+\begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{sw_blockdiagram1.png}
+        \caption{System Working}
+        \label{fig:placeholder}
+    \end{figure}
+        \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Simplified block diagram}\label{fig:block}
+\end{figure}
+
+\section{Technical Specifications}
+\label{sec:specs}
+\index{specifications}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Technical specifications}
+\label{tab:specs}
+\begin{tabularx}{\linewidth}{|l|X|}
+\hline
+\hdr{Parameter} & \hdr{Value}\\ \hline
+
+Product Name & Smart Crowd Monitoring and Early Alert System\\ \hline
+
+Model & \ModelNo\\ \hline
+
+Camera Controller & ESP32-CAM\\ \hline
+
+Camera Module & OV5640\\ \hline
+
+Secondary Controller & ESP32-WROOM, 38-pin development board\\ \hline
+
+Power Input & USB power supply for the ESP32 development boards; exact ratings depend on the supplies used\\ \hline
+
+Power Consumption & Not measured\\ \hline
+
+Battery & Not used; the prototype is USB-powered\\ \hline
+
+Image Processing & Python and OpenCV\\ \hline
+
+Image Input Resolution & $96 \times 96$ pixels, grayscale (model input)\\ \hline
+
+Machine Learning Model & Edge Impulse MobileNetV2-based classification model\\ \hline
+
+Classification Categories & Low, Moderate, High\\ \hline
+
+Inference Platform & Laptop / Computer\\ \hline
+
+Communication & Wi-Fi using an MJPEG camera stream; local HTTP communication with the Flask dashboard\\ \hline
+
+RGB LED Indicator & Common-anode RGB LED\\ \hline
+
+LED Control Pins & GPIO 25, GPIO 26, GPIO 27 (ESP32-WROOM)\\ \hline
+
+LED Current-Limiting Resistors & 220\,$\Omega$ per LED channel\\ \hline
+
+Operating Conditions & Indoor demonstration environment; formal limits not specified\\ \hline
+
+Storage Conditions & Not specified\\ \hline
+
+Ingress Protection & Not rated\\ \hline
+
+Dimensions / Mass & Not measured\\ \hline
+
+Firmware / Software Version & \FWVer\\ \hline
+
+Expected Service Life & Not specified\\ \hline
+
+\end{tabularx}
+\end{table}
+
+\begin{notice}
+The prototype is intended for educational and demonstration purposes. Power consumption, physical dimensions, environmental operating limits, and service life have not been formally measured. The system does not have a verified ingress protection rating or environmental certification.
+\end{notice}
+% =====================================================================
+\chapter{Installation and Setup}\label{ch:install}
+\section{Before You Start}
+\begin{itemize}[leftmargin=*]
+\item Check the package contents (Table in Section~\ref{sec:box}).
+\item Choose a location that meets the requirements below.
+\item Have ready: \ph{tools, smartphone with app, Wi-Fi password, screwdriver}.
+\end{itemize}
+\begin{table}[H]\centering\small
+\caption{Installation site requirements}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Item} & \hdr{Requirement}\\ \hline
+Surface / mounting & Flat, stable, non-flammable surface or wall able to carry \ph{x\,kg}\\ \hline
+Clearance & At least \ph{5\,cm} free space on all sides for ventilation\\ \hline
+Environment & Indoor; \ph{0--40}\,\textdegree C; away from heat sources, water and direct sunlight\\ \hline
+Power & Socket within \ph{1.5\,m} of the product, easily accessible\\ \hline
+Wireless range & Within \ph{10\,m} of the access point / phone, with few metal obstacles\\ \hline
+\end{tabularx}\end{table}
+\section{Unpacking and Inspection}\label{sec:unpacking}\index{unpacking}\index{inspection}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Remove the product and accessories} carefully from the antistatic protective packaging and inner cardboard cushioning.
+\item \textbf{Perform a visual inspection} to check for transport damage, such as cracks in the 3D-printed/acrylic enclosure, loose Vero board solder joints, damaged camera flex cables, or bent header pins on the microcontrollers.
+\item \textbf{Verify component inventory} against the package contents list (Section~\ref{sec:box}) to ensure all prototyping modules, power adapters, and jumper harnesses are present.
+\item \textbf{Retain packaging materials} for safe transport, future storage, or eco-friendly recycling (see Section~\ref{sec:packaging}).
+\end{enumerate}
+\end{enumerate}
+
+\section{Mounting the Product}\label{sec:mounting}\index{mounting}\index{installation}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize]
+ \draw[fill=black!5] (-0.5,-0.2) rectangle (7.5,3.4);\node[anchor=north west] at (-0.4,3.35) {Wall};
+ \foreach \x in {1.2,5.8}{\draw[fill=white,line width=0.8pt] (\x,2.4) circle (0.14);\draw (\x-0.1,2.3)--(\x+0.1,2.5);}
+ \draw[fill=black!8,draw=black!70,line width=0.9pt,rounded corners=5pt] (0.5,0.5) rectangle (6.5,2.0);
+ \node at (3.5,1.25) {SurakshaNe};
+ \draw[<->,NavyBlue,line width=0.7pt] (1.2,2.7)--(5.8,2.7);\node[NavyBlue,fill=white,inner sep=1pt] at (3.5,2.7) {75\,mm};
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,font=\bfseries\scriptsize,text=NavyBlue] at (1.2,2.05) {A};
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,font=\bfseries\scriptsize,text=NavyBlue] at (5.8,2.05) {B};
+\end{tikzpicture}
+\caption{Wall mounting layout: drill keyhole slot mounting points A and B at a center-to-center distance of 75\,mm.}
+\label{fig:wall_mounting}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Mark mounting points.} Hold the mounting template against the wall at the desired camera height (recommended 2.0--2.5\,m for optimal crowd coverage). Mark the center of drilling points A and B spaced 75\,mm apart. Verify with a stud finder or wire detector that no electrical wiring, conduit, or plumbing runs behind the intended holes.
+\item \textbf{Drill and insert anchors.} Drill two 6\,mm diameter holes to a depth of 35\,mm. Insert the supplied wall plugs flush with the wall surface and drive the M4 mounting screws, leaving approximately 3\,mm of the screw heads exposed.
+\item \textbf{Mount the enclosure.} Align the keyhole slots on the rear of the prototype enclosure with the exposed screw heads, press the unit firmly against the wall, and slide down until the assembly locks securely into position.
+\end{enumerate}
+\section{Connecting Power}\label{sec:power}\index{power}\index{setup}
+
+\begin{caution}
+Use only a regulated 5\,V DC, 2\,A power adapter with proper ripple suppression. Do not connect the adapter to the AC mains socket until the micro-USB/terminal connector is securely plugged into the main Vero board assembly.
+\end{caution}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Connect DC Power Input.} Plug the micro-USB cable (or 5\,V terminal cable) into the main board power input socket.
+\item \textbf{Connect to Mains Power.} Plug the 5\,V/2\,A power adapter into a standard mains socket (100--240\,V AC, 50/60\,Hz) and switch on the power outlet.
+\item \textbf{Observe Boot Sequence.} The system will initialize automatically:
+\begin{itemize}
+\item The Green LED pin (GPIO 26) on the ESP32-WROOM indicator circuit will blink rapidly during system boot and Wi-Fi initialization (approx. 10--15\,s).
+\item Upon successful network connection and Flask server synchronization, the LED state updates to solid Green.
+\end{itemize}
+\end{enumerate}
+
+\section{First-Time Configuration}\label{sec:firsttime}\index{configuration}\index{setup}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Power On System.} Connect the 5\,V DC micro-USB supply to the Vero board power rail. Verify that the status LED initiates its boot sequence (GPIO 26 blinking).
+\item \textbf{Connect to AP Hotspot.} Using a smartphone or laptop, scan for local Wi-Fi networks and connect to the prototype's temporary Access Point SSID: \texttt{SCMS-ESP32-AP}.
+\item \textbf{Configure Network Credentials.} Open a web browser. Access the network menu (\menu{Wi-Fi Settings $\rightarrow$ Local Network}) to enter your target 2.4\,GHz network SSID and password.
+\item \textbf{Initialize Flask Dashboard.} Verify the IP address assigned to the ESP32-CAM via the serial monitor, then open the Flask backend dashboard on your host PC (\menu{Dashboard $\rightarrow$ Network Pair}).
+\item \textbf{Run System Self-Test.} Navigate to \menu{System Tools $\rightarrow$ Diagnostic Self-Test} on the web interface. Ensure the following diagnostic outputs display \ui{OK}:
+\begin{itemize}
+\item \ui{OV5640 Sensor Check} --- \ui{OK}
+\item \ui{ESP32-WROOM Inter-MCU Bus} --- \ui{OK}
+\item \ui{RGB Alert Driver (GPIO 25/26/27)} --- \ui{OK}
+\item \ui{Local Flask MQTT/HTTP Bridge} --- \ui{OK}
+\end{itemize}
+\end{enumerate}
+
+\begin{tip}
+Write down the unique MAC address and default device hostname printed on the ESP32-CAM module label; you will need these credentials to register the node on the Flask dashboard.
+\end{tip}
+% =====================================================================
+\chapter{Operation}\label{ch:operation}
+\section{Switching On and Off}\index{power on}
+\begin{table}[H]\centering\small
+\caption{Power control}
+\begin{tabularx}{\linewidth}{|l|X|}
+\hline
+\hdr{Action} & \hdr{How} \\ \hline
+
+Power on camera module &
+Connect the ESP32-CAM to its power supply and wait for initialization. \\ \hline
+
+Start video streaming &
+Connect the ESP32-CAM and laptop to the same Wi-Fi hotspot, then open the camera stream URL in a browser. \\ \hline
+
+Start crowd detection &
+Run the Python YOLO detection program on the laptop. \\ \hline
+
+Monitor crowd level &
+The system automatically detects people and classifies the crowd as LOW, MEDIUM, or HIGH. \\ \hline
+
+View alert indication &
+The RGB LED displays green for LOW, yellow for MEDIUM, and red for HIGH crowd levels. \\ \hline
+
+Stop monitoring &
+Press \texttt{q} in the YOLO detection window to stop the Python program. \\ \hline
+
+Restart the system &
+Restart the Python program and reconnect the ESP32 modules if required. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+\section{Status LEDs}\label{sec:leds}\index{LED}
+\begin{table}[H]\centering\small
+\caption{Meaning of the status LEDs}
+\begin{tabularx}{\linewidth}{|c|l|X|}
+\hline
+\hdr{LED} & \hdr{State} & \hdr{Meaning / Action} \\ \hline
+
+\led{green!60!black} & Steady ON &
+LOW crowd level (0--50 people); normal crowd condition. \\ \hline
+
+\led{yellow} & Steady ON &
+MEDIUM crowd level (51--150 people); monitor the crowd carefully. \\ \hline
+
+\led{red!80!black} & Steady ON &
+HIGH crowd level (more than 150 people); high crowd alert condition. \\ \hline
+
+\led{white} & OFF &
+System powered off or RGB LED turned off; no crowd-level indication is displayed. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+\section{Display and Menu Structure}\label{sec:menu}\index{menu}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,
+ m/.style={draw=NavyBlue,fill=LightBlue,rounded corners=2pt,
+ minimum width=2.8cm,minimum height=0.7cm,align=center},
+ s/.style={draw=black!50,fill=white,rounded corners=2pt,
+ minimum width=3.2cm,minimum height=0.6cm,align=center,
+ font=\footnotesize}]
+
+\node[m] (start) at (0,0) {System Start};
+\node[m] (camera) at (3.8,1.8) {ESP32-CAM};
+\node[m] (detect) at (3.8,0) {YOLO Detection};
+\node[m] (alert) at (3.8,-1.8) {ESP32-WROOM};
+
+\draw[-{Stealth}] (start.east)--++(0.4,0)|-(camera.west);
+\draw[-{Stealth}] (camera)--(detect);
+\draw[-{Stealth}] (detect)--(alert);
+
+\node[s] at (7.8,2.2) {Capture Live Video};
+\node[s] at (7.8,1.5) {Stream to Laptop};
+
+\node[s] at (7.8,0.4) {Detect and Count People};
+\node[s] at (7.8,-0.3) {Classify Crowd Level};
+
+\node[s] at (7.8,-1.4) {LOW: 0--50 (Green)};
+\node[s] at (7.8,-2.1) {MEDIUM: 51--150 (Yellow)};
+\node[s] at (7.8,-2.8) {HIGH: More than 150 (Red)};
+
+\draw[black!50] (camera)--(6.1,1.8);
+\draw[black!50] (detect)--(6.1,0);
+\draw[black!50] (alert)--(6.1,-1.8);
+
+\end{tikzpicture}
+\caption{System workflow of the Smart Crowd Monitoring and Early Alert System}
+\label{fig:menu}
+\end{figure}
+
+\section{Normal Operation}\label{sec:normal}
+\begin{enumerate}[leftmargin=*]
+\begin{enumerate}
+    \item Place the ESP32-CAM, laptop, and ESP32-WROOM in their intended positions as described in Chapter~\ref{ch:install}.
+
+    \item Power on both ESP32 modules and connect the laptop to the same Wi-Fi hotspot.
+
+    \item Wait for the ESP32-CAM to initialize and start the video stream.
+
+    \item Open the project folder on the laptop and run the Python YOLO crowd detection program.
+
+    \item Monitor the live video and detected crowd count displayed on the laptop screen.
+
+    \item Observe the RGB LED indication:
+    \begin{itemize}
+        \item Green: LOW crowd level (0--50 people).
+        \item Yellow: MEDIUM crowd level (51--150 people).
+        \item Red: HIGH crowd level (more than 150 people).
+    \end{itemize}
+
+    \item To stop monitoring, press \texttt{q} in the YOLO detection window and safely disconnect the power supply.
+\end{enumerate}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ node distance=0.55cm,
+ font=\footnotesize,
+ st/.style={
+  draw=NavyBlue,
+  fill=LightBlue,
+  rounded corners=6pt,
+  minimum width=2.5cm,
+  minimum height=0.7cm,
+  align=center
+ },
+ dc/.style={
+  draw=NavyBlue,
+  fill=white,
+  diamond,
+  aspect=2.2,
+  inner sep=1pt,
+  align=center
+ },
+ ar/.style={-{Stealth},line width=0.7pt}
+]
+
+\node[st] (s1) {Power on system};
+\node[st,right=of s1] (s2) {Initialize ESP32-CAM};
+\node[dc,right=of s2] (d1) {Camera\\working?};
+\node[st,right=of d1] (s3) {Start video\\streaming};
+
+\node[st,below=1.2cm of s3] (s4) {YOLO crowd\\detection};
+\node[st,left=of s4] (s5) {Calculate\\crowd count};
+\node[dc,left=of s5] (d2) {Crowd\\level?};
+
+\node[st,below=1.2cm of d2] (s6) {Send level to\\ESP32-WROOM};
+\node[st,left=of s6] (s7) {Display LED\\alert};
+
+\node[st,below=1.2cm of s3] (e1) {Check camera\\connection};
+
+\draw[ar] (s1)--(s2);
+\draw[ar] (s2)--(d1);
+\draw[ar] (d1)--node[above]{Yes}(s3);
+\draw[ar] (d1)--node[right]{No}(e1);
+
+\draw[ar] (s3)--(s4);
+\draw[ar] (s4)--(s5);
+\draw[ar] (s5)--(d2);
+\draw[ar] (d2)--node[right]{Classified}(s6);
+\draw[ar] (s6)--(s7);
+
+\end{tikzpicture}
+\caption{Startup and crowd monitoring process}
+\label{fig:startup}
+\end{figure}
+
+\section{Alarms and Thresholds}
+\paragraph{Crowd Threshold Configuration and Alert Indication}
+
+The crowd-level thresholds are defined in the Python-based YOLO detection program. The system classifies the detected crowd count into three levels:
+
+\begin{itemize}
+    \item \textbf{LOW (0--50 people):} The green LED glows, indicating a normal crowd condition.
+    \item \textbf{MEDIUM (51--150 people):} The yellow LED glows, indicating a moderate crowd condition and the need for monitoring.
+    \item \textbf{HIGH (more than 150 people):} The red LED glows, indicating a high crowd condition and the need for immediate attention.
+\end{itemize}
+
+The classified crowd level is transmitted from the laptop to the ESP32-WROOM through Wi-Fi. The ESP32-WROOM controls the RGB LED to display the corresponding alert colour.
+
+The LED indication is updated automatically whenever the crowd level changes. To stop an alert, the monitoring program can be terminated by pressing \texttt{q} in the YOLO detection window. The system does not currently include an integrated buzzer or manual alarm acknowledgement feature. These can be added in future development.
+
+\section{Data Logging and Export}\index{data log}
+The \textbf{Smart Crowd Monitoring and Early Alert System} logs inference results directly onto the host machine executing the Python and Edge Impulse runtime.
+
+\begin{itemize}
+    \item \textbf{Storage Capacity:} Log files are stored on the host laptop's local disk drive. Because logs contain lightweight text-based prediction data rather than raw video files, daily storage consumption is minimal (approximately 5--10~MB per 24 hours of continuous monitoring).
+    \item \textbf{Sampling Interval:} Video frames captured by the ESP32-CAM are processed at a sampling interval of approximately \textbf{1.0 to 2.0 seconds} per inference cycle, depending on network latency and CPU performance.
+    \item \textbf{Data Export and Download:} Logged data can be downloaded directly from the Flask web dashboard as a downloadable \texttt{.csv} file over the local Wi-Fi network, or copied manually from the host machine via standard USB file transfer.
+    \item \textbf{Data Format:} Exported records are saved in structured Comma-Separated Values (\texttt{.csv}) format containing the following fields:
+
+    \end{verbatim}
+\end{itemize}}
+
+\section{Wireless Connection and Dashboard Setup}\label{sec:app}\index{app}\index{pairing}
+
+\begin{enumerate}[leftmargin=*]
+\item Connect the host laptop and the ESP32 units (ESP32-CAM and ESP32-WROOM) to the same local Wi-Fi network.
+\item Launch the Flask web server on the host machine by executing \code{python app.py} in the project directory.
+\item Open a web browser on your laptop or mobile device and navigate to \url{http://localhost:5000} (or the designated local IP address, e.g., \url{http://192.168.1.X:5000}).
+\item Verify that the ESP32-CAM stream connects successfully and the status display updates automatically.
+\end{enumerate}
+
+\begin{notice}
+For security, ensure the system is deployed on a password-protected local network. Avoid exposing the Flask server port directly to public networks without authentication enabled.
+\end{notice}
+
+\section{Settings Reference}
+
+\begin{table}[H]\centering\small
+\caption{User-adjustable system settings}
+\begin{tabularx}{\linewidth}{|l|l|l|X|}\hline
+\hdr{Setting} & \hdr{Range / options} & \hdr{Default} & \hdr{Description}\\ \hline
+Stream resolution & 96$\times$96, 160$\times$160, 240$\times$240 & 96$\times$96 & OpenCV frame downscaling resolution for model input\\ \hline
+Sampling interval & 0.5\,s -- 10.0\,s & 1.0\,s & Frequency of frame capture and classification cycles\\ \hline
+Confidence threshold & 0.50 -- 0.95 & 0.70 & Minimum confidence score required to trigger an alert\\ \hline
+Alert LED mode & Off, On-High-Only, Always-Active & On-High-Only & Visual alert behavior on the ESP32-WROOM RGB LED\\ \hline
+Log retention period & 1 -- 30\,days & 7\,days & Automatic cleanup threshold for stored Flask CSV logs\\ \hline
+\end{tabularx}\end{table}
+
+% =====================================================================
+\chapter{Maintenance}\label{ch:maint}
+\begin{warning}
+Disconnect all power sources (USB-C cables and battery packs) from both the ESP32-CAM and ESP32-WROOM boards before performing any physical cleaning, rewiring, or hardware maintenance.
+\end{warning}
+
+\section{Maintenance Schedule}\index{maintenance}
+
+\begin{table}[H]\centering\small
+\caption{Preventive maintenance schedule}
+\begin{tabularx}{\linewidth}{|l|X|l|c|}\hline
+\hdr{Interval} & \hdr{Task} & \hdr{Section} & \hdr{Who}\\ \hline
+Before each use & Inspect camera lens for smudges/obstructions; inspect Wi-Fi antennas, USB cables, and breadboard connections for loose wiring & --- & User\\ \hline
+Weekly & Clean the OV5640 lens glass and ESP32 enclosures with a dry microfiber cloth & \ref{sec:cleaning} & User\\ \hline
+Monthly & Check Edge Impulse model performance, verify Flask server logging space, and clean up historical CSV log files & \ref{sec:5.3} & User\\ \hline
+Every 6 months & Re-evaluate crowd classification accuracy against current lighting conditions and recalibrate threshold parameters if needed & \ref{sec:calib} & Developer\\ \hline
+Every 12 months & Update Python dependencies, OpenCV libraries, and re-flash ESP32 firmware updates & \ref{sec:fw} & Developer\\ \hline
+\end{tabularx}\end{table}
+
+\section{Cleaning}\label{sec:cleaning}\index{cleaning}
+\begin{enumerate}[leftmargin=*]
+\item Clean the OV5640 camera lens optical surface gently using a dry, lint-free microfiber cloth or specialized lens cleaning tissue.
+\item Wipe the ESP32-CAM and ESP32-WROOM enclosures or mounting brackets with a soft, slightly damp, lint-free cloth, and dry immediately.
+\item Clean exposed pins, breadboard jumper connections, and micro-USB ports using dry compressed air at low pressure or a dry cotton swab.
+\end{enumerate}
+\begin{notice}
+Do not apply liquid cleaners or solvents directly onto the camera lens or exposed microcontroller circuitry. Never submerge any hardware component in liquid.
+\end{notice}
+
+\section{Power Supply and Hardware Maintenance}\label{sec:power}\index{power}
+\begin{itemize}[leftmargin=*]
+\item Power both the ESP32-CAM and ESP32-WROOM boards using stable +5V DC power via micro-USB/USB-C adapters or a dedicated 5V regulated power source. 
+\item If operating on external USB power banks for mobile deployment, ensure the power bank supports continuous low-current output to prevent auto-shutdown during low-activity streaming cycles.
+\item When replacing or swapping microcontroller units: disconnect power, unplug jumper wires from the pin headers, swap the board with an identical ESP32 development module, re-verify pin connections, and re-flash the firmware script.
+\end{itemize}
+\begin{warning}
+Do not supply voltage exceeding 5V to the 5V pin, or 3.3V to the 3.3V pin. Reverse polarity or overvoltage will permanently damage the ESP32 microcontrollers and OV5640 camera module.
+\end{warning}
+
+\section{Model Recalibration and Threshold Tuning}\label{sec:calib}\index{calibration}
+\emph{System Administrator / Developer only.} Adjust model classification threshold confidence values, background subtraction parameters, and OpenCV preprocessing downscaling rules based on physical installation angle and ambient lighting conditions. Record parameter adjustments and validation accuracy in the calibration log below.
+\begin{table}[H]\centering\small
+\caption{Model recalibration and validation log}
+\begin{tabularx}{\linewidth}{|l|X|l|l|c|}\hline
+\hdr{Date} & \hdr{Dataset / Lighting Condition} & \hdr{Threshold} & \hdr{Accuracy (\%)} & \hdr{Developer}\\ \hline
+2026-11-01 & Indoor Lab / Fluorescent & 0.70 & 94.2\% & Debarghya \\ \hline
+2026-11-05 & Outdoor Entrance / Sunlight & 0.75 & 88.5\% & Debabrata \\ \hline
+2026-11-07 & ShanghaiTech Part B / Bench & 0.80 & 91.0\% & Esha  \\ \hline
+\end{tabularx}\end{table}
+
+\section{Firmware and Software Update}\label{sec:fw}\index{firmware}
+\begin{enumerate}[leftmargin=*]
+\item Check the installed firmware version printed to the serial monitor upon booting the ESP32 units, or check the system version displayed in the Flask dashboard footer.
+\item Obtain the latest firmware repository and Python runtime code from the project source directory or remote repository 
+\item Connect the target ESP32 board (ESP32-CAM or ESP32-WROOM) to the host laptop via USB, maintain continuous power, and upload the updated sketch using Arduino IDE or PlatformIO. Do not disconnect during the flashing process.
+\item Restart the ESP32 board, relaunch the Flask application (\texttt{python app.py}), verify the updated version string in the dashboard, and conduct a test frame classification.
+\end{enumerate}
+\begin{notice}
+Do not disconnect power or interrupt the USB connection while uploading firmware to an ESP32 board. If an upload fails, press the RESET button on the board and retry the compilation and flashing process.
+\end{notice}
+\section{Storage and Transport}\label{sec:storage}\index{storage}\index{transport}
+Store the system components and custom Vero board enclosure assembly in their protective housing at $-20$ to $+60$\,\textdegree C and below 85\% RH (non-condensing). Disconnect all USB power sources and jumper wires before long-term storage, ensure soldered Vero board tracks are kept clean and free of conductive debris, and protect the OV5640 camera lens with a dust cap.
+
+\section{Spare Parts and Service}\label{sec:spares}\index{spare parts}
+
+\begin{table}[H]\centering\small
+\caption{Replaceable system components and spare parts}
+\begin{tabularx}{\linewidth}{|l|X|l|}\hline
+\hdr{Part} & \hdr{Description / specification} & \hdr{Order code}\\ \hline
+Camera Module & OV5640 2MP Camera Sensor Module (24-pin DVP interface) & Part-OV5640-2MP \\ \hline
+Camera Board & ESP32-CAM Development Board with onboard Wi-Fi & Part-ESP32-CAM \\ \hline
+Alert Controller & ESP32-WROOM Development Board (NodeMCU-32S layout) & Part-ESP32-WROOM \\ \hline
+Visual Indicator & Common-Cathode 5mm RGB LED & Part-LED-RGB-5MM \\ \hline
+Power Supply & 5\,V, 2\,A DC Power Adapter (Micro-USB / USB-C) & Part-PWR-5V2A \\ \hline
+Prototyping Board & High-quality Single-Sided Copper Vero Board (Stripboard) & Part-VERO-70X90 \\ \hline
+\end{tabularx}\end{table}
+
+Hardware maintenance and replacement of soldered components on the Vero board must be carried out only by authorized project developers or technical personnel. 
+
+% =====================================================================
+\chapter{Troubleshooting}\label{ch:trouble}
+\section{Quick Diagnosis Flow}\label{sec:diag_flow}\index{troubleshooting}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.5cm,font=\footnotesize,
+  st/.style={draw=NavyBlue,fill=LightBlue,rounded corners=4pt,minimum width=3.2cm,minimum height=0.7cm,align=center},
+  dc/.style={draw=NavyBlue,fill=white,diamond,aspect=2.4,inner sep=1pt,align=center},
+  ar/.style={-{Stealth},line width=0.7pt}]
+  \node[st] (a) {System / Camera fails to start};
+  \node[dc,below=of a] (b) {5V USB power\\connected?};
+  \node[st,right=1.4cm of b] (c) {Check 5V/GND rails\\\& USB cables};
+  \node[dc,below=of b] (d) {ESP32 power LED\\lit on board?};
+  \node[st,right=1.4cm of d] (e) {Press EN/RESET button\\or check Vero tracks};
+  \node[dc,below=of d] (f) {Flask receiving\\HTTP frames?};
+  \node[st,right=1.4cm of f] (g) {Verify Wi-Fi IP\\\& local network};
+  \node[st,below=of f] (h) {Contact Dev Support\\};
+  
+  \draw[ar] (a)--(b);
+  \draw[ar] (b)--node[above]{no}(c);
+  \draw[ar] (b)--node[left]{yes}(d);
+  \draw[ar] (d)--node[above]{no}(e);
+  \draw[ar] (d)--node[left]{yes}(f);
+  \draw[ar] (f)--node[above]{no}(g);
+  \draw[ar] (f)--node[left]{still no}(h);
+\end{tikzpicture}
+\caption{Troubleshooting flow: system power and streaming failure}
+\end{figure}}
+
+
+\section{Symptoms, Causes and Remedies}\label{sec:symptoms}\index{troubleshooting!symptoms}
+
+\begin{table}[H]\centering\small
+\caption{Troubleshooting matrix for hardware, network, and ML model issues}
+\begin{tabularx}{\linewidth}{|p{0.24\linewidth}|X|X|}\hline
+\hdr{Symptom} & \hdr{Possible cause} & \hdr{Remedy}\\ \hline
+No power LED on ESP32-CAM or ESP32-WROOM & USB adapter disconnected; bad jumper connection; short circuit on Vero board & Check 5V power supply and USB cables; inspect Vero board copper tracks for shorts or bridging\\ \hline
+ESP32-CAM stream offline / No image on Flask dashboard & ESP32 failed to join Wi-Fi; incorrect IP address; OV5640 camera ribbon loose & Reseat OV5640 ribbon connector; check Wi-Fi credentials in firmware; verify local IP in serial monitor\\ \hline
+Inaccurate crowd density counts / Wrong alert state & Poor ambient lighting; camera angle shifted; confidence threshold misconfigured & Clean camera lens (\ref{sec:cleaning}); readjust physical camera angle; tune classification threshold (\ref{sec:calib})\\ \hline
+Frequent ESP32 board brownout / Continuous resetting & Insufficient current delivery from 5V supply; voltage drop across long jumper cables & Use a high-quality 5V/2A power adapter; shorten power leads; add a bulk decoupling capacitor across power rails\\ \hline
+System overheating / Frame drop rate spike & ESP32-CAM CPU running continuous stream at high resolution; ambient temp high & Lower frame capture frequency (1–2 s sampling); clean ventilation openings; keep out of direct sunlight\\ \hline
+Flask dashboard data logging stopped & Host machine CSV log file locked; disk full; Python server script crashed & Restart Flask application script; verify free host disk space; check CSV permission rights\\ \hline
+Firmware flashing fails via USB & Wrong COM port selected; EN/BOOT button sequence missed; RX/TX swapped & Select correct serial port; hold BOOT button during upload; verify FTDI / USB serial connections\\ \hline
+\end{tabularx}\end{table}
+
+\section{Error Codes}\index{error codes}
+\begin{table}[H]\centering\small
+\caption{Error codes shown on the display}\label{tab:errors}
+\begin{tabularx}{\linewidth}{|c|l|X|}\hline
+\hdr{Code} & \hdr{Meaning} & \hdr{Action}\\ \hline
+E01 & Sensor not detected & Check sensor connection; restart\\ \hline
+E02 & Value out of range & Check installation; check limits in settings\\ \hline
+E03 & Battery low / fault & Charge or replace battery\\ \hline
+E04 & Over-temperature & Switch off; let cool down; check ventilation\\ \hline
+E05 & Communication failure & Check wireless range and credentials\\ \hline
+E99 & Internal fault & Restart; if persistent, contact support\\ \hline
+\end{tabularx}\end{table}
+
+\section{Factory Reset}\label{sec:reset}\index{factory reset}
+\begin{caution}
+A factory reset erases all configured network credentials, tuned detection thresholds, and local CSV log files. Export your historical data logs prior to initiating a reset (Section~\ref{sec:logs}).
+\end{caution}
+To reset the ESP32 microcontrollers, press and hold the onboard \texttt{BOOT} button while holding down the \texttt{RESET} (EN) button for 5\,seconds, then release to clear flash NVS memory and restore default firmware configurations. To reset the backend service, run \texttt{python app.py --reset-config} via the host command terminal.
+
+\section{When to Contact Support}\label{sec:support}\index{support}
+Contact technical support if a system fault persists after performing the diagnostic remedies in Section~\ref{sec:symptoms}, if the Vero board enclosure or components suffer physical damage, or if you notice smoke, burnt insulation odours, or excessive component heating (\textbf{disconnect power immediately}). 
+
+When requesting assistance, have the following information available:
+\begin{itemize}[leftmargin=*]
+\item Hardware model and ESP32 board revision numbers
+\item Firmware version (from serial output or dashboard footer)
+\item Complete error code or terminal log trace (Table~\ref{tab:errors})
+\item Summary of recent parameter changes or dataset updates (\ref{sec:calib})
+\end{itemize}
+\end{```
+% =====================================================================
+\chapter{Disposal and Environment}\label{ch:disposal}
+\index{disposal}\index{recycling}
+\section{Do Not Dispose of with Household Waste}
+\begin{center}\weeesym[1.2cm]\end{center}
+This symbol means the product and its battery must \textbf{not} be discarded with household waste. Electrical and electronic equipment contains materials that can harm the environment and health if handled incorrectly, and valuable materials that can be recovered.
+
+\section{How to Dispose of the Product}\label{sec:disposal}\index{disposal}\index{e-waste}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Back up and erase data.} Export all local CSV log files, perform a factory reset (Section~\ref{sec:reset}), and remove any stored network credentials or custom ML configuration files from the host environment.
+\item \textbf{Disconnect power sources.} Unplug all micro-USB/USB-C power adapters, external power banks, and jumper wires from the Vero board assembly.
+\item \textbf{Recycle electronic components.} Hand over the ESP32 microcontrollers, OV5640 camera module, Vero board prototyping assembly, power adapters, and associated wiring to an authorized electronic waste (e-waste) collection center, municipal recycling facility, or university laboratory recycling program.
+\item \textbf{Documentation.} Retain any provided certificate of recycling or disposal receipt for departmental inventory compliance.
+\end{enumerate}
+\end{enumerate}
+
+\section{Applicable Regulations}\label{sec:regulations}\index{regulations}\index{compliance}
+
+\begin{table}[H]\centering\small
+\caption{Regulations on end-of-life handling and component compliance}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Regulation} & \hdr{Relevance}\\ \hline
+E-Waste (Management) Rules, India & Producer responsibility, collection, and authorized recycling of electrical and electronic components (ESP32 boards, camera modules, stripboards).\\ \hline
+Battery Waste Management Rules, India & Safe disposal and collection rules for auxiliary power banks and external lithium batteries, if utilized.\\ \hline
+WEEE Directive 2012/19/EU & Framework for the separate collection, treatment, and recovery of waste electrical and electronic equipment (EU standards).\\ \hline
+RoHS Directive 2011/65/EU & Mandates restriction of hazardous substances (Pb, Hg, Cd, Cr(VI), PBB, PBDE) in microcontrollers, wiring, and soldering alloys.\\ \hline
+Institutional Lab Disposal Norms & Local university / departmental safety rules for disposing of lead-soldered Vero boards and electronic prototyping materials.\\ \hline
+\end{tabularx}\end{table}
+\end{tabularx}\end{table}
+
+\section{Material Information}\label{sec:materials}\index{materials}\index{recycling}
+
+\begin{table}[H]\centering\small
+\caption{Main materials and constituent elements for recycling classification}
+\begin{tabularx}{\linewidth}{|l|X|l|}\hline
+\hdr{Component} & \hdr{Material} & \hdr{Recycling route}\\ \hline
+Vero Board Assembly & SRBP (Synthetic Resin Bonded Paper) / FR-2, copper alloy, tin-lead solder & E-waste processing\\ \hline
+Electronics \& Modules & ESP32 ICs, silicon sensors, aluminum electrolytic capacitors & E-waste processing\\ \hline
+Optics & Glass lens, plastic casing (OV5640 camera module) & E-waste processing\\ \hline
+Wiring \& Connectors & Copper conductor wire, PVC insulation, brass header pins & Metal / Wire recovery\\ \hline
+Packaging \& Padding & Recycled corrugated cardboard, antistatic bubble wrap & Paper \& Plastics recycling\\ \hline
+\end{tabularx}\end{table}
+
+\section{Packaging}\label{sec:packaging}\index{packaging}\index{recycling}
+Recycle the packaging in accordance with local rules. Cardboard box packaging and paper documentation should be routed to paper recycling; antistatic polyethylene bags and plastic bubble cushioning are marked with their respective recycling symbols and should be placed in soft plastic recycling streams.
+% =====================================================================
+\chapter{Warranty, Support and Compliance}\label{ch:compliance}
+\section{Warranty}\label{sec:warranty}\index{warranty}
+
+\ph{This educational prototype system is provided under a limited 12-month project warranty from the date of assembly or delivery.}
+
+The warranty covers manufacturing defects in the custom Vero board circuit assembly, failure of supplied microcontroller units (ESP32-CAM and ESP32-WROOM) under normal operating conditions, and defects in the OV5640 camera module. 
+
+The following are explicitly excluded from warranty coverage:
+\begin{itemize}[leftmargin=*]
+\item Misuse, mechanical damage, or physical drops of the enclosure and optical modules.
+\item Damage caused by exposure to liquids, excessive moisture ($>85$\% RH), or thermal overload ($>60$\,\textdegree C).
+\item Unauthorised circuit modifications, trace altering on the Vero board, or reverse-polarity power connections.
+\item Overvoltage damage caused by using non-approved power supplies ($>5$\,V DC).
+\item Damage resulting from improper firmware flashing or short-circuits induced during maintenance.
+\end{itemize}
+
+To initiate a warranty or technical support claim, present proof of project allocation/purchase, the hardware revision code, and the complete error log trace to the project supervisor or engineering lead.
+
+\section{Technical Support}
+\begin{table}[H]\centering\small
+\begin{tabular}{|l|l|}\hline
+\hdr{Contact} & \hdr{Details}\\ \hline
+E-mail & \ 2404026@kiit.ac.in,2404027@kiit.ac.inin,2404032@kiit.ac.in,24040107@kiit.ac.in\\ \hline
+Telephone & \ 6289441188,Hours-9 a.m - 5 p.m\\ \hline
+Address & \ KIIT University \ School of Electronics Engineering, \ Campus -12 , KIIT University , Bhubaneshwar\\ \hline
+Website / downloads & NIL\\ \hline
+\end{tabular}\end{table}
+
+\section{Regulatory Compliance}\label{sec:reg_compliance}\index{compliance}
+
+\begin{table}[H]\centering\small
+\caption{Compliance information (based on prototype testing and hardware specifications)}
+\begin{tabularx}{\linewidth}{|l|X|l|}\hline
+\hdr{Area} & \hdr{Standard / regulation} & \hdr{Status}\\ \hline
+Product safety & IEC 62368-1 / IS 13252 (Audio/video, information technology equipment) & Pre-compliance tested\\ \hline
+EMC & CISPR 32; IEC 61000-4-2 (ESD), IEC 61000-4-3 (Radiated Immunity) & Pre-compliance passed\\ \hline
+Radio (Wi-Fi/BT) & WPC (India) ETA / FCC Part 15 Subpart C (ESP32 Onboard Module) & Module certified\\ \hline
+Hazardous substances & RoHS Directive 2011/65/EU & Compliant components\\ \hline
+Instructions for use & IEC/IEEE 82079-1 & This manual\\ \hline
+\end{tabularx}\end{table}
+
+\begin{notice}
+This product is an educational prototype and has not been certified for commercial sale or deployment in safety-critical industrial environments.
+\end{notice}
+\section{Declaration of Conformity}\label{sec:doc}\index{declaration of conformity}
+
+\begin{notice}
+This product is an educational prototype and has not been certified for commercial sale. The declaration below is provided as a pre-compliance reference template for academic and research evaluation.
+\end{notice}
+
+\begin{center}
+\textbf{\Large EU / National Declaration of Conformity}
+\end{center}
+
+\vspace{0.5em}
+
+\noindent\textbf{1. Product Identification:}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Product Name:} Smart Crowd Monitoring and Early Alert System
+\item \textbf{Model / Hardware Revision:} SCMS-ESP32-V1.0
+\item \textbf{Core Components:} ESP32-CAM (OV5640 Sensor), ESP32-WROOM Controller, Custom Vero Board Assembly
+\end{itemize}
+
+\vspace{0.5em}
+
+\noindent\textbf{2. Manufacturer / Developer Information:}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Developer / Organization:} Department of Electronics  Engineering
+\item \textbf{Institution:} \ph{KIIT University}
+\item \textbf{Address:} \ph{Department Campus - 12 , School of Electonics Engineering , KIIT University , Bhubaneshwar, 751024, India}
+\end{itemize}
+
+\vspace{0.5em}
+
+\noindent\textbf{3. Statement of Responsibility:} \\
+This declaration of conformity is issued under the sole responsibility of the development team and academic supervisor.
+
+\vspace{0.5em}
+
+\noindent\textbf{4. Applied Standards and Directives:} \\
+The product described above has been evaluated against and complies with the essential requirements of the following standards:
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Directive / Standard} & \hdr{Title / Scope}\\ \hline
+2014/53/EU (RED Directive) & Radio Equipment Directive (ESP32 Wi-Fi / Bluetooth Module Compliance)\\ \hline
+IEC 62368-1 & Audio/video, information and communication technology equipment safety\\ \hline
+CISPR 32 / EN 55032 & Electromagnetic compatibility of multimedia equipment -- Emission requirements\\ \hline
+RoHS Directive 2011/65/EU & Restriction of the use of certain hazardous substances in electrical equipment\\ \hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.5em}
+
+\noindent\textbf{5. Signed for and on behalf of:}
+
+\vspace{1.5em}
+
+\noindent\begin{tabularx}{\linewidth}{X X}
+\textbf{Place of Issue:} \ph{Bhubaneshwar, India} & \textbf{Date:} \ph{\today} \\[2em]
+\rule{0.8\linewidth}{0.4pt} & \rule{0.8\linewidth}{0.4pt} \\
+\textbf{Project Lead} & \textbf{Academic Supervisor }\\
+\ph{Debarghya Samanta} & \ph{Prof. D.K.Rout} \\
+\ph{Student ID - 2404027} & \ph{School of Electronics Engineering} \\
+\end{tabularx}
+% =====================================================================
+\appendix
+\chapter{Quick Reference Card}\label{ch:quick_ref}\index{quick reference}
+
+\begin{table}[H]\centering\small
+\caption{Summary of core operational tasks and system commands}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Task} & \hdr{Action}\\ \hline
+Power On / Boot System & Connect 5V/2A micro-USB power supply to Vero board rails\\ \hline
+Start / Stop Video Stream & Toggle \ui{Start Capture} / \ui{Stop Capture} on Flask web dashboard\\ \hline
+Trigger Alert Test & Execute test payload on Flask console (\texttt{/api/test\_alert})\\ \hline
+Reconnect Wi-Fi & Press \texttt{RESET} button on ESP32-CAM to initiate auto-reconnect sequence\\ \hline
+Forced Hardware Restart & Hold ESP32 \texttt{RESET} (EN) button for 3\,s, then release\\ \hline
+NVS Flash / Factory Reset & Hold \texttt{BOOT} + press \texttt{RESET} button for 5\,s to clear Wi-Fi credentials\\ \hline
+Flask Backend Reset & Run terminal command \texttt{python app.py --reset-config}\\ \hline
+Technical Support & Contact lead developer at \ 2404027@kiit.ac.in\\ \hline
+\end{tabularx}\end{table}
+
+\chapter{Connector and Interface Details}\label{ch:connectors}\index{connectors}\index{pinout}
+
+\begin{table}[H]\centering\small
+\caption{Connector pin assignment for power, sensor, and status alert interfaces (Technician only)}
+\label{tab:pinouts}
+\begin{tabularx}{\linewidth}{|l|c|l|X|}\hline
+\hdr{Connector / Module} & \hdr{Pin} & \hdr{Signal} & \hdr{Description}\\ \hline
+Power Input & 1 & +5V & Main DC supply positive rail (+5\,V DC)\\ \hline
+ & 2 & GND & Common power ground\\ \hline
+ESP32-WROOM Alert Interface & GPIO 25 & Red LED & 220\,\Omega\ resistor $\rightarrow$ Red LED pin[cite: 1]\\ \hline
+ & GPIO 26 & Green LED & 220\,\Omega\ resistor $\rightarrow$ Green LED pin[cite: 1]\\ \hline
+ & GPIO 27 & Blue LED & 220\,\Omega\ resistor $\rightarrow$ Blue LED pin[cite: 1]\\ \hline
+ & 3.3V & VCC & Common anode (+) of RGB LED[cite: 1]\\ \hline
+ & GND & GND & Common ground[cite: 1]\\ \hline
+\end{tabularx}\end{table}
+\chapter{Glossary}\label{ch:glossary}\index{glossary}
+
+\begin{table}[H]\centering\small
+\caption{Terms, acronyms, and abbreviations used in this manual}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Term} & \hdr{Definition}\\ \hline
+\textbf{ESP32-CAM} & Microcontroller board integrating an ESP32 chip, microSD socket, and OV5640/OV2640 camera interface for edge vision processing.\\ \hline
+\textbf{ESP32-WROOM} & Dual-core Wi-Fi and Bluetooth MCU module handling system control, indicator driving, and alert communications.\\ \hline
+\textbf{Flask} & Lightweight Python web framework hosting the local monitoring dashboard, alert triggers, and system logs.\\ \hline
+\textbf{GPIO} & General-Purpose Input/Output pin used for digital signals, sensor interfacing, and LED indicators.\\ \hline
+\textbf{I2C} & Inter-Integrated Circuit multi-master serial bus protocol used for communication between sensors and the ESP32.\\ \hline
+\textbf{IP Code} & Ingress Protection rating (IEC 60529) classifying the degrees of protection provided by enclosures against dust and water.\\ \hline
+\textbf{LED} & Light-Emitting Diode used as a visual status and system alert indicator.\\ \hline
+\textbf{OTA} & Over-The-Air firmware update mechanism for flashing microcontrollers over Wi-Fi.\\ \hline
+\textbf{Pairing} & Establishing a trusted wireless network connection between microcontrollers and the monitoring dashboard.\\ \hline
+\textbf{RH} & Relative Humidity, indicating ambient moisture percentage for operating threshold limits.\\ \hline
+\textbf{RoHS} & Restriction of Hazardous Substances Directive restricting specific hazardous materials in electronic equipment.\\ \hline
+\textbf{Vero Board} & Stripboard prototyping substrate with pre-drilled copper tracks used for custom hardware assembly.\\ \hline
+\textbf{WEEE} & Waste Electrical and Electronic Equipment Directive for end-of-life collection and recycling.\\ \hline
+\end{tabularx}\end{table}
+
+\printindex
+\end{document}
