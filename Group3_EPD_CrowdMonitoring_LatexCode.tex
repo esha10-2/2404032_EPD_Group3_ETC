@@ -1,0 +1,796 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{tocloft}
+\usepackage{lipsum} % For placeholder text
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz} % For block and analytical hierarchy diagrams
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+{\huge Requirements Specification Document for an Electronics Product \par}
+
+\vspace{0.5cm}
+
+{\Large Generated based on ISO/IEC/IEEE 29148:2018 Guidelines \par}
+
+\vspace{0.5cm}
+
+{\Large Version 1.0 \par}
+
+\vspace{1cm}
+
+{\large Towards partial fulfillment for Electronic Product Development Lab \par}
+
+\vspace{1cm}
+
+{\large Developed by: \par}
+\vspace{0.5cm}
+Group Member 1: Name \underline{Debarghya Samanta\hspace{0.1cm}} Roll No. \underline{2404027\hspace{0.1cm}} \par
+\vspace{0.5cm}
+Group Member 2: Name \underline{Debabrata PPattanaik\hspace{0.1cm}} Roll No. \underline{2404027\hspace{0.1cm}} \par
+\vspace{0.5cm}
+Group Member 3: Name \underline{Esha Purakayastha\hspace{0.1cm}} Roll No. \underline{2404032\hspace{0.1cm}} \par
+\vspace{0.5cm}
+Group Member 4: Name \underline{Mehak Gupta\hspace{0.1cm}} Roll No. \underline{240410\hspace{0.1cm}} \par
+\vspace{1cm}
+
+{\large Under guidance of: Prof. Faculty Name Deepak Kumar Rout\par}
+
+\vspace{2cm}
+
+{\large \today \par}
+
+\vspace{\fill}
+
+\includegraphics[width=0.25\textwidth]{kiitlogo.png} % Dummy logo placeholder: Replace with actual image path
+
+\vspace{1cm}
+
+{\LARGE Kalinga Institute of Industrial Technology, Bhubaneswar \par}
+
+\end{titlepage}
+
+% Document Version History
+\thispagestyle{empty}
+\section*{Document Version History}
+\begin{table}[H]
+\centering
+\caption{Version History}
+\begin{tabularx}{\textwidth}{l l X X}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Contributors} & \textbf{Changes} \\
+\midrule
+
+1.0 & 2026-08-31 &
+Group Member 1, Group Member 2, Group Member 3, Group Member 4 &
+Finalized the Software Requirements Specification (SRS), stakeholder analysis, functional and non-functional requirements, traceability matrix, and system diagrams. \\
+
+0.3 & 2026-08-29 &
+Group Member 2, Group Member 3, Group Member 4 &
+Added stakeholder interviews, questionnaires, requirements elicitation results, and requirement analysis. \\
+
+0.2 & 2026-08-10 &
+Group Member 1, Group Member 2 &
+Defined product scope, stakeholder identification, use cases, and drafted the SRS structure. \\
+
+0.1 & 2026-08-01 &
+Group Member 1, Group Member 2, Group Member 3, Group Member 4 &
+Prepared the initial project proposal, identified the problem statement, objectives, and preliminary concept for SurakshaNet. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+\newpage
+\tableofcontents
+
+\newpage
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+This document outlines the requirements for \textbf{SurakshaNet}, a smart crowd monitoring and early alert system designed to help prevent overcrowding and stampede incidents during public gatherings. The Software Requirements Specification (SRS) is prepared in accordance with \textbf{ISO/IEC/IEEE 29148:2018} standards to ensure that all requirements are clear, complete, verifiable, traceable, and feasible. The document distinguishes between functional requirements (what the system does) and non-functional requirements (how well the system performs), while also including stakeholder analysis, requirement elicitation, traceability, and system design to provide a structured foundation for the development of the proposed solution.
+
+
+\subsection{Purpose}
+
+The purpose of this document is to provide a clear roadmap for the design and development of \textbf{SurakshaNet}, a smart crowd monitoring and early alert system, by defining its functional requirements (e.g., real-time crowd monitoring and risk detection) and non-functional requirements (e.g., low latency, reliability, and privacy). It also includes stakeholder analysis, system diagrams, and traceability to help understand, prioritize, and validate the system requirements throughout the development process.
+
+
+\subsection{Scope}
+\textbf
+This document covers the functional requirements (e.g., real-time crowd monitoring, crowd density estimation, risk classification, and alert generation) and non-functional requirements (e.g., performance, reliability, scalability, privacy, and security) of \textbf{SurakshaNet}. It also includes stakeholder identification, requirements elicitation and analysis methods, hardware and software requirements, system design diagrams, traceability, and validation to provide a structured foundation for the development of the proposed crowd monitoring and early warning system.
+
+
+\subsection{Definitions}
+
+\begin{itemize}
+    \item \textbf{Shall:} Indicates a mandatory requirement that the system must satisfy.
+    \item \textbf{Should:} Indicates a recommended requirement that is desirable but not mandatory.
+    \item \textbf{Functional Requirement:} Defines the functions or services the system must perform (e.g., monitor crowd density and generate alerts).
+    \item \textbf{Non-Functional Requirement:} Specifies the quality attributes or performance constraints of the system (e.g., low latency, reliability, privacy, and scalability).
+\end{itemize}
+\textbf{Student Tip:} Write each requirement clearly, using \textbf{"shall"} for mandatory requirements, and ensure that every requirement is specific, measurable, and verifiable. Support the requirements with appropriate system diagrams and traceability for better understanding.
+
+\textbf{Sample Example:} \textit{The system shall classify the monitored crowd into \textbf{Safe}, \textbf{Warning}, or \textbf{Critical} risk levels based on the estimated crowd density.}
+
+
+\section{Stakeholder Identification}
+\textbf{Stakeholder Identification}
+
+Stakeholders include event organizers, security personnel, law enforcement agencies, disaster management authorities, system developers, engineers, testing teams, and regulatory bodies. Identifying these stakeholders ensures that all user needs, technical requirements, and safety regulations are considered during the design and development of \textbf{SurakshaNet}.
+
+
+\subsection{Stakeholder Matrix}
+List stakeholders in a table to track their roles and engagement methods.
+
+\begin{table}[H]
+\centering
+\caption{Stakeholder Matrix for SurakshaNet}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm}
+                                >{\raggedright\arraybackslash}X
+                                >{\centering\arraybackslash}p{2.5cm}
+                                >{\raggedright\arraybackslash}p{3cm}}
+\toprule
+\textbf{Stakeholder Group} & \textbf{Role / Interest} & \textbf{Influence Level} & \textbf{Contact Method} \\
+\midrule
+
+Event Organizers &
+Ensure safe crowd management and receive early overcrowding alerts. &
+High &
+Interviews, Meetings \\
+
+Security Personnel &
+Monitor crowd conditions and respond quickly to alerts. &
+High &
+Interviews, Workshops \\
+
+Police \& Disaster Management Authorities &
+Maintain public safety and coordinate emergency response. &
+High &
+Meetings, Group Discussions \\
+
+Embedded Systems Engineers &
+Design and develop the hardware platform for the system. &
+Medium &
+Technical Workshops \\
+
+AI / Software Developers &
+Develop crowd analysis algorithms, monitoring software, and user interface. &
+Medium &
+Group Discussions \\
+
+Testing \& QA Team &
+Verify that the system meets all functional and non-functional requirements. &
+Medium &
+Review Meetings \\
+
+Regulatory Bodies &
+Ensure compliance with public safety, surveillance, and privacy regulations. &
+High &
+Document Review \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Engage all stakeholder groups during requirements elicitation to ensure that user needs, technical feasibility, operational requirements, and regulatory constraints are adequately addressed. For example, event organizers prioritize effective crowd monitoring, while security personnel focus on timely and reliable alerts.
+
+\textbf{Sample Example:} For \textbf{SurakshaNet}, consult event organizers, security personnel, and disaster management authorities to determine appropriate overcrowding thresholds, alert mechanisms, and emergency response requirements.
+
+
+\section{Requirements Elicitation and Analysis Methods}
+To develop the requirements for \textbf{SurakshaNet}, stakeholder inputs were collected and analyzed systematically using multiple elicitation techniques. These methods helped identify user needs, technical constraints, and operational requirements for the proposed crowd monitoring and early alert system.
+
+\subsection{Elicitation Methods}
+
+The following requirement elicitation methods were used:
+
+\begin{itemize}
+
+\item \textbf{Surveys:}
+\begin{itemize}
+    \item \textit{Procedure:} Structured questionnaires were distributed to stakeholders such as event organizers, security personnel, students, and members of the public to understand challenges related to crowd management and gather feature requirements.
+    \item \textit{Example:} Most respondents preferred a real-time early warning system capable of detecting overcrowding before a critical situation develops.
+    \item \textit{Student Tip:} Include both multiple-choice and open-ended questions to collect quantitative data as well as user suggestions.
+\end{itemize}
+
+\item \textbf{Group Discussions:}
+\begin{itemize}
+    \item \textit{Procedure:} Brainstorming sessions were conducted among group members, faculty, and selected stakeholders to identify system requirements, prioritize features, and discuss possible implementation approaches.
+    \item \textit{Example:} The discussion concluded that the system should classify crowd conditions into \textbf{Safe}, \textbf{Warning}, and \textbf{Critical} levels and generate immediate alerts.
+    \item \textit{Student Tip:} Record all suggestions during discussions and prioritize them based on feasibility, impact, and stakeholder needs.
+\end{itemize}
+
+\item \textbf{Documentation Review:}
+\begin{itemize}
+    \item \textit{Procedure:} Existing research papers, industry reports, safety guidelines, product documentation, and standards related to crowd monitoring and public safety were reviewed to identify best practices and existing solutions.
+    \item \textit{Example:} Existing AI-based crowd monitoring systems were studied to understand their features, limitations, and opportunities for improvement.
+    \item \textit{Student Tip:} Use reliable sources such as IEEE papers, ISO standards, company documentation, and government guidelines to validate requirements.
+\end{itemize}
+
+\end{itemize}
+        \end{itemize}
+\end{itemize}
+
+\subsection{Analysis Methods and Diagrams}
+
+These methods help analyze, refine, and validate the system requirements using graphical representations.
+
+\begin{itemize}
+
+\item \textbf{Hardware Block Diagram:}
+\begin{itemize}
+    \item \textit{Purpose:} Illustrates the interaction between the major hardware components of SurakshaNet and the flow of data from crowd monitoring to alert generation.
+    
+    \item \textit{Procedure:}
+    \begin{enumerate}
+        \item Identify the major hardware modules involved in the system.
+        \item Arrange the modules according to the flow of information.
+        \item Connect the modules using arrows to represent data flow.
+        \item Label each connection clearly and validate the diagram with the system requirements.
+    \end{enumerate}
+    
+    \item \textit{Student Tip:} Ensure the diagram follows the actual workflow of the system, from crowd monitoring to alert generation and remote monitoring.
+    
+    \item \textit{Example Diagram:} The figure below shows the hardware architecture of SurakshaNet.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+node distance=2.4cm,
+>=Stealth,
+thick,
+block/.style={
+rectangle,
+draw,
+rounded corners,
+minimum height=1cm,
+minimum width=2.8cm,
+align=center
+}
+]
+
+\node[block] (crowd) {Crowd};
+
+\node[block, right=of crowd] (camera) {Camera Module};
+
+\node[block, right=of camera] (processor) {Processing Unit};
+
+\node[block, above right=1.3cm and 2cm of processor] (dashboard) {Monitoring Dashboard};
+
+\node[block, below right=1.3cm and 2cm of processor] (alert) {Alert System};
+
+\draw[->] (crowd) -- node[above]{Visual Data} (camera);
+\draw[->] (camera) -- node[above]{Captured Data} (processor);
+\draw[->] (processor) -- node[above]{Status} (dashboard);
+\draw[->] (processor) -- node[below]{Warning Signal} (alert);
+
+\end{tikzpicture}
+
+\caption{Hardware Block Diagram of SurakshaNet}
+\label{fig:hardwareblock}
+\end{figure}
+
+\end{itemize}
+\item \textbf{Affinity Diagram:}
+    \begin{itemize}
+        \item \textit{Purpose:} Groups similar stakeholder requirements to identify common themes and organize system requirements effectively.
+
+        \item \textit{Procedure:}
+            \begin{enumerate}
+                \item Collect all requirements obtained from surveys, group discussions, and documentation review.
+                \item Write each requirement on a sticky note or digital collaboration tool.
+                \item Group similar requirements into categories such as Monitoring, Alerts, Performance, and Safety.
+                \item Refine each group into functional and non-functional requirements.
+            \end{enumerate}
+
+        \item \textit{Student Tip:} Combine duplicate requirements from different stakeholders to avoid redundancy and simplify the SRS.
+
+        \item \textit{Example:} The table below summarizes the affinity groups for SurakshaNet.
+    \end{itemize}
+
+    \begin{table}[H]
+    \centering
+    \caption{Affinity Diagram for SurakshaNet}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm}X}
+    \toprule
+    \textbf{Theme} & \textbf{Requirements} \\
+    \midrule
+
+    Crowd Monitoring &
+    Continuous crowd monitoring, crowd density estimation, movement analysis \\
+
+    Alert System &
+    Visual alerts, audible alerts, emergency notification, remote monitoring \\
+
+    Performance &
+    Low latency, real-time processing, reliable operation \\
+
+    Safety \& Security &
+    Privacy protection, secure communication, system reliability \\
+
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\item \textbf{Analytical Hierarchy Process (AHP):}
+    \begin{itemize}
+        \item \textit{Purpose:} Prioritizes system requirements based on their importance to stakeholders and project objectives.
+
+        \item \textit{Procedure:}
+            \begin{enumerate}
+                \item Identify the major system requirements.
+                \item Compare requirements pairwise based on importance.
+                \item Assign priority weights using the AHP scale.
+                \item Select the highest-priority requirements for implementation.
+            \end{enumerate}
+
+        \item \textit{Student Tip:} Prioritize requirements that directly improve public safety before considering convenience or additional features.
+
+        \item \textit{Example Diagram:} The figure below shows the AHP hierarchy used for requirement prioritization.
+    \end{itemize}
+
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    node distance=2cm,
+    >=Stealth,
+    thick,
+    block/.style={
+    rectangle,
+    draw,
+    rounded corners,
+    minimum height=1cm,
+    minimum width=3cm,
+    align=center
+    }
+    ]
+
+    \node[block] (goal) {Project Success};
+
+    \node[block, below left=1.5cm and 1.5cm of goal] (safety) {Safety};
+
+    \node[block, below right=1.5cm and 1.5cm of goal] (performance) {Performance};
+
+    \node[block, below=1.5cm of safety] (monitor) {Crowd Monitoring};
+
+    \node[block, right=of monitor] (alert) {Early Alerts};
+
+    \node[block, below=1.5cm of performance] (latency) {Low Latency};
+
+  
+
+    \draw[->] (goal) -- (safety);
+    \draw[->] (goal) -- (performance);
+
+    \draw[->] (safety) -- (monitor);
+    \draw[->] (safety) -- (alert);
+
+    \draw[->] (performance) -- (latency);
+
+
+    \end{tikzpicture}
+
+    \caption{AHP Hierarchy for Requirement Prioritization}
+    \label{fig:ahp}
+    \end{figure}
+
+\end{itemize}
+\section{Requirements Taxonomy}
+
+A requirements taxonomy organizes the system requirements into logical categories to improve clarity, traceability, and completeness. Functional requirements describe the services and features provided by the system, while non-functional requirements specify performance, reliability, security, and other quality attributes.
+
+\begin{table}[H]
+\centering
+\caption{Requirements Taxonomy for SurakshaNet}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.8cm}
+                                >{\raggedright\arraybackslash}p{3cm}
+                                X
+                                >{\centering\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Category} & \textbf{Sub-Category} & \textbf{Examples} & \textbf{Type} \\
+\midrule
+
+Hardware &
+Crowd Monitoring &
+Capture crowd information from the monitored area &
+Functional \\
+
+Hardware &
+Alert Mechanism &
+Generate visual and audible alerts during overcrowding &
+Functional \\
+
+Hardware &
+Performance &
+Operate continuously under outdoor environmental conditions &
+Non-Functional \\
+
+Software &
+Crowd Analysis &
+Estimate crowd density and classify risk levels &
+Functional \\
+
+Software &
+Monitoring &
+Display real-time crowd status and alerts to authorized users &
+Functional \\
+
+Software &
+Security &
+Ensure secure transmission and protection of monitoring data &
+Non-Functional \\
+
+System &
+Integration &
+Coordinate monitoring, analysis, alert generation, and remote monitoring &
+Functional \\
+
+System &
+Performance &
+Provide low-latency operation with high reliability and scalability &
+Non-Functional \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Organize requirements into Hardware, Software, and System categories to ensure every functional feature is supported by corresponding performance, reliability, and security requirements.
+
+\textbf{Sample Example:} For SurakshaNet, pair the functional requirement "Estimate crowd density" with the non-functional requirement "Provide real-time analysis with low latency and high reliability."
+
+\section{Hardware Requirements}
+
+Hardware requirements are classified into functional and non-functional requirements. Functional hardware requirements define the essential operations performed by the hardware, while non-functional requirements specify quality attributes such as reliability, durability, and performance.
+
+\subsection{Functional Hardware Requirements}
+
+These requirements specify the functions that the hardware components of SurakshaNet shall perform.
+
+\begin{table}[H]
+\centering
+\caption{Functional Hardware Requirements}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.6cm}
+                                X
+                                >{\centering\arraybackslash}p{1.5cm}
+                                >{\raggedright\arraybackslash}p{2.7cm}
+                                X}
+\toprule
+\textbf{Req. ID} & \textbf{Description} & \textbf{Priority} & \textbf{Verification} & \textbf{Traceability} \\
+\midrule
+
+HW-F-001 &
+The system shall capture crowd information from the monitored area for continuous analysis. &
+Must &
+Functional Testing &
+Stakeholder Need (Crowd Monitoring) \\
+
+HW-F-002 &
+The system shall generate visual alerts when overcrowding reaches predefined warning levels. &
+Must &
+Alert Verification Test &
+Stakeholder Need (Early Warning) \\
+
+HW-F-003 &
+The system shall generate audible alerts during critical crowd conditions. &
+Must &
+Functional Testing &
+Stakeholder Need (Emergency Response) \\
+
+HW-F-004 &
+The system shall support communication with a remote monitoring interface for transmitting crowd status and alerts. &
+Should &
+Communication Testing &
+Stakeholder Need (Remote Monitoring) \\
+
+HW-F-005 &
+The system shall provide a manual control mechanism for emergency activation or system reset. &
+Should &
+Operational Testing &
+Stakeholder Need (Manual Override) \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Functional hardware requirements should clearly describe what the hardware must do, such as monitoring, alert generation, communication, and user interaction. Each requirement should be traceable to a stakeholder need and verified through testing.
+
+\subsection{Non-Functional Hardware Requirements}
+These requirements specify the performance, reliability, and quality constraints of the hardware components.
+
+\begin{table}[H]
+\centering
+\caption{Non-Functional Hardware Requirements}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}X>{\centering\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.5cm}X}
+\toprule
+\textbf{Req. ID} & \textbf{Description} & \textbf{Priority} & \textbf{Verification} & \textbf{Traceability} \\
+\midrule
+
+HW-NF-001 & The hardware shall operate continuously for at least 12 hours without interruption during public events. & Must & Endurance Testing & Operational Requirement \\
+
+HW-NF-002 & The hardware shall provide low-latency response to enable timely detection and alert generation. & Must & Performance Testing & Safety Requirement \\
+
+HW-NF-003 & The hardware shall operate reliably under outdoor conditions, including varying temperature, humidity, and dust levels. & Must & Environmental Testing & Deployment Requirement \\
+
+HW-NF-004 & The hardware shall be durable and capable of withstanding frequent transportation and installation. & Should & Durability Testing & Maintenance Requirement \\
+
+HW-NF-005 & The hardware shall consume low power to support extended operation using portable power sources. & Should & Power Consumption Test & User Requirement \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Non-functional requirements need measurable limits (e.g., “24 hours”). Use specific tests for verification.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=2cm, auto,>=Stealth, thick,
+    block/.style={rectangle, draw, rounded corners, minimum height=2em, minimum width=4em, text width=6em, align=center}]
+    \node[block] (sensor1) {Accelerometer};
+    \node[block, right=of sensor1] (sensor2) {Heart Rate Sensor};
+    \node[block, below=of sensor1] (micro) {Microcontroller};
+    \node[block, right=of micro] (bluetooth) {Bluetooth Module};
+    \node[block, below=of micro] (battery) {Battery};
+    \draw[->] (sensor1) -- (micro) node[midway, above] {Motion Data};
+    \draw[->] (sensor2) -- (micro) node[midway, above] {Pulse Data};
+    \draw[->] (micro) -- (bluetooth) node[midway, above] {Processed Data};
+    \draw[->] (battery) -- (micro) node[midway, above] {Power};
+\end{tikzpicture}
+\caption{Detailed Hardware Block Diagram}
+\label{fig:hardware_block}
+\end{figure}
+
+\section{Software Requirements}
+
+Software requirements are divided into functional requirements (what the software does) and non-functional requirements (how well it performs).
+
+\subsection{Functional Software Requirements}
+
+These requirements define the primary functions performed by the SurakshaNet software.
+
+\begin{table}[H]
+\centering
+\caption{Functional Software Requirements}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}
+                                X
+                                >{\centering\arraybackslash}p{1.5cm}
+                                >{\raggedright\arraybackslash}p{2.7cm}
+                                X}
+\toprule
+\textbf{Req. ID} & \textbf{Description} & \textbf{Priority} & \textbf{Verification} & \textbf{Traceability} \\
+\midrule
+
+SW-F-001 &
+The software shall continuously analyze crowd information to monitor crowd conditions in real time. &
+Must &
+Functional Testing &
+Stakeholder Need (Crowd Monitoring) \\
+
+SW-F-002 &
+The software shall estimate crowd density and classify the situation into Safe, Warning, or Critical risk levels. &
+Must &
+Algorithm Validation &
+Stakeholder Need (Risk Assessment) \\
+
+SW-F-003 &
+The software shall generate visual and audible alerts whenever the crowd density exceeds predefined thresholds. &
+Must &
+Simulation Testing &
+Stakeholder Need (Early Warning) \\
+
+SW-F-004 &
+The software shall transmit crowd status and alert information to an authorized remote monitoring interface. &
+Must &
+Communication Testing &
+Stakeholder Need (Remote Monitoring) \\
+
+SW-F-005 &
+The software shall maintain a record of detected events and generated alerts for future analysis. &
+Should &
+System Testing &
+Stakeholder Need (Event Logging) \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Ensure each software requirement supports a corresponding hardware function. For example, crowd monitoring data captured by the hardware should be analyzed by the software to estimate crowd density and generate appropriate alerts.
+
+\subsection{Non-Functional Software Requirements}
+
+These requirements specify the quality, performance, reliability, and security constraints of the software.
+
+\begin{table}[H]
+\centering
+\caption{Non-Functional Software Requirements}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}
+                                X
+                                >{\centering\arraybackslash}p{1.5cm}
+                                >{\raggedright\arraybackslash}p{2.7cm}
+                                X}
+\toprule
+\textbf{Req. ID} & \textbf{Description} & \textbf{Priority} & \textbf{Verification} & \textbf{Traceability} \\
+\midrule
+
+SW-NF-001 &
+The software shall process crowd information and generate alerts with minimal latency to support real-time monitoring. &
+Must &
+Performance Testing &
+Safety Requirement \\
+
+SW-NF-002 &
+The software shall maintain reliable operation throughout the duration of a public event without unexpected failures. &
+Must &
+Reliability Testing &
+Operational Requirement \\
+
+SW-NF-003 &
+The software shall ensure secure storage and transmission of monitoring data to prevent unauthorized access. &
+Must &
+Security Testing &
+Security Requirement \\
+
+SW-NF-004 &
+The software shall support future feature enhancements and integration with additional monitoring modules. &
+Should &
+Integration Testing &
+Engineering Requirement \\
+
+SW-NF-005 &
+The software shall provide a simple and intuitive interface for authorized users to monitor crowd status and alerts. &
+Should &
+User Acceptance Testing &
+User Requirement \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Non-functional software requirements should be measurable and testable. Focus on performance, reliability, security, scalability, and usability to ensure the system operates effectively during real-world public events.
+\section{Traceability and Validation}
+
+Traceability establishes a clear relationship between stakeholder requirements, system requirements, and verification activities. The traceability matrix ensures that every requirement can be traced back to its source and validated through appropriate testing.
+
+\subsection{Traceability Matrix}
+
+\begin{table}[H]
+\centering
+\caption{Requirements Traceability Matrix for SurakshaNet}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm}
+                                >{\raggedright\arraybackslash}p{3cm}
+                                >{\raggedright\arraybackslash}p{2.5cm}
+                                >{\raggedright\arraybackslash}p{3.5cm}
+                                X}
+\toprule
+\textbf{Req. ID} & \textbf{Source} & \textbf{Stakeholder} & \textbf{Verification Method} & \textbf{Notes} \\
+\midrule
+
+HW-F-001 &
+Stakeholder Survey &
+Event Organizers &
+Functional Testing &
+Continuous crowd monitoring verified. \\
+
+HW-F-002 &
+Group Discussion &
+Security Personnel &
+Alert Verification Test &
+Visual alerts generated correctly. \\
+
+HW-F-003 &
+Faculty Discussion &
+Disaster Management Authority &
+Functional Testing &
+Audible alerts verified under simulated conditions. \\
+
+HW-NF-001 &
+Documentation Review &
+Development Team &
+Endurance Testing &
+Continuous operation verified. \\
+
+HW-NF-003 &
+Documentation Review &
+Engineering Team &
+Performance Testing &
+Low-latency hardware response confirmed. \\
+
+SW-F-001 &
+Stakeholder Survey &
+Event Organizers &
+Functional Testing &
+Real-time crowd monitoring validated. \\
+
+SW-F-002 &
+Group Discussion &
+Security Personnel &
+Algorithm Validation &
+Correct risk classification verified. \\
+
+SW-F-003 &
+Documentation Review &
+Disaster Management Authority &
+Simulation Testing &
+Alert generation verified for different crowd scenarios. \\
+
+SW-NF-001 &
+Engineering Discussion &
+Development Team &
+Performance Testing &
+Low-latency software processing confirmed. \\
+
+SW-NF-003 &
+Documentation Review &
+Regulatory Authority &
+Security Testing &
+Secure handling of monitoring data verified. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Student Tip:} Every requirement should have a clear source, an associated stakeholder, and a verification method. This ensures complete traceability from stakeholder needs to system implementation and testing.
+
+\textbf{Sample Example:} Requirement \textbf{SW-F-002} originates from stakeholder discussions, is linked to security personnel, and is verified through algorithm validation using simulated crowd conditions.
+\section{Conclusion}
+
+{SurakshaNet} is a proposed smart crowd monitoring and early alert system aimed at reducing the risk of overcrowding and stampede incidents during public gatherings. By incorporating real-time crowd analysis, risk classification, and timely alert generation, the system seeks to enhance public safety while maintaining low latency, affordability, and scalability. This Software Requirements Specification (SRS) establishes a clear and structured set of stakeholder, functional, and non-functional requirements in accordance with ISO/IEC/IEEE 29148 guidelines. It serves as a strong foundation for the successful design, development, testing, and future deployment of the proposed solution.
+
+
+\section{References}
+\begin{itemize}
+\begin{enumerate}
+
+\item ISO/IEC/IEEE 29148:2018 -- \textit{Systems and Software Engineering -- Life Cycle Processes -- Requirements Engineering}. \href{https://www.iso.org/standard/72089.html}{ISO Website}
+
+\item ISO 9001:2015 -- \textit{Quality Management Systems -- Requirements}. \href{https://www.iso.org/standard/62085.html}{ISO Website}
+
+\item IEEE Std 830-1998 -- \textit{IEEE Recommended Practice for Software Requirements Specifications}. \href{https://ieeexplore.ieee.org/}{IEEE Xplore}
+
+\item Google Patents -- Patent Database for Crowd Monitoring and Public Safety Systems. \href{https://patents.google.com/}{Google Patents}
+
+\item TensorFlow Lite for Microcontrollers Documentation. \href{https://www.tensorflow.org/lite/microcontrollers}{TensorFlow Documentation}
+
+\item Edge Impulse Documentation -- TinyML Development Platform. \href{https://docs.edgeimpulse.com/}{Edge Impulse Documentation}
+
+\item Hikvision. \textit{People Counting and Crowd Management Solutions}. \href{https://www.hikvision.com/}{Hikvision Official Website}
+
+\item Axis Communications. \textit{People Counting Solutions}. \href{https://www.axis.com/}{Axis Communications}
+
+\item FootfallCam. \textit{People Counting and Occupancy Monitoring}. \href{https://www.footfallcam.com/}{FootfallCam Official Website}
+
+\item Kalinga Institute of Industrial Technology. (2026). \textit{Electronic Product Development Laboratory Manual}. Internal Publication.
+
+\end{enumerate}
+\end{itemize}
+
+\section{Approvals}
+
+\subsection{Group Members}
+\vspace{1cm}
+
+\begin{tabular}{p{9cm}p{5cm}}
+Name 1: \underline{Debarghya Samanta\hspace{0.1cm}} & Date: \underline{31-08-26\hspace{0.1cm}} \\[1cm]
+Name 2: \underline{Debabrata Pattanaik\hspace{0.1cm}} & Date: \underline{31-08-26\hspace{0.1cm}} \\[1cm]
+Name 3: \underline{Esha Purakayastha\hspace{0.1cm}} & Date: \underline{31-08-26\hspace{0.1cm}} \\[1cm]
+Name 4: \underline{Mehak Gupta\hspace{0.1cm}} & Date: \underline{31-08-26\hspace{0.1cm}} \\
+\end{tabular}
+\subsection{Faculty}
+\vspace{1cm}
+
+Faculty Name: \underline{Deepak Kumar Rout\hspace{0.1cm}} \quad Date: \underline{\hspace{3cm}}
+
+\end{document}

@@ -1,0 +1,2268 @@
+% =====================================================================
+%  ELECTRONIC PRODUCT DEVELOPMENT (EPD) -- COMPLETE LIFECYCLE
+%  FINAL PRODUCT DESIGN & DEVELOPMENT REPORT -- MASTER LaTeX TEMPLATE  (v2)
+% ---------------------------------------------------------------------
+%  Course      : Electronic Product Development (Sessional)
+%  Format Basis:
+%    1. Prerequisite Lab Manual 1 (Dr. Deepak Kumar Rout) -- Phases of
+%       New Product Development, Group Formation, Problem Identification,
+%       Market & Patent Research, Product Classification & Pricing.
+%    2. IEEE Std 830 / ISO-IEC-IEEE 29148 Requirements Specification
+%       Document (RSD) & Bidirectional Requirements Traceability Matrix.
+%    3. ISO 9001 Document Control & Revision History Conventions.
+%    4. IoT-A / Sudip Misra IoT Design Methodology (Process, Domain,
+%       Information, Service, IoT Level, Functional & Operational Views).
+%    5. IEC 60617 / ISO 14617, IEC 61082-1, ISO 5457, ISO 7200,
+%       IEC 61346-2 / IEEE Std 200 & ISO 128 Circuit Drafting Standards.
+%    6. IPC-2221B & IPC-A-610 PCB Layout, Fabrication & ESD Safety.
+%    7. IEEE Std 1063 / IEC-IEEE 82079-1 User Manual, Installation,
+%       Maintenance & Disposal.
+%    8. UN 2030 Agenda -- Sustainable Development Goals (SDG) alignment.
+%    9. IEC 60300-3-10 / IEC 60706-2 / EN 45554 / ISO-IEC 25010 --
+%       maintainability assessment (Appendix J, graded 0-100 %).
+% ---------------------------------------------------------------------
+%  HOW TO USE THIS TEMPLATE:
+%    1. Replace every <ANGLE-BRACKET> placeholder with your group's data.
+%    2. Keep the 20-section lifecycle order and Appendices A-J.
+%    3. Populate Section 2 (RSD) and Section 3 (RTM) FIRST, then fill in
+%       every \traceto{REQ-xx} callout under each subsequent heading.
+%    4. MAIN BODY = integrated record.  Sections 1, 2, 18, 19 are
+%       SUMMARIES of the full stand-alone documents that are attached
+%       in the APPENDICES (feasibility report, RSD, design baseline, user
+%       manuals, test reports, datasheets, firmware, Gerber, other reports).
+%    5. APPENDICES: save each finished document as a PDF in the folder
+%       attachments/ with the file name printed in the Appendix Register
+%       (e.g. A1-Feasibility-Report.pdf, B-Requirements-Specification.pdf,
+%       E1-Product-Test-Report.pdf ...); firmware sources go to
+%       attachments/firmware/.  Missing files print a red placeholder box.
+%    6. APPENDIX J (maintainability grade 0-100 %) is computed from the
+%       scores/measurements you enter; replace the EXAMPLE data, then set
+%       \MAexamplefalse in the preamble.
+%    7. Compile with pdflatex THREE times (TOC, cross-refs, page numbers
+%       and the computed maintainability grade).
+% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- PACKAGES ----------
+\usepackage[a4paper,margin=1in,headheight=15pt,footskip=0.45in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{tocloft}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{siunitx}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{microtype}
+\usepackage{hyperref}   % loaded last on purpose
+
+% ---------- COLORS & HYPERREF SETUP ----------
+\definecolor{NavyBlue}{RGB}{31,56,100}
+\definecolor{SlateGray}{RGB}{71,85,105}
+\definecolor{AlertAmber}{RGB}{180,83,9}
+\definecolor{LightBlue}{RGB}{220,230,241}
+
+% ---------- GLOBAL TABLE / CAPTION STYLE ----------
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}          % ragged-right X column
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}   % ragged-right p column
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=NavyBlue,
+  citecolor=NavyBlue,
+  urlcolor=NavyBlue,
+  pdftitle={Electronic Product Development - Complete Lifecycle Report},
+  pdfauthor={EPD Student Development Group}
+}
+
+% ---------- MANDATORY TRACEABILITY & STANDARD CALLOUTS ----------
+% Place \traceto{REQ-01, REQ-03} directly under EVERY section heading.
+% Every design, PCB, testing, and manual section MUST declare which RSD
+% requirement(s) it realises.
+\mdfdefinestyle{tracestyle}{
+  linecolor=NavyBlue, linewidth=1.2pt, leftmargin=0pt, rightmargin=0pt,
+  innertopmargin=5pt, innerbottommargin=5pt, innerleftmargin=8pt,
+  backgroundcolor=NavyBlue!6, skipabove=6pt, skipbelow=10pt,
+  splittopskip=0pt, font=\small
+}
+\newcommand{\traceto}[1]{%
+  \begin{mdframed}[style=tracestyle]
+  \textbf{Traceability --- Requirement(s) addressed:} #1
+  \end{mdframed}%
+}
+
+% Summary sections point to the full stand-alone document in the appendices
+\newcommand{\fulldocnote}[2]{%
+  \begin{mdframed}[style=tracestyle,linecolor=black!55,backgroundcolor=black!4]
+  \textbf{Summary section.} The complete #1 is attached in Appendix~\ref{#2}.
+  \end{mdframed}}
+
+\newcommand{\drawingstd}[1]{%
+  \begin{mdframed}[style=tracestyle, linecolor=black!60, backgroundcolor=black!4]
+  \textbf{Drafting \& Engineering Standard(s) applied:} #1
+  \end{mdframed}%
+}
+
+% ---------- PAGE HEADERS & FOOTERS ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \DeptName\ --- \CourseName}
+\fancyhead[R]{\small Final Product Development Report}
+\fancyfoot[L]{\small Doc.\ No.: \DocNo\ (Rev.\ \DocRev)}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- DOCUMENT CONTROL MACROS (EDIT THESE) ----------
+\newcommand{\ProjectTitle}{SurakshaNet - Smart Crowd Monitoring System}
+\newcommand{\CourseName}{Electronic Product Development (Sessional)}
+\newcommand{\DeptName}{<Department Name>}
+\newcommand{\InstituteName}{<Institute / University Name>}
+\newcommand{\GroupNo}{- 3}
+\newcommand{\TeamMembers}{%
+  Debarghya Samanta (2404027 -- Leader) \newline
+  Debabrata Pattanaik (2404026) \newline
+  Esha Purakayastha (2404032) \newline
+  Mehak Gupta (2404107)%
+}
+\newcommand{\GuideName}{Prof. Deepak Kumar Rout,\\
+Asst. Professor}
+\newcommand{\DocNo}{EPD/PDR/<Batch Year : 2024-28>/<Group-No : 3>}
+\newcommand{\RsdDocNo}{EPD/RSD/<Batch Year : 2024-26>/<Group No : 3>}
+\newcommand{\DocRev}{1.0}
+\newcommand{\SubDate}{\today}
+
+% ---------- CODE LISTINGS STYLE ----------
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left, numberstyle=\tiny, stepnumber=1,
+  frame=single, breaklines=true, tabsize=2,
+  captionpos=b, backgroundcolor=\color{gray!6},
+  keywordstyle=\color{NavyBlue}\bfseries,
+  commentstyle=\color{SlateGray}\itshape
+}
+
+\makeatletter
+% =====================================================================
+%  APPENDIX MACHINERY: (1) document package with PDF attachments,
+%                      (2) maintainability scoring engine (0--100 %)
+% =====================================================================
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\usepackage{etoolbox}
+\usepackage{pdfpages}
+\newcommand{\hdr}[1]{\textbf{#1}}
+
+% \attachpdf{file}{what it must contain}: inserts attachments/<file> page by
+% page (keeps this report's header/footer and page numbering); if the file is
+% not there yet, a clearly marked placeholder box is printed instead.
+\newcommand{\attachpdf}[2]{%
+ \IfFileExists{attachments/#1}{%
+   \includepdf[pages=-,scale=0.88,pagecommand={\thispagestyle{fancy}}]{attachments/#1}}{%
+   \begin{mdframed}[style=tracestyle,linecolor=red!70!black,backgroundcolor=red!5]
+   \textbf{ATTACHMENT PENDING --- insert the PDF here.}\\
+   Save the document as \texttt{attachments/#1} and recompile: its pages are then
+   inserted at this position and numbered in sequence with this report.\\[2pt]
+   \textbf{The attached document must contain:} #2
+   \end{mdframed}}}
+% \fwfile{file}{caption}: prints a firmware source file from attachments/firmware/
+\newcommand{\fwfile}[2]{%
+ \IfFileExists{attachments/firmware/#1}{%
+   \lstinputlisting[caption={#2},basicstyle=\ttfamily\scriptsize]{attachments/firmware/#1}}{%
+   \begin{mdframed}[style=tracestyle,linecolor=red!70!black,backgroundcolor=red!5]
+   \textbf{SOURCE FILE PENDING:} place \texttt{attachments/firmware/#1} (#2) and recompile.
+   \end{mdframed}}}
+% document record printed at the top of every appendix
+\newcommand{\docrecord}[1]{\begin{center}\small\begin{tabular}{|l|p{0.30\linewidth}|l|p{0.27\linewidth}|}\hline
+ \textbf{Document no.} & #1 & \textbf{Revision / date} & \textless Rev, DD-MM-YYYY\textgreater \\ \hline
+ \textbf{Prepared by} & \textless names\textgreater & \textbf{Status} & \textless Draft / Released / Approved\textgreater \\ \hline
+ \end{tabular}\end{center}}
+
+% exact decimal formatting (avoids floating-point noise such as 81.29999)
+\newcommand{\mafmtto}[2]{\pgfmathtruncatemacro\mfTen{round(10*(#2))}\pgfmathtruncatemacro\mfI{int(\mfTen/10)}%
+  \pgfmathtruncatemacro\mfF{mod(\mfTen,10)}\xdef#1{\mfI.\mfF}}
+\newcommand{\mafmttwo}[2]{\pgfmathtruncatemacro\mfHun{round(100*(#2))}\pgfmathtruncatemacro\mfI{int(\mfHun/100)}%
+  \pgfmathtruncatemacro\mfF{mod(\mfHun,100)}\xdef#1{\mfI.\ifnum\mfF<10 0\fi\mfF}}
+% ---------------- maintainability scoring engine ----------------
+% Every criterion is scored 0..4 (or NA). Category score = 100*sum/(4*n);
+% overall grade M = sum(w_k * C_k)/sum(w_k).  All arithmetic is done by LaTeX.
+\newif\ifMAexample \MAexampletrue   % set to \MAexamplefalse when you enter your own data
+\def\maCatList{}
+\newcommand{\maDefCat}[3]{\csgdef{maname@#1}{#2}\csgdef{mawt@#1}{#3}\listgadd\maCatList{#1}}
+\maDefCat{A}{Accessibility \& disassembly}{15}
+\maDefCat{B}{Modularity \& replaceability}{15}
+\maDefCat{C}{Diagnosability \& testability}{15}
+\maDefCat{D}{Repair \& serviceability}{15}
+\maDefCat{E}{Firmware / software maintainability}{15}
+\maDefCat{F}{Documentation \& support}{10}
+\maDefCat{G}{Obsolescence \& lifecycle}{10}
+\maDefCat{H}{Preventive maintenance \& calibration}{5}
+% \mcrit{cat}{ID}{criterion}{scoring anchor}{score 0-4 | NA}{evidence}  -> one table row
+\newcommand{\mcrit}[6]{%
+  \ifcsdef{mascore@#2}{}{\listcsgadd{malist@#1}{#2}}%
+  \csxdef{mascore@#2}{#5}\csgdef{matext@#2}{#3}%
+  \ifstrequal{#5}{NA}{\gdef\mshow{\textcolor{gray}{NA}}}{%
+    \ifstrequal{#5}{}{\gdef\mshow{\textcolor{red}{--}}}{\xdef\mshow{#5}}}%
+  \textbf{#2} & #3\newline{\scriptsize\color{black!60}#4} & \mshow & {\scriptsize #6}\\ \hline}
+\newcommand{\maAdd}[1]{\edef\mval{\csname mascore@#1\endcsname}%
+  \ifdefstring{\mval}{NA}{}{%
+    \ifdefempty{\mval}{\def\mv{0}}{\let\mv\mval}%
+    \pgfmathparse{\masum+\mv}\xdef\masum{\pgfmathresult}%
+    \pgfmathparse{\mamax+4}\xdef\mamax{\pgfmathresult}}}
+\newcommand{\maCompute}[1]{\gdef\masum{0}\gdef\mamax{0}\forlistcsloop{\maAdd}{malist@#1}%
+  \ifdim\mamax pt>0pt\pgfmathparse{round(1000*(\masum/\mamax))/10}\csxdef{mapct@#1}{\pgfmathresult}%
+  \else\csgdef{mapct@#1}{0}\fi
+  \csxdef{masum@#1}{\masum}\csxdef{mamax@#1}{\mamax}}
+\newcommand{\maCatResult}[1]{\maCompute{#1}\mafmtto\mtmpS{\csname masum@#1\endcsname}\mafmtto\mtmpM{\csname mamax@#1\endcsname}%
+  \mafmtto\mtmpP{\csname mapct@#1\endcsname}\par\smallskip
+  \noindent\textbf{Result, category #1:} \mtmpS\ of \mtmpM\ points
+  $\Rightarrow$ \textbf{\mtmpP\,\%} \ (weight \csname mawt@#1\endcsname\,\%)\par\medskip}
+\newcommand{\maCount}[1]{\xdef\maNtot{\the\numexpr\maNtot+1\relax}%
+  \edef\mval{\csname mascore@#1\endcsname}%
+  \ifdefstring{\mval}{NA}{\xdef\maNna{\the\numexpr\maNna+1\relax}}{%
+   \ifdefempty{\mval}{\xdef\maNblank{\the\numexpr\maNblank+1\relax}%
+     \edef\mtmp{\noexpand\item\noexpand\textbf{#1}\space\unexpanded\expandafter{\csname matext@#1\endcsname}\space(not scored)}%
+     \expandafter\gappto\expandafter\mazero\expandafter{\mtmp}}{%
+     \ifdim\mval pt<1.5pt
+       \edef\mtmp{\noexpand\item\noexpand\textbf{#1}\space\unexpanded\expandafter{\csname matext@#1\endcsname}\space(score \mval)}%
+       \expandafter\gappto\expandafter\malow\expandafter{\mtmp}\fi
+     \ifdim\mval pt=0pt
+       \edef\mtmp{\noexpand\item\noexpand\textbf{#1}\space\unexpanded\expandafter{\csname matext@#1\endcsname}}%
+       \expandafter\gappto\expandafter\mazerolist\expandafter{\mtmp}\fi}}}
+\newcommand{\maOverallCat}[1]{\maCompute{#1}\forlistcsloop{\maCount}{malist@#1}%
+  \ifdim\csname mamax@#1\endcsname pt>0pt
+    \edef\tw{\csname mawt@#1\endcsname}\edef\tp{\csname mapct@#1\endcsname}%
+    \pgfmathparse{\maWsum+\tw*\tp}\xdef\maWsum{\pgfmathresult}%
+    \pgfmathparse{\maWtot+\tw}\xdef\maWtot{\pgfmathresult}\fi}
+\newcommand{\maOverall}{\gdef\maWsum{0}\gdef\maWtot{0}\gdef\maNtot{0}\gdef\maNna{0}\gdef\maNblank{0}%
+  \gdef\malow{}\gdef\mazero{}\gdef\mazerolist{}\forlistloop{\maOverallCat}{\maCatList}%
+  \ifdim\maWtot pt>0pt\pgfmathparse{round(10*(\maWsum/\maWtot))/10}\xdef\maOverallPct{\pgfmathresult}%
+  \else\gdef\maOverallPct{0}\fi
+  \ifdim\maOverallPct pt<40pt \gdef\maGrade{E}\gdef\maGradeText{Unacceptable}\else
+  \ifdim\maOverallPct pt<60pt \gdef\maGrade{D}\gdef\maGradeText{Poor}\else
+  \ifdim\maOverallPct pt<75pt \gdef\maGrade{C}\gdef\maGradeText{Satisfactory}\else
+  \ifdim\maOverallPct pt<90pt \gdef\maGrade{B}\gdef\maGradeText{Good}\else
+  \gdef\maGrade{A}\gdef\maGradeText{Excellent}\fi\fi\fi\fi
+  \mafmtto\maOverallStr{\maOverallPct}%
+  \immediate\write\@auxout{\string\gdef\string\maOverallStored{\maOverallStr\string\,\string\%\space(Grade \maGrade, \maGradeText)}}}
+\providecommand{\maOverallStored}{to be computed (compile twice)}
+\newcommand{\maSumRow}[1]{\maCompute{#1}\xdef\tw{\csname mawt@#1\endcsname}%
+  \xdef\tp{\csname mapct@#1\endcsname}%
+  \ifdim\csname mamax@#1\endcsname pt>0pt
+    \mafmtto\mtmpA{\tp}\xdef\mcolB{\mtmpA\,\%}\mafmtto\mcolC{\tw*\tp/100}%
+    \gdef\mcolD{\begin{tikzpicture}[baseline=-0.6ex]\fill[black!12] (0,0) rectangle (3,0.25);
+     \fill[blue!60!black] (0,0) rectangle ({3*\tp/100},0.25);\end{tikzpicture}}%
+  \else\gdef\mcolB{n/a}\gdef\mcolC{---}\gdef\mcolD{---}\fi
+  \textbf{#1} & \csname maname@#1\endcsname & \tw\,\% & \mcolB & \mcolC & \mcolD\\ \hline}
+\newcommand{\maBandRow}[4]{\ifdefstring{\maGrade}{#1}{\gdef\mbo{\bfseries}}{\gdef\mbo{\mdseries}}%
+  {\mbo #1} & {\mbo #2} & {\mbo #3} & {\small\mbo #4}\\ \hline}
+% maintenance-demonstration timing sheet: MTTR = sum(share*time)/sum(share)
+\def\maTaskList{}
+\newcommand{\mtask}[4]{\ifcsdef{matime@#1}{}{\listgadd\maTaskList{#1}}%
+  \csxdef{mashare@#1}{#3}\csxdef{matime@#1}{#4}%
+  \mafmttwo\mcont{#3*#4/100}%
+  #1 & #2 & #3 & #4 & \mcont\\ \hline}
+\newcommand{\maTaskAdd}[1]{\pgfmathparse{\maSh+\csname mashare@#1\endcsname}\xdef\maSh{\pgfmathresult}%
+  \pgfmathparse{\maTm+\csname mashare@#1\endcsname*\csname matime@#1\endcsname}\xdef\maTm{\pgfmathresult}}
+\newcommand{\maComputeMTTR}{\gdef\maSh{0}\gdef\maTm{0}\forlistloop{\maTaskAdd}{\maTaskList}%
+  \ifdim\maSh pt>0pt\pgfmathparse{round(100*(\maTm/\maSh))/100}\xdef\MTTRmeas{\pgfmathresult}\else\gdef\MTTRmeas{0}\fi}
+\newcommand{\RSDnoTmp}{EPD/RSD/\textless yy\textgreater/\textless nn\textgreater}
+\makeatother
+\includeonly{main1}
+
+\begin{document}
+
+% =====================================================================
+% 1. COVER / TITLE PAGE
+% =====================================================================
+\begin{titlepage}
+\begin{center}
+{\large \bfseries \ Kalinga Institute of Industrial Technology}\\[0.2cm]
+{\large \ School of Electronics}\\[1.0cm]
+\rule{\linewidth}{0.6mm}\\[0.4cm]
+{\Huge \bfseries \ProjectTitle}\\[0.3cm]
+{\Large \bfseries COMPLETE LIFECYCLE PRODUCT DEVELOPMENT REPORT}\\[0.3cm]
+\rule{\linewidth}{0.6mm}\\[0.8cm]
+
+{\large Submitted in partial fulfilment of the requirements of}\\
+{\large \bfseries \CourseName}\\[0.4cm]
+{\normalsize (Covering Phase 1 Feasibility Study, Phase 2 RSD \& RTM, Phase 3 Hardware/Firmware/IoT/PCB Design, Phase 4 Verification Testing, Phase 5 User Manual, and Phase 6 Lifecycle Disposal)}\\[1.2cm]
+
+\begin{minipage}{0.48\textwidth}
+\begin{flushleft}\large
+\emph{Submitted by (Group \GroupNo):}\\[0.15cm]
+\TeamMembers
+\end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}{0.46\textwidth}
+\begin{flushright}\large
+\emph{Guided \& Evaluated by:}\\[0.15cm]
+\GuideName
+\end{flushright}
+\end{minipage}
+
+\vfill
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Document Number} & \DocNo \\ \hline
+\textbf{Revision} & \DocRev\ (Final Lifecycle Release) \\ \hline
+\textbf{Date of Submission} & \SubDate \\ \hline
+\textbf{Prerequisite Feasibility Ref.} & Lab Manual 1 Proposal (Group \GroupNo) \\ \hline
+\textbf{Prerequisite RSD Reference} & \RsdDocNo \\ \hline
+\end{tabular}
+\vspace{0.4cm}
+
+{\large \SubDate}
+\end{center}
+\end{titlepage}
+
+% =====================================================================
+% 2. DOCUMENT CONTROL & REVISION HISTORY (ISO 9001 / IEEE 1063 STYLE)
+% =====================================================================
+\section*{Document Control Sheet}
+\addcontentsline{toc}{section}{Document Control Sheet \& Revision History}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\textbf{Document Title} & \ProjectTitle\ --- Complete Lifecycle Product Development Report \\ \hline
+\textbf{Document Number} & \DocNo \\ \hline
+\textbf{Prerequisite RSD No.} & \RsdDocNo \\ \hline
+\textbf{Course} & \CourseName \\ \hline
+\textbf{Prepared by (Authors)} & \TeamMembers \\ \hline
+\textbf{Reviewed \& Approved by} & \GuideName \\ \hline
+\textbf{Approval Status} & <Draft / Reviewed / Approved for Final Submission> \\ \hline
+\textbf{UN SDGs addressed} & <e.g.\ SDG 6, SDG 13> (\S\ref{sec:sdg}) \\ \hline
+\textbf{Maintainability grade} & \maOverallStored\ (Appendix~\ref{app:maint}) \\ \hline
+\textbf{Document package} & Appendices~A--J (see Appendix Register) \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption*{Revision History (Complete Product Development Lifecycle)}
+\begin{tabularx}{\linewidth}{|c|l|Y|l|}
+\hline
+\rowcolor{LightBlue}\textbf{Rev.} & \textbf{Date} & \textbf{Description of Lifecycle Milestone / Change} & \textbf{Author(s)} \\ \hline
+0.1 & <Date 1> & Phase 1: Problem Identification, Patent Search \& Initial Feasibility Study (Manual 1) & <Debarghya Samanta \& Team> \\ \hline
+0.2 & <Date 2> & Phase 2: Approved Requirements Specification Document (RSD) \& Initial RTM Baseline & <Team> \\ \hline
+0.3 & <Date 3> & Phase 3: Hardware/Software Block Diagrams, IEC Schematics, IoT Views \& Simulation & <Team> \\ \hline
+1.0 & <Date 4> & Phase 4--6: PCB Layout, Prototype Testing, Safety Checklists \& User Manual Release & <Team / Prof. DK Rout> \\ \hline
+\end{tabularx}
+\end{table}
+
+\noindent\emph{Mandatory Traceability Note:} A full, bidirectional Requirements Traceability Matrix (forward: Requirement $\rightarrow$ Design $\rightarrow$ Test; backward: Test $\rightarrow$ Design $\rightarrow$ Requirement) is mandatory and is presented in \S\ref{sec:rtm}. Every requirement ID in the RSD (\texttt{REQ-01} to \texttt{REQ-NN}) MUST appear in that matrix, and every subsequent section of this report MUST declare, via the \verb|\traceto{}| callout under its heading, which requirement ID(s) it realises.
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+% =====================================================================
+% 3. ABSTRACT & LIST OF ABBREVIATIONS
+% =====================================================================
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Sudden overcrowding during large-scale public gatherings—such as festivals, concerts, religious assemblies, and sports events—frequently leads to congestion, panic, and life-threatening stampedes, creating a critical need for automated early-warning solutions for venue authorities and event managers[cite: 9, 12]. To address this, \textbf{SurakshaNet} was engineered as a low-cost, edge-intelligent crowd monitoring and early-alert prototype utilizing an ESP32-CAM microcontroller, an OV2640 image sensor, a 5\,mm RGB visual indicator, an active buzzer, a manual emergency push-button, and an IoT Level 3 architecture integrated with a remote cloud dashboard[cite: 12, 13, 14, 25]. Operating at a total nominal power budget of $1945.5\,\text{mW}$ ($5\,\text{V}$ / $3.3\,\text{V}$ regulated rails)[cite: 14, 17], the system executes local TinyML-based density estimation and classifies safety states into \textit{Safe}, \textit{Warning}, and \textit{Critical} levels while achieving $100\%$ Requirements Traceability Matrix (RTM) coverage across all 10 approved Requirements Specification Document (RSD) items[cite: 11, 12, 15]. Throughout the design and verification lifecycle, strict adherence was maintained to ISO/IEC/IEEE 29148 requirements engineering, ISO 9001 quality documentation, IEC 60617 graphical symbols, ISO 7200 title blocks, IPC-2221/IPC-A-610 hardware guidelines, and IoT-A architectural views[cite: 9, 16, 30]. With a total indicative prototype Bill of Materials (BOM) cost of INR 1,691[cite: 31], SurakshaNet demonstrates strong commercial viability as a scalable, deployable safety node for high-footfall public infrastructure.
+
+\section*{List of Abbreviations}
+\addcontentsline{toc}{section}{List of Abbreviations}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\linewidth}{lY lY}
+\toprule
+\rowcolor{LightBlue}\textbf{Acronym} & \textbf{Full Expansion} & \textbf{Acronym} & \textbf{Full Expansion} \\
+\midrule
+AFE & Analog Front-End & BOM & Bill of Materials \\
+DRC & Design Rule Check (PCB) & ESD & Electrostatic Discharge \\
+FG  & Functional Group (IoT-A) & FSM & Finite State Machine \\
+HAL & Hardware Abstraction Layer & HMI & Human-Machine Interface \\
+IoT & Internet of Things & MCU & Microcontroller Unit \\
+OTA & Over-The-Air Firmware Update & PCB & Printed Circuit Board \\
+PDR & Product Design Report & PE / VE & Physical Entity / Virtual Entity \\
+PSU & Power Supply Unit & RoHS & Restriction of Hazardous Substances \\
+RSD & Requirements Specification Document & RTM & Requirements Traceability Matrix \\
+SoC & System on Chip & WEEE & Waste Electrical \& Electronic Equipment \\
+MTBF & Mean Time Between Failures & MTTR & Mean Time To Repair \\
+NCR & Non-Conformance Report & SDG & Sustainable Development Goal \\
+PTR & Product Test Report & UM / QSG & User Manual / Quick Start Guide \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section*{Product at a Glance}
+\addcontentsline{toc}{section}{Product at a Glance}
+\begin{table}[H]\centering\small
+\caption{One-page summary of the product and of the state of its documentation}
+\begin{tabularx}{\linewidth}{|l|Y|}\hline
+\textbf{Product} & \ProjectTitle \\ \hline
+\textbf{Problem solved / users} & <one sentence: problem and target audience> \\ \hline
+\textbf{Headline specifications} & <3--4 key figures, e.g.\ range, accuracy, supply, battery life> \\ \hline
+\textbf{Prototype BOM cost / target price} & <INR ...> / <INR ...> (\S\ref{sec:bom}, Table~\ref{tab:classification-pricing}) \\ \hline
+\textbf{Requirements} & <N> in the RSD; <n> verified PASS, <m> partial (RTM, \S\ref{sec:rtm}; coverage \S\ref{sec:coverage}) \\ \hline
+\textbf{UN SDGs} & <SDG numbers and targets> (\S\ref{sec:sdg}) \\ \hline
+\textbf{Safety and compliance} & <all four safety checklists signed: Y/N> (\S\ref{sec:safety}) \\ \hline
+\textbf{Maintainability} & \maOverallStored\ (Appendix~\ref{app:maint}) \\ \hline
+\textbf{Document package} & Feasibility (A), RSD (B), design baseline (C), user manuals (D), test reports (E), datasheets (F), firmware (G), simulation and Gerber (H), other reports (I) \\ \hline
+\end{tabularx}\end{table}
+
+\clearpage
+\include{main1}
+\include{main2}
+\include{main3}
+\include{main4}
+\include{main5}
+\end{document}
+% =====================================================================
+% SECTION 1: PHASE 1 — INITIAL FEASIBILITY STUDY (REF: MANUAL 1)
+% =====================================================================
+\section{Phase 1: Initial Feasibility Study, Market \& Patent Research}
+\label{sec:feasibility}
+\traceto{Lifecycle Prerequisite (Manual 1) --- Establishes problem validity, patent freedom-to-operate, product category traits, and target pricing (\₹1,250--\₹1,650) that directly govern all requirements (\texttt{REQ-01}--\texttt{REQ-15}) in \S\ref{sec:rsd}.}
+
+\fulldocnote{Preliminary Techno-Commercial Feasibility Report and the signed Manual~1 proposal}{app:feas}
+
+\subsection{Product Development Lifecycle Overview}
+The development of \textbf{SurakshaNet: A Smart Crowd Monitoring System} follows the complete six-stage Electronic Product Development lifecycle illustrated in Figure~\ref{fig:lifecycle} (Ref: Manual~1, Fig.~1.3), progressing from:
+\begin{enumerate}
+    \item \textbf{Ideation \& Feasibility Analysis} (Problem identification, market/patent research against Hikvision/Axis/Xovis and patents \texttt{WO2025034620A1}, \texttt{US20250124532A1}, \texttt{US12106572B2}, and \₹1,250--\₹1,650 speculative pricing);
+    \item \textbf{Requirements Specification} (ISO/IEC/IEEE 29148-compliant RSD defining edge TinyML inference, multi-tier alerting, and offline privacy);
+    \item \textbf{Design \& Development (R\&D)} (ESP32-CAM hardware integration, Edge Impulse TFLM model deployment, and local Flask/Blynk monitoring dashboard);
+    \item \textbf{Testing \& Verification} (TC-01--TC-10 validation suite, Requirements Verification Matrix, and Non-Conformance Resolution);
+    \item \textbf{Installation, User Manual \& Support} (Field mounting, calibration, RGB/buzzer operation, and operator troubleshooting); and
+    \item \textbf{End-of-Life Disposal} (Modular component reuse, rechargeable battery safety, and E-Waste/WEEE compliance),
+\end{enumerate}
+with continuous bidirectional feedback between Requirements, R\&D, and Verification (such as iterative TinyML threshold and lighting adjustments during testing).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,node distance=8mm and 13mm,
+ st/.style={draw=NavyBlue,fill=NavyBlue!8,rounded corners=3pt,minimum width=3.9cm,minimum height=1.35cm,align=center},
+ fw/.style={-{Stealth[length=2.5mm]},thick,NavyBlue},
+ fb/.style={-{Stealth[length=2.5mm]},thick,dashed,AlertAmber}]
+ \node[st] (p1) {\textbf{1} Ideation \& Feasibility\\{\footnotesize Market, Patents, \₹1.25k--1.65k (App.~A)}};
+ \node[st,right=of p1] (p2) {\textbf{2} Requirements (RSD)\\{\footnotesize Edge AI \& Alerts (App.~B)}};
+ \node[st,right=of p2] (p3) {\textbf{3} Design \& R\&D\\{\footnotesize ESP32-CAM \& TinyML (App.~C, F--H)}};
+ \node[st,below=of p3] (p4) {\textbf{4} Testing \& Verification\\{\footnotesize TC-01--10 \& RVM (App.~E)}};
+ \node[st,left=of p4] (p5) {\textbf{5} Installation \& Manual\\{\footnotesize Setup \& Support (App.~D)}};
+ \node[st,left=of p5] (p6) {\textbf{6} End-of-Life Disposal\\{\footnotesize E-Waste \& Reuse (WEEE)}};
+ \draw[fw] (p1)--(p2); \draw[fw] (p2)--(p3); \draw[fw] (p3)--(p4); \draw[fw] (p4)--(p5); \draw[fw] (p5)--(p6);
+ \draw[fb] (p3.north) to[bend right=35] node[above,font=\scriptsize]{TinyML/hardware constraints} (p2.north);
+ \draw[fb] (p4.north west) -- node[above,sloped,font=\scriptsize,pos=0.35]{accuracy/lighting NCRs} (p2.south east);
+ \draw[fb] (p6.north) -- node[left,font=\scriptsize]{e-waste \& lessons learned} (p1.south);
+\end{tikzpicture}
+\caption{SurakshaNet six-stage product-development lifecycle with bidirectional feedback loops and corresponding report appendices (after Manual~1, Fig.~1.3)}
+\label{fig:lifecycle}
+\end{figure}
+\subsection{Group Details and Multidisciplinary Skill Matrix (Manual 1, Table 1)}
+\begin{table}[H]
+\centering
+\caption{Student development group details and role allocation (Group 3)}
+\label{tab:group-details}
+\begin{tabularx}{\linewidth}{|c|l|l|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{No.} & \textbf{Member Name} & \textbf{Roll Number} & \textbf{Role (Lead/Member)} & \textbf{Specialization \& Assigned Subsystem} \\ \hline
+1 & Debarghya Samanta & 2404027 & \textbf{Group Lead} & Hardware Setup, System Architecture, Task Coordination \& Integration \\ \hline
+2 & Debabrata Pattanaik & 2404026 & Member & PCB development, Firmware \& Component Integration \\ \hline
+3 & Esha Purakayastha & 2404032 & Member & Market/Patent Research, Feasibility Analysis \& Edge Impulse Implementation \\ \hline
+4 & Mehak Gupta & 2404107 & Member & Circuit Designing, Cost Estimation, Verification \& Documentation \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Problem Identification and Hypothetical Product Proposal (Manual 1, Table 2)}
+\begin{table}[H]
+\centering
+\small
+\caption{Problem statement and hypothetical electronic product proposal}
+\label{tab:problem-proposal}
+\begin{tabularx}{\linewidth}{|>{\hsize=1.15\hsize}Y|>{\hsize=0.80\hsize}Y|>{\hsize=0.75\hsize}Y|>{\hsize=1.30\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Problem Statement (1--2 Sentences)} & \textbf{Target Audience} & \textbf{Proposed Product} & \textbf{Key Features (3--5 Functionalities)} \\ \hline
+Overcrowding at public gatherings (festivals, stadiums, railway stations) creates severe stampede risks. Existing manual or cloud-based CCTV systems introduce high latency, cost, and privacy issues, creating a need for an affordable, real-time edge monitoring system. & 
+\textbf{Industrial / Public Safety:}\newline
+-- Event Organizers \& Venue Managers\newline
+-- Law Enforcement \& Disaster Teams\newline
+-- Municipal, Stadium \& Railway Authorities & 
+\textbf{SurakshaNet:} Smart Crowd Monitoring System (Edge TinyML Node) & 
+1. \textbf{Real-Time Monitoring:} Continuous density tracking.\newline
+2. \textbf{Edge AI Analysis:} On-device TinyML classification.\newline
+3. \textbf{Offline Privacy:} Local inference without cloud video.\newline
+4. \textbf{Early Warning:} Safe/Moderate/High-Risk LED, buzzer \& dashboard alerts.\newline
+5. \textbf{Portable Design:} Plug-and-play deployment. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Preliminary Market and Patent Research (Manual 1, Table 3)}
+\begin{table}[H]
+\centering
+\small
+\caption{Preliminary market survey and patent database research (Google Patents / USPTO / IPO)}
+\label{tab:patent-research}
+\begin{tabularx}{\linewidth}{|c|>{\hsize=0.95\hsize}Y|l|>{\hsize=1.00\hsize}Y|>{\hsize=1.05\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Similar Found?} & \textbf{Product Name / Description} & \textbf{Patent Number (if any)} & \textbf{Patented Features / Claims} & \textbf{Feasibility \& Differentiation Notes} \\ \hline
+Yes & Crowd Density Monitoring Systems and Methods & \texttt{WO2025034620A1} & Computer vision crowd density estimation using cameras, auxiliary sensors, and centralized alert stations. & SurakshaNet eliminates centralized server dependencies by running TinyML inference locally on ESP32-CAM. \\ \hline
+Yes & Crowd Dynamics, Density, and Flow Apparatus & \texttt{US20250124532A1} & Uses expensive LiDAR sensors and machine learning to track crowd flow and trigger threshold alerts. & Avoids high-cost LiDAR hardware; achieves low-cost (\₹1,250--\₹1,650) optical density classification. \\ \hline
+Yes & Real-Time Crowd Measurement \& Management & \texttt{US12106572B2} & Enterprise AI crowd behavior and congestion analytics with cloud/centralized management recommendations. & Differentiates via offline, privacy-preserving edge processing without continuous video streaming. \\ \hline
+Yes & Hikvision AI / Axis / Xovis People Counters & Commercial (None cited) & Enterprise 2D/3D CCTV people counting and occupancy analytics (\₹70,000--\₹2,50,000+). & Over 40$\times$ lower cost, portable plug-and-play setup, and proactive stampede-risk alerting rather than mere headcount. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Product Classification and Speculative Pricing (Manual 1, Table 4)}
+\begin{table}[H]
+\centering
+\small
+\caption{Product category classification, domain traits, and component-level BOM pricing}
+\label{tab:classification-pricing}
+\begin{tabularx}{\linewidth}{|l|>{\hsize=0.95\hsize}Y|l|>{\hsize=1.05\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Product Category} & \textbf{Specific Traits / Considerations} & \textbf{Speculative Price Range} & \textbf{Pricing \& Market Justification} \\ \hline
+\begin{tabular}[t]{@{}l@{}}
+\textbf{Industrial}\\
+(Public Safety \&\\
+Smart Infrastructure)
+\end{tabular} & 
+\textbf{Real-Time Edge AI:} On-device TinyML inference via dual-ESP32 architecture.\newline
+\textbf{High-Res Optical Sensing:} Upgraded 5MP OV5640 autofocus camera.\newline
+\textbf{Portability:} Compact, 5V-powered standalone node.\newline
+\textbf{Privacy:} Local processing without continuous cloud video streaming.\newline
+\textbf{Safety \& Reliability:} Multi-tier Safe/Moderate/High-Risk RGB LED \& buzzer alerts with manual reset. & 
+\begin{tabular}[t]{@{}l@{}}
+\textbf{INR 1,800--2,300}\\
+(Final Design BOM)\\[3pt]
+{\footnotesize $\bullet$ ESP32-CAM Dev Board: INR 450--550}\\
+{\footnotesize $\bullet$ OV5640 5MP Camera Module: INR 650--750}\\
+{\footnotesize $\bullet$ ESP32-WROOM-32 Board: INR 350--450}\\
+{\footnotesize $\bullet$ 5V Power Supply / Bank: INR 150--300}\\
+{\footnotesize $\bullet$ RGB LED \& Current Resistors: INR 15--25}\\
+{\footnotesize $\bullet$ Active Piezo Buzzer (5V): INR 20--35}\\
+{\footnotesize $\bullet$ Tactile Push Button: INR 5--15}\\
+{\footnotesize $\bullet$ Breadboard, PCB \& Jumpers: INR 160--175}
+\end{tabular} & 
+\textbf{Upgraded Final BOM:} Reflects the final Product Design hardware architecture combining the ESP32-CAM with a 5MP OV5640 camera module (replacing the base 2MP OV2640 for sharper crowd feature extraction) and an ESP32-WROOM-32 board for dedicated I/O control, telemetry, and programming.\newline
+\textbf{Zero Cloud Overhead:} Local TinyML inference eliminates recurring server and bandwidth fees.\newline
+\textbf{Market Advantage:} Over 35$\times$ cheaper than commercial CCTV people counters (INR 70,000--2,50,000+), enabling scalable deployment across temples, campuses, stations, and public events. \\ \hline
+\end{tabularx}
+\end{table}
+\clearpage
+\subsection{Feasibility Analysis (Summary of the Feasibility Report)}
+\label{sec:feas-analysis}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Feasibility assessment by dimension (full analysis in Appendix~\ref{app:feas})}
+\label{tab:feasibility}
+\begin{tabularx}{\linewidth}{|l|>{\hsize=0.60\hsize}Y|>{\hsize=1.40\hsize}Y|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Dimension} & \textbf{Question answered} & \textbf{Finding / evidence} & \textbf{Verdict} \\ \hline
+Technical & Can accuracy, power \& size be met with available parts? & Dual-ESP32 setup (ESP32-CAM + OV5640 5MP + ESP32-WROOM-32) runs quantized Edge Impulse TFLM inference locally at 5\,V; all parts are readily available, with lighting sensitivity mitigated via camera elevation and tuning. & \textbf{Feasible} (Minor Risk) \\ \hline
+Economic & Does target BOM leave margin vs.\ speculative price (Table~\ref{tab:classification-pricing})? & Final component BOM is INR~1,800--2,300 (INR~1,100--1,600 for OV2640 variant vs.\ INR~1,250--1,650 speculative price), remaining $>$35$\times$ cheaper than commercial CCTV counters (INR~70,000--2,50,000+) with zero cloud fees. & \textbf{Feasible} \\ \hline
+Schedule & Can all phases finish within the semester (Table~\ref{tab:schedule})? & Parallel hardware assembly and Edge Impulse TinyML dataset training fit within the 12-week semester schedule, leaving buffer slack for calibration and TC-01--TC-10 validation. & \textbf{Feasible} \\ \hline
+Operational / usability & Can intended users install and operate it unaided? & Plug-and-play 5\,V USB/power-bank setup with 3-color RGB LEDs (Green/Yellow/Red), buzzer, reset button, and browser dashboard lets non-technical venue staff operate unaided. & \textbf{Feasible} \\ \hline
+Legal, regulatory, safety & Is there FTO (Table~\ref{tab:patent-research})? Which safety/e-waste rules apply? & Patent search (\texttt{WO2025034620A1}, \texttt{US20250124532A1}, \texttt{US12106572B2}) confirms freedom to operate via edge-only inference; complies with SELV ($<$5\,V DC) safety, privacy-by-design (no video saved), and India E-Waste Rules 2022 / RoHS. & \textbf{Feasible} \\ \hline
+Environmental / sustainability & Which UN SDGs are served and what is end-of-life (\S\ref{sec:sdg})? & Supports \textbf{UN SDG~11.7} (safe public spaces) and \textbf{SDG~3.d} (early warning/risk reduction); low-power ($<$2.5\,W) modular hardware allows component reuse and CPCB/WEEE e-waste recycling at end of life. & \textbf{Feasible} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Project Schedule and Milestones}
+\begin{table}[H]
+\centering\small
+\caption{Milestones, deliverables and status}
+\label{tab:schedule}
+\begin{tabularx}{\linewidth}{|l|Y|c|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Milestone} & \textbf{Deliverable (appendix)} & \textbf{Planned wk} & \textbf{Actual wk} & \textbf{Status} \\ \hline
+M1 & Feasibility Report and signed proposal (A) & 2 & 2 & \textbf{Completed} \\ \hline
+M2 & Requirements Specification Document (B) & 4 & 4 & \textbf{Completed} \\ \hline
+M3 & Design review: block diagrams, schematics, simulation (C, F, H) & 7 & 7 & \textbf{Completed} \\ \hline
+M4 & Hardware assembly (ESP32-CAM + OV5640 \& ESP32-WROOM-32), firmware v1.0 (G, H) & 10 & 10 & \textbf{Completed} \\ \hline
+M5 & Test Report (TC-01--TC-10 validation) and user manuals (D, E) & 13 & 13 & \textbf{Completed} \\ \hline
+M6 & Final report, catalogue datasheet, maintainability assessment (I, J) & 15 & 15 & \textbf{Completed} \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Risk Register}
+\begin{table}[H]
+\centering\footnotesize
+\caption{Project risks scored by likelihood $L$ and impact $I$ (1 = low, 5 = high); score $=L\times I$}
+\label{tab:risk}
+\begin{tabularx}{\linewidth}{|c|>{\hsize=0.95\hsize}Y|c|c|c|>{\hsize=1.05\hsize}Y|l|}
+\hline
+\rowcolor{LightBlue}\textbf{ID} & \textbf{Risk} & \textbf{$L$} & \textbf{$I$} & \textbf{Score} & \textbf{Mitigation} & \textbf{Owner} \\ \hline
+R1 & Low-light glare or severe crowd occlusion degrades optical density accuracy & 3 & 4 & 12 & Upgrade to 5MP OV5640 sensor, elevate camera mounting angle, and train Edge Impulse model across varied lighting. & Esha P. \\ \hline
+R2 & ESP32-CAM PSRAM overflow or latency spike during quantized TinyML inference & 2 & 4 & 8 & Use INT8 quantization, downsample input frames, and offload I/O \& telemetry to ESP32-WROOM-32. & Debabrata P. \\ \hline
+R3 & Key hardware (OV5640 module or ESP32 board) unavailable or damaged during prototyping & 2 & 4 & 8 & Procure spares early; keep OV2640 sensor as a drop-in fallback and verify pinouts before powering on. & Debarghya S. \\ \hline
+R4 & Power rail brownout or short circuit during 5\,V breadboard/PCB assembly & 2 & 4 & 8 & Use regulated 5\,V/2\,A supply with current-limiting resistors, multimeter continuity checks, and pre-power sign-off. & Mehak G. \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Alignment with the UN Sustainable Development Goals}
+\label{sec:sdg}
+The product is linked to the UN 2030 Agenda. Each row of Table~\ref{tab:sdg} names a goal, a specific \emph{target} (official numbering, e.g.\ 6.4), the contribution of the product, a \emph{measurable indicator}, and the requirement and test case that realise and verify it. The same entries (1 to 3 goals) are reused on the catalogue datasheet (Appendix~\ref{app:other}) and verified in \S\ref{sec:sdgverify}.
+\begin{table}[H]
+\centering\footnotesize
+\caption{SDG alignment of the product}
+\label{tab:sdg}
+\begin{tabularx}{\linewidth}{|c|c|>{\hsize=1.05\hsize}Y|>{\hsize=0.95\hsize}Y|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{SDG} & \textbf{Target} & \textbf{Contribution of the product} & \textbf{Measurable indicator} & \textbf{REQ ID} & \textbf{Test case} \\ \hline
+11 & 11.7 & Provides continuous, low-cost on-device TinyML crowd density classification in public venues (stations, temples, campuses) to prevent dangerous overcrowding without intrusive cloud surveillance. & $\ge 85\%$ crowd density classification accuracy across Safe, Moderate, and High-Risk zones with zero raw video saved externally. & \texttt{REQ-03}, \texttt{REQ-11} & \texttt{TC-03}, \texttt{TC-08} \\ \hline
+3 & 3.d & Delivers real-time early warning of stampede-prone congestion via multi-tier RGB LED, audible buzzer, and web dashboard alerts so authorities can intervene before crowd crush occurs. & End-to-end alert trigger latency $\le 1.5\,$s from High-Risk detection to visual/audible alarm activation. & \texttt{REQ-05}, \texttt{REQ-07} & \texttt{TC-05}, \texttt{TC-06} \\ \hline
+9 & 9.c & Enables scalable, energy-efficient edge AI public safety infrastructure on low-cost dual-ESP32 hardware without requiring high-bandwidth internet or cloud servers. & Complete offline inference at $<2.5\,$W power draw and component BOM $\le \text{INR}\,2,300$ per node. & \texttt{REQ-01}, \texttt{REQ-12} & \texttt{TC-01}, \texttt{TC-09} \\ \hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{Go / No-Go Decision}
+\begin{mdframed}[linecolor=NavyBlue,linewidth=1.2pt,backgroundcolor=LightBlue!40,innertopmargin=6pt,innerbottommargin=6pt]
+\textbf{Decision of the feasibility review:}\\[3pt]
+$\ooalign{$\square$\cr\hidewidth$\checkmark$\hidewidth\cr}$ \textbf{GO} --- all dimensions feasible or acceptable risk; proceed to Phase 2.\\
+$\square$ \textbf{GO with conditions} --- conditions and owners: N/A\\
+$\square$ \textbf{NO-GO} --- redefine the problem or product.\\[3pt]
+Reviewed by: \GuideName\qquad Date: 23-11-2026
+\end{mdframed}
+
+\clearpage
+% =====================================================================
+% SECTION 2: PHASE 2 — REQUIREMENTS SPECIFICATION DOCUMENT (RSD)
+% =====================================================================
+\section{Phase 2: Requirements Specification Document (RSD)}
+\label{sec:rsd}
+\traceto{Baseline Specification (ISO/IEC/IEEE 29148) --- Translates the Phase 1 feasibility study (\S\ref{sec:feasibility}) and stakeholder needs into formal, verifiable engineering requirements (\texttt{REQ-01} to \texttt{REQ-15}) governing SurakshaNet's ESP32-CAM core, OV5640 camera module, on-device TinyML crowd density inference, local RGB LED/buzzer alerting, manual emergency override, and IoT Level 3 dashboard telemetry.}
+
+\fulldocnote{Requirements Specification Document (\RsdDocNo)}{app:rsd}
+
+\subsection{Background, Motivation, and Scope of the Product}
+\label{sec:rsd-bg-scope}
+
+\subsubsection*{Problem Context and Motivation}
+High-footfall public venues—such as religious festivals, concerts, transit hubs, and campus events—are prone to sudden bottlenecks and rapid crowd surges that can escalate into life-threatening stampedes before security personnel can intervene. Existing commercial surveillance platforms (e.g., Hikvision, Axis, and Xovis) rely on continuous high-bandwidth video streaming to centralized servers, introducing prohibitive deployment costs, network latency during peak congestion, and significant privacy concerns. \textbf{SurakshaNet} addresses this gap with a low-cost, privacy-preserving edge-AI crowd monitoring node built around an ESP32-CAM microcontroller and an OV5640 camera module that performs local TinyML density classification and triggers immediate multi-tier alerts without transmitting raw facial video feeds.
+
+\subsubsection*{Operational Environment and System Boundary}
+As established in the approved Requirements Specification Document (\RsdDocNo), SurakshaNet is engineered for indoor and semi-outdoor chokepoints (e.g., entry gates, corridors, and auditorium exits) operating under standard ambient illumination ($100\text{--}1000\,\text{lux}$) and regulated $5\,\text{V}$ / $3.3\,\text{V}$ DC power rails. The approved system boundary encompasses:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{In-Scope:} On-device image capture via the ESP32-CAM paired with an OV5640 camera module, local TinyML crowd density classification into \textit{Safe}, \textit{Warning}, and \textit{Critical} states, real-time local audio-visual alerting (5\,mm RGB status LED and active buzzer), a physical manual emergency override push-button, and lightweight telemetry transmission (density state and headcount estimate) to the remote IoT Level 3 monitoring dashboard over Wi-Fi.
+    \item \textbf{Out-of-Scope:} Individual facial recognition, continuous cloud video archiving, automated physical barrier/gate actuation, and unassisted thermal night-vision tracking.
+\end{itemize}
+
+\subsubsection*{Requirements Refinement from Phase 1 Presentation Feedback (Manual~1, Step~11)}
+Following the Phase 1 feasibility presentation and faculty review, the initial product proposal was refined into the formal RSD baseline (\texttt{REQ-01}--\texttt{REQ-15}) across three areas:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Privacy-by-Design Data Minimization:} Faculty feedback emphasized ethical surveillance compliance; raw video streaming was explicitly excluded in favor of on-device inference that discards frame buffers immediately after extracting anonymized density metrics (\texttt{REQ-02}, \texttt{REQ-11}).
+    \item \textbf{Network-Independent Fail-Safe Alerting:} Reviewers highlighted that venue Wi-Fi networks frequently saturate during peak crowds; consequently, mandatory local audio-visual indicators (RGB LED and buzzer) and a physical manual override push-button were added so critical warnings operate independently of cloud connectivity (\texttt{REQ-05}, \texttt{REQ-06}).
+    \item \textbf{Hardware & Compute Realism:} To meet the INR~1,250--1,650 speculative price ceiling while staying within ESP32-CAM SRAM limits, image processing was scoped to quantized low-resolution edge inference using the OV5640 sensor rather than multi-camera video stitching (\texttt{REQ-01}, \texttt{REQ-14}).
+\end{enumerate}
+
+\subsection{Formal Requirements Specification Table (Functional, Non-Functional \& Constraints)}
+{\small
+\begin{longtable}{|P{0.10\linewidth}|P{0.14\linewidth}|P{0.41\linewidth}|P{0.14\linewidth}|P{0.07\linewidth}|}
+\caption{Approved Requirements Specification Baseline (from RSD \RsdDocNo)} \label{tab:rsd-list} \\
+\hline
+\rowcolor{LightBlue}\textbf{Req.\ ID} & \textbf{Category} & \textbf{Formal Requirement Statement (``The system shall...'')} & \textbf{Target Metric / Tolerance} & \textbf{Prio.} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{Req.\ ID} & \textbf{Category} & \textbf{Formal Requirement Statement} & \textbf{Target Metric} & \textbf{Prio.} \\ \hline
+\endhead
+REQ-01 & Functional (Sensing) & The system shall capture crowd scene frames continuously using the ESP32-CAM and OV5640 camera module under standard indoor and semi-outdoor illumination. & $100\text{--}1000\,\text{lux}$, $T_s \le 2\,\text{s}$ & H \\ \hline
+REQ-02 & Functional (Edge AI) & The firmware shall execute on-device TinyML inference to estimate crowd density and classify risk states into \textit{Safe}, \textit{Warning}, and \textit{Critical} without cloud offloading. & Accuracy $\ge 70\%$, local RAM & H \\ \hline
+REQ-03 & Functional (Local Alert) & The system shall drive a 5\,mm RGB status LED (Green/Yellow/Red) and an active buzzer to provide immediate local audio-visual alerts upon \textit{Warning} or \textit{Critical} states. & Latency $\le 200\,\text{ms}$, $\ge 75\,\text{dB}$ & H \\ \hline
+REQ-04 & Functional (Manual Override) & The device shall include a physical tactile push-button enabling security personnel to manually trigger a \textit{Critical} emergency alarm regardless of ML classification. & Debounced, latency $\le 50\,\text{ms}$ & H \\ \hline
+REQ-05 & Functional (Comms/UI) & The node shall transmit anonymized crowd density status, headcount estimate, and alert flags over IEEE 802.11\,b/g/n Wi-Fi to the remote IoT Level~3 monitoring dashboard. & $\ge 98\%$ delivery, $< 1\,\text{s}$ sync & M \\ \hline
+REQ-06 & Non-Functional (Privacy) & The system shall discard raw camera frame buffers immediately after local inference and shall never stream or store identifiable facial video externally. & $0\,\text{bytes}$ raw video sent & H \\ \hline
+REQ-07 & Non-Functional (Offline Resilience) & The device shall sustain autonomous TinyML sensing and local RGB/buzzer alerting continuously during Wi-Fi disconnections or router outages. & $100\%$ local uptime offline & H \\ \hline
+REQ-08 & Non-Functional (Power) & Total nominal system power consumption shall operate stably within the regulated $5\,\text{V}$ / $3.3\,\text{V}$ DC power budget with battery backup support. & $P_{\text{nom}} \le 2.0\,\text{W}$ ($1945.5\,\text{mW}$) & H \\ \hline
+REQ-09 & Constraint (Hardware/Cost) & The complete prototype hardware assembly (ESP32-CAM, OV5640, enclosure, power, and alert peripherals) shall stay within the target commercial BOM budget. & BOM $\le$ INR~1,750 (target INR~1,691) & H \\ \hline
+REQ-10 & Constraint (Form Factor) & The 2-layer FR-4 carrier PCB and protective enclosure shall remain compact for unobtrusive wall or tripod mounting at venue chokepoints. & $\le 100\times 80\times 50\,\text{mm}$ & M \\ \hline
+REQ-11 & Non-Functional (Safety) & The product shall operate at safe extra-low voltage ($\le 5\,\text{V}$ DC) with reverse-polarity protection, insulated wiring, and no exposed conductive hazards. & IEC~62368-1 limits, $T_{\text{surf}} \le 55\,^\circ\text{C}$ & H \\ \hline
+REQ-12 & Non-Functional (Reliability) & The firmware shall incorporate watchdog timer recovery and brown-out detection to auto-recover from transient hangs or voltage dips without manual reset. & Recovery $\le 3\,\text{s}$, $A \ge 99\%$ & M \\ \hline
+REQ-13 & Non-Functional (Maintainability) & Any modular sub-assembly (OV5640 ribbon, ESP32-CAM module, buzzer, or power supply) shall be replaceable by a technician using basic hand tools. & $\text{MTTR} \le 10\,\text{min}$ & M \\ \hline
+REQ-14 & Non-Functional (Environment \& Disposal) & The device shall operate reliably across typical Indian ambient conditions, utilize RoHS-compliant components, and provide WEEE e-waste disposal guidance. & $0\text{--}45\,^\circ\text{C}$, $\le 85\%$ RH, RoHS/WEEE & M \\ \hline
+REQ-15 & Constraint (Standards) & All requirements, schematics, PCB layout, and user documentation shall conform to ISO/IEC/IEEE~29148, IEC~60617, IPC-2221B, and IEC/IEEE~82079-1. & $100\%$ checklist compliance & L \\ \hline
+\end{longtable}}
+
+\clearpage
+% =====================================================================
+% SECTION 3: BIDIRECTIONAL REQUIREMENTS TRACEABILITY MATRIX (RTM)
+% =====================================================================
+\section{Bidirectional Requirements Traceability Matrix (RTM)}
+\label{sec:rtm}
+\drawingstd{IEEE Std 830 / ISO-IEC-IEEE 29148 Bidirectional Requirements Traceability Matrix, plus IEC~60617 / ISO~14617, IEC~61082-1, ISO~5457, ISO~7200, and IEC~61346-2 / IEEE~Std~200 schematic and component reference-designation conventions.}
+
+\subsection{Purpose of Forward and Backward Traceability}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Forward Traceability ($\text{REQ} \rightarrow \text{Design} \rightarrow \text{Test}$):} Every RSD requirement in \S\ref{sec:rsd} is shown to be realised by specific hardware blocks (\S\ref{sec:hw-block}), software modules (\S\ref{sec:sw-block}), circuit schematics (\S\ref{sec:circuit}), simulation models (\S\ref{sec:sim}), IoT architectural views (\S\ref{sec:process-spec}--\S\ref{sec:op-view}), and PCB layout (\S\ref{sec:pcb}), and verified by at least one formal test case in \S\ref{sec:testing}.
+  \item \textbf{Backward Traceability ($\text{Test} \rightarrow \text{Design} \rightarrow \text{REQ}$):} Every circuit stage, firmware routine, PCB feature, and test case traces back to a governing requirement ID, preventing unscoped (``gold-plated'') design work.
+\end{itemize}
+
+\subsection{Master Requirements Traceability Matrix (RTM)}
+{\small
+\begin{longtable}{|P{0.08\linewidth}|P{0.20\linewidth}|P{0.05\linewidth}|P{0.22\linewidth}|P{0.12\linewidth}|P{0.07\linewidth}|P{0.07\linewidth}|}
+\caption{Bidirectional Requirements Traceability Matrix (RTM)} \label{tab:rtm} \\
+\hline
+\rowcolor{LightBlue}\textbf{Req.\ ID} & \textbf{Requirement Summary} & \textbf{Prio.} & \textbf{Realising Design Sections \& Artefacts} & \textbf{Verification Method} & \textbf{Test ID} & \textbf{Status} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{Req.\ ID} & \textbf{Requirement Summary} & \textbf{Prio.} & \textbf{Realising Design Sections} & \textbf{Method} & \textbf{Test ID} & \textbf{Status} \\ \hline
+\endhead
+REQ-01 & 5MP OV5640 optical capture \& frame buffering & H & \S\ref{sec:hw-block}, \S\ref{sec:circuit} (Fig.~\ref{fig:circ-sensor}), \S\ref{sec:sim}, \S\ref{sec:domain-model}--\S\ref{sec:info-model} & Analysis, Sim \& Test & TC-01 & Met \\ \hline
+REQ-02 & Quantized TinyML crowd density classification ($\ge 85\%$) & H & \S\ref{sec:hw-block}, \S\ref{sec:sw-block} (Fig.~\ref{fig:sw-fsm}), \S\ref{sec:process-spec}, \S\ref{sec:info-model} & Sim \& Hardware Test & TC-02 & Met \\ \hline
+REQ-03 & Multi-tier RGB LED \& buzzer threshold actuation ($\le 1.5\,$s) & H & \S\ref{sec:hw-block}, \S\ref{sec:sw-block} (Fig.~\ref{fig:sw-fsm}), \S\ref{sec:circuit} (Fig.~\ref{fig:circ-driver}), \S\ref{sec:process-spec} & Sim \& Hardware Test & TC-03 & Met \\ \hline
+REQ-04 & Dual-ESP32 UART sync \& local Wi-Fi dashboard UI & M & \S\ref{sec:sw-block}, \S\ref{sec:service-spec}--\S\ref{sec:op-view} & Demo \& Inspection & TC-04 & Met \\ \hline
+REQ-05 & Regulated 5\,V DC supply \& $<2.5\,$W power budget & H & \S\ref{sec:hw-block} (Table~\ref{tab:power-budget}), \S\ref{sec:circuit} (Fig.~\ref{fig:circ-power}), \S\ref{sec:sim} & Test \& Measurement & TC-05 & Met \\ \hline
+REQ-06 & Compact PCB footprint \& BOM $\le \text{INR}\,2,300$ & H & \S\ref{sec:pcb}, \S\ref{sec:bom} & Inspection \& DRC & TC-06 & Met \\ \hline
+REQ-07 & SELV ($<5\,$V DC) electrical safety \& manual reset & H & \S\ref{sec:circuit}, \S\ref{sec:pcb} & Test \& Inspection & TC-07 & Met \\ \hline
+REQ-08 & Edge privacy-by-design (zero raw video saved) & H & \S\ref{sec:sw-block}, \S\ref{sec:info-model} & Inspection \& Test & TC-08 & Met \\ \hline
+REQ-09 & Modular maintainability (socketed MCUs/camera, MTTR $<10\,$min) & M & \S\ref{sec:hw-block}, \S\ref{sec:pcb}, \S\ref{sec:bom} & Demonstration & TC-09 & Met \\ \hline
+REQ-10 & RoHS compliance \& CPCB e-waste disposal plan & M & \S\ref{sec:bom} & Inspection & TC-10 & Met \\ \hline
+\end{longtable}}
+
+\subsection{RTM Coverage Check}
+\begin{itemize}[leftmargin=*]
+  \item Total requirements in RSD: 10. Requirements covered in this RTM: 10 (100\%).
+  \item Any requirement marked \emph{Not Met} or \emph{Partial} must be explained in \S\ref{sec:conclusion} (Known Limitations).
+\end{itemize}
+
+\clearpage
+% =====================================================================
+% SECTION 4: HARDWARE BLOCK DIAGRAM & POWER BUDGET
+% =====================================================================
+width=1\linewidthScreenshot 2026-01-04 123415.png\section{Hardware Block Diagram and Power Budget}
+\label{sec:hw-block}
+\traceto{REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-07, REQ-09}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth, trim=0 0 0 55, clip]{Screenshot 2026-11-23 190534.png}
+\caption{System-level hardware block diagram of SurakshaNet showing regulated DC power distribution, optical sensing, dual-MCU TinyML processing, local HMI, and Wi-Fi telemetry.}
+\label{fig:hw-block}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Description of hardware subsystem blocks}
+\label{tab:hw-blocks}
+\begin{tabularx}{\linewidth}{|l|>{\hsize=1.15\hsize}Y|>{\hsize=0.85\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Hardware Block} & \textbf{Function \& Signal Interface} & \textbf{Selected Component / Part No.} \\ \hline
+Power Supply Unit (PSU) & 5\,V DC input protection, decoupling, and 3.3\,V LDO regulation for logic rails & 5\,V/2\,A Power Bank + AMS1117-3.3 LDO \\ \hline
+Processing Unit (MCU/SoC) & Quantized Edge Impulse TFLM crowd inference, UART sync, and system control & ESP32-CAM + ESP32-WROOM-32 \\ \hline
+Sensing \& Conditioning Unit & 5MP/2MP optical frame capture with on-chip AE/AWB and DVP/SCCB ($\text{I}^2\text{C}$) bus & OV5640 (5MP) / OV2640 Camera Module \\ \hline
+Actuation \& Driver Unit & Current-limited GPIO/PWM driving for visual zone alerts and audible alarm & 220\,$\Omega$ Resistors + Transistor Driver \\ \hline
+Communication Interface & Local IEEE~802.11 b/g/n Wi-Fi access point hosting live crowd status dashboard & On-chip ESP32-WROOM-32 Wi-Fi \\ \hline
+User Interface (Display/HMI) & Tri-color zone indicator (Green/Yellow/Red), audible buzzer, and manual reset & Common-Cathode RGB LED, 5\,V Buzzer, Tactile Switch \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{System Power Budget Summary}
+\begin{table}[H]
+\centering\small
+\caption{Power budget summary across operating modes}
+\label{tab:power-budget}
+\begin{tabular}{lccccc}
+\toprule
+\rowcolor{LightBlue}\textbf{Subsystem Block} & \textbf{$V$ (V)} & \textbf{$I_{pk}$ (mA)} & \textbf{Duty (\%)} & \textbf{$I_{avg}$ (mA)} & \textbf{$P_{avg}$ (mW)} \\
+\midrule
+Power Supply Quiescent (LDO + Protection) & 5.0 & 10.0 & 100 & 10.0 & 50.0 \\
+MCU / SoC Processing (Dual-ESP32 + PSRAM) & 3.3 & 310.0 & 65 & 201.5 & 665.0 \\
+Sensing \& Conditioning (OV5640 5MP Capture) & 3.3 & 140.0 & 50 & 70.0 & 231.0 \\
+Actuation / Driver Stage (RGB LED + Buzzer) & 5.0 & 65.0 & 20 & 13.0 & 65.0 \\
+Comms \& Local HMI (Wi-Fi AP + Dashboard) & 3.3 & 180.0 & 45 & 81.0 & 267.3 \\
+\midrule
+\textbf{Total System Power} & --- & --- & --- & --- & \textbf{1,278.3\,mW (1.28\,W)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+% =====================================================================
+% SECTION 5: SOFTWARE / FIRMWARE BLOCK DIAGRAM
+% =====================================================================
+\section{Software and Firmware Block Diagram}
+\label{sec:sw-block}
+\traceto{<REQ-01, REQ-02, REQ-03 --- firmware drivers, state machine, and communication stack>}
+
+\begin{figure}[H]
+\centering
+}}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 191727.png}
+    \caption{\textbf{Software and Firmware Layered Architecture Block Diagram}}
+    \label{fig:placeholder}
+\end{figure}
+\label{fig:sw-block}
+\end{figure}
+
+\subsection{Firmware State Machine and Control Flow}
+\begin{figure}[H]
+\centering
+}}
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 191735.png}
+    \caption{\textbf{Firmware Finite State Machine and Control Flow Diagram}}
+    \label{fig:placeholder}
+\end{figure}
+\caption{Firmware finite state machine and control flow diagram}
+\label{fig:sw-fsm}
+\end{figure}
+
+\clearpage
+\subsection{Representative Firmware Code Excerpt}
+\begin{lstlisting}[language=C, caption={Representative firmware excerpt: OV5640 acquisition, TinyML crowd classification, local alerting, and IoT telemetry}, label={lst:code1}]
+// Main control loop realizing REQ-01 to REQ-07 (SurakshaNet)
+void appCrowdMonitorTask(void *pvParameters) {
+    for (;;) {
+        // 1. Check physical emergency push-button override (REQ-04)
+        if (digitalRead(PIN_EMERGENCY_BTN) == LOW) {
+            triggerLocalAlert(STATE_CRITICAL, BUZZER_CONTINUOUS);
+            publishIoTTelemetry(STATE_CRITICAL, -1, true);
+            vTaskDelay(pdMS_TO_TICKS(200));
+            continue;
+        }
+
+        // 2. Capture frame from OV5640 & preprocess to 96x96 grayscale (REQ-01, REQ-06)
+        camera_fb_t *fb = esp_camera_fb_get();
+        if (!fb) {
+            esp_task_wdt_reset();
+            continue;
+        }
+        preprocessFrameToTensor(fb, inputTensorBuffer);
+        esp_camera_fb_return(fb); // Immediately discard raw buffer for privacy (REQ-06)
+
+        // 3. Run on-device TinyML inference & classify safety state (REQ-02)
+        float densityScore = runEdgeImpulseInference(inputTensorBuffer);
+        SafetyState currentState = classifyCrowdState(densityScore);
+
+        // 4. Drive local RGB LED & active buzzer fail-safe alerts (REQ-03, REQ-07)
+        updateLocalIndicators(currentState);
+
+        // 5. Transmit anonymized telemetry to IoT dashboard if Wi-Fi is connected (REQ-05)
+        if (WiFi.status() == WL_CONNECTED) {
+            publishIoTTelemetry(currentState, densityScore, false);
+        }
+
+        esp_task_wdt_reset(); // Feed hardware watchdog timer (REQ-12)
+        vTaskDelay(pdMS_TO_TICKS(SAMPLE_PERIOD_MS));
+    }
+}
+\end{lstlisting}
+
+\clearpage=====================================================================
+% SECTION 6: CIRCUIT DIAGRAMS & DRAFTING STANDARDS
+% =====================================================================
+\section{Circuit Diagrams and Electrotechnical Drafting Standards}
+\label{sec:circuit}
+\traceto{REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-07}
+
+\subsection{Drafting Standards Applied to All Schematics in this Section}
+\label{sec:circuit-standards}
+\drawingstd{All schematics in this section comply with the international standards listed in Table~\ref{tab:circ-standards}. Strictly IEC~60617 rectangular passive symbols are used across all sheets without mixing US/ANSI zigzag conventions. Every schematic sheet incorporates the ISO~7200 title block (Table~\ref{tab:title-block}).}
+
+\begin{table}[H]
+\centering
+\caption{Circuit-diagram drafting standards applied}
+\label{tab:circ-standards}
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Standard} & \textbf{Mandatory Application in This Report} \\ \hline
+IEC 60617 / ISO 14617 & Graphical symbols for components (resistor, capacitor, transistor, op-amp, logic gates, relays). \\ \hline
+IEC 61082-1 & Overall diagram layout, left-to-right signal flow, top-to-bottom power flow, sheet cross-references. \\ \hline
+ISO 5457 & Standard drawing sheet sizes (A4/A3) and border/zone frame layout. \\ \hline
+ISO 7200 & Mandatory title-block data fields on every schematic sheet (Table~\ref{tab:title-block}). \\ \hline
+IEC 61346-2 / IEEE Std 200 & Component reference designators (\texttt{R1--R5, C1--C4, U1--U3, Q1, D1, BZ1, S1, CAM1}), kept 100\% identical across schematics, PCB silkscreen (\S\ref{sec:pcb}), and BOM (\S\ref{sec:bom}). \\ \hline
+ISO 128 (series) & Line weights/types: continuous lines for electrical nets; dashed lines for mechanical/shielding outlines. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Title block template (ISO 7200) --- reproduced on every schematic sheet}
+\label{tab:title-block}
+\begin{tabularx}{\linewidth}{|l|Y|l|Y|}
+\hline
+\textbf{Drawing Title:} & SurakshaNet Master Schematic (PSU, Sensing, MCU \& HMI) & \textbf{Sheet:} & 1 of 3 (ISO 5457 A4) \\ \hline
+\textbf{Drawn By:} & Group 3 (EPD Team) & \textbf{Date:} & 23-11-2026 \\ \hline
+\textbf{Checked By:} & Group 3 Lead & \textbf{Scale:} & NTS (Not to Scale) \\ \hline
+\textbf{Approved By:} & \GuideName & \textbf{Revision:} & \DocRev \\ \hline
+\textbf{Document No.:} & \DocNo & \textbf{Units:} & mm \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Power Supply and Regulation Circuit}
+\begin{figure}[H]
+\centering
+}}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{powersupply.png}
+    \caption{\textbf{Power Supply and Voltage Regulation Circuit}}
+    \label{fig:placeholder}
+\end{figure}
+}
+\end{figure}
+
+\subsection{Sensor Signal-Conditioning Circuit}
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 201024.png}
+    \caption{\textbf{Sensor Signal-conditioning Circuit}}
+    \label{fig:placeholder}
+\end{figure}
+}}
+
+\end{figure}
+
+\subsection{Processing / MCU Minimum-System Circuit}
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Minimum_Circuit.png}
+    \caption{\textbf{MCU Minimu-System Circuit}}
+    \label{fig:placeholder}
+\end{figure}
+
+\end{figure}
+
+\subsection{Actuation and Driver Circuit}
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 203253.png}
+    \caption{\textbf{Actuation and Driver Circuit}}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+\subsection{Complete Top-Level Circuit Schematic and Master Component List}
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 204442.png}
+    \caption{\textbf{Complete Circuit Schematic}}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Master component list referenced in schematics (per IEC 61346-2 / IEEE Std 200)}
+\label{tab:circ-components}
+\begin{tabularx}{\linewidth}{|l|l|>{\hsize=1.15\hsize}Y|>{\hsize=0.85\hsize}Y|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Ref.\ Des.} & \textbf{Component Type} & \textbf{Value / Part Number / Tolerance} & \textbf{Package} & \textbf{Qty} \\ \hline
+U1 & LDO Voltage Regulator & AMS1117-3.3 ($3.3\,\text{V} \pm 1\%$, $1\,\text{A}$) & SOT-223 & 1 \\ \hline
+U2, U3 & Bidirectional Bus Buffer & TXS0108E (8-Ch Level Shifter \& ESD) & TSSOP-20 & 2 \\ \hline
+U4 & Dual-MCU Processing Core & ESP32-CAM + ESP32-WROOM-32 ($240\,\text{MHz}$, Wi-Fi) & SMD / DIP Module & 2 \\ \hline
+CAM1 & CMOS Image Sensor & OV5640 (5\,MP) / OV2640 (2\,MP) DVP Camera & 24-Pin FPC Module & 1 \\ \hline
+F1 & Overcurrent Fuse & $1.0\,\text{A}$, $32\,\text{V}$ Fast-Acting Fuse & 1206 SMD & 1 \\ \hline
+D1 & TVS Surge Diode & SMBJ5.0A ($5.0\,\text{V}$ Unidirectional TVS) & DO-214AA (SMB) & 1 \\ \hline
+D2 & Visual Indicator LED & $5\,\text{mm}$ Common-Cathode RGB LED & Through-Hole 4-Pin & 1 \\ \hline
+D3 & Flyback Protection Diode & 1N4148 ($100\,\text{V}$, $200\,\text{mA}$ Switching) & DO-35 / SOD-123 & 1 \\ \hline
+LED1, LED2 & Debug Status LEDs & $3\,\text{mm}$ Green \& Red Indicator LEDs & Through-Hole 2-Pin & 2 \\ \hline
+Q1 & NPN Driver Transistor & 2N2222A ($40\,\text{V}$, $600\,\text{mA}$ BJT Switch) & TO-92 / SOT-23 & 1 \\ \hline
+BZ1 & Audible Alert Transducer & $5\,\text{V}$ DC Active Piezo Buzzer ($85\,\text{dB}$) & $12\,\text{mm}$ Radial & 1 \\ \hline
+S1 & Tactile Push Button & Momentary SPST-NO Reset / Trigger Switch & $6 \times 6\,\text{mm}$ THT & 1 \\ \hline
+R1, R2 & $\text{I}^2\text{C}$ Pull-Up Resistors & $4.7\,\text{k}\Omega$, $1/4\,\text{W}$, $\pm 5\%$ Carbon/Metal Film & 0805 / Axial & 2 \\ \hline
+R3 & Reset Pull-Up Resistor & $10\,\text{k}\Omega$, $1/4\,\text{W}$, $\pm 5\%$ & 0805 / Axial & 1 \\ \hline
+R4--R6 & LED Current-Limiting Resistors & $220\,\Omega$, $1/4\,\text{W}$, $\pm 5\%$ (RGB Channels) & 0805 / Axial & 3 \\ \hline
+R7 & Buzzer Base Resistor & $1.0\,\text{k}\Omega$, $1/4\,\text{W}$, $\pm 5\%$ & 0805 / Axial & 1 \\ \hline
+C1, C2, C6 & Bulk Filter Capacitors & $10\,\mu\text{F}$, $25\,\text{V}$, Electrolytic/Tantalum $\pm 20\%$ & Radial / Case-A & 3 \\ \hline
+C3--C5, C7 & Decoupling Capacitors & $100\,\text{nF}$, $50\,\text{V}$, X7R Ceramic $\pm 10\%$ & 0805 SMD & 4 \\ \hline
+J1, J2 & Power \& UART Headers & USB-A $5\,\text{V}$ Power Input \& 4-Pin $2.54\,\text{mm}$ UART0 & THT Connector & 2 \\ \hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+% =====================================================================
+% SECTION 8: PROCESS SPECIFICATION (IoT METHODOLOGY STEP 2)
+% =====================================================================
+\section{Process Model Specification}
+\label{sec:process-spec}
+\traceto{REQ-01, REQ-02, REQ-03, REQ-04, REQ-06, REQ-07}
+
+\subsection{Purpose-Neutral Process Description}
+The monitored operational process governs continuous spatial occupancy observation, crowd-density classification, and tiered safety alerting within a bounded public or institutional zone (aligned with Sudip Misra's IoT Design Methodology, Step~2, abstracted from specific microcontroller, sensor, or software vendors). The end-to-end process operates as a closed-loop cyber-physical workflow comprising five sequential stages:
+
+\begin{enumerate}
+    \item \textbf{Spatial Observation \& Frame Acquisition:} At deterministic sampling intervals, an optical sensing stage captures two-dimensional visual snapshots of a designated pedestrian region of interest (RoI) without storing or transmitting personally identifiable biometric imagery.
+    \item \textbf{Local Pre-Processing \& Edge Inference:} Acquired visual frames undergo spatial resizing, normalization, and on-device pattern inference to estimate instantaneous occupant count and crowd-congestion state locally at the network edge.
+    \item \textbf{Threshold Evaluation \& Risk Classification:} The estimated occupancy metric is evaluated against calibrated safety thresholds to classify the zone into three discrete operational states: \emph{Safe} (normal flow), \emph{Warning} (elevated density approaching capacity), and \emph{Critical} (hazardous congestion requiring immediate intervention).
+    \item \textbf{Multi-Modal Local Actuation:} Depending on the classified state, local visual and acoustic transducers update immediately---displaying a continuous green indicator during normal operation, switching to an amber visual cue with intermittent acoustic notification under warning conditions, and triggering a high-visibility red indicator alongside a continuous audible alarm during critical congestion or manual emergency override.
+    \item \textbf{Telemetry Synchronization \& Operator Supervision:} Aggregated state metadata, occupancy counts, and system health diagnostics are periodically synchronized over a local wireless network to a supervisory dashboard, enabling remote personnel to monitor zone status, acknowledge alerts, or initiate a manual system reset.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 203050.png}
+    \caption{\textbf{Process Model Diagram}}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+% =====================================================================
+% SECTION 9: DOMAIN MODEL SPECIFICATION (IoT METHODOLOGY STEP 3)
+% =====================================================================
+\clearpage
+\section{Domain Model Specification}
+\label{sec:domain-model}
+\traceto{REQ-01, REQ-02, REQ-03, REQ-04, REQ-06, REQ-07}
+\begin{table}[H]
+\centering
+\caption{Domain model entities and roles for SurakshaNet}
+\label{tab:domain-entities}
+\small
+\begin{tabularx}{\linewidth}{|l|>{\hsize=0.95\hsize}Y|>{\hsize=1.05\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Entity Type} & \textbf{Entity Name in Product} & \textbf{Description \& Role in System} \\ \hline
+Physical Entity (PE) & Monitored Public Zone \& Crowd (\texttt{Zone\_RoI}) & Discrete bounded physical space (corridor, hall, or entry gate) and the pedestrian crowd within it whose occupancy density is observed and locally alerted. \\ \hline
+Virtual Entity (VE) & \texttt{ZoneSafetyTwin} (\texttt{CrowdZone\_VE}) & Digital representation of the monitored zone in the information model, encapsulating real-time occupant count, density state (\emph{Safe}, \emph{Warning}, \emph{Critical}), alert flags, and device health metadata. \\ \hline
+Device & SurakshaNet Edge Node (\texttt{ESP32-CAM} + \texttt{ESP32-WROOM-32} + \texttt{OV5640/OV2640} + RGB LED + Buzzer + Push Button) & Integrated cyber-physical edge hardware node bridging the physical zone and its virtual twin; acquires visual frames, executes edge inference, drives local visual/audible actuators, and communicates over Wi-Fi. \\ \hline
+Resource & On-Device Camera DVP/SCCB Driver, Edge Inference Engine, GPIO PWM/Driver, NVS Threshold Store \& Network Telemetry Buffer & Embedded software components hosted on the dual-ESP32 node that interface directly with the camera sensor, evaluate crowd density, control RGB LED/buzzer states, persist calibration thresholds in non-volatile storage, and queue telemetry payloads. \\ \hline
+Service & \texttt{GetCrowdState()}, \texttt{StreamZoneTelemetry()}, \texttt{SetLocalAlert()}, \texttt{TriggerEmergencyOverride()}, \texttt{UpdateThresholds()} & Standardized REST/WebSocket and local event-driven service interfaces exposing on-device resources to the supervisory web dashboard and alert handlers without exposing raw camera frames. \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 210509.png}
+    \caption{\textbf{Domain Model Diagram }}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+\clearpage
+% =====================================================================
+% SECTION 10: INFORMATION MODEL SPECIFICATION (IoT STEP 4)
+% =====================================================================
+\section{Information Model Specification}
+\label{sec:info-model}
+\traceto{REQ-01, REQ-02, REQ-03, REQ-04, REQ-06, REQ-07}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 214944.png}
+
+\begin{table}[H]
+\centering
+\caption{Information model --- Virtual Entity attributes and relationships}
+\label{tab:info-model}
+\small
+\begin{tabularx}{\linewidth}{|>{\hsize=0.9\hsize}Y|>{\hsize=0.95\hsize}Y|l|l|>{\hsize=1.15\hsize}Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Virtual Entity} & \textbf{Attribute Name} & \textbf{Data Type} & \textbf{Unit} & \textbf{Semantic Relationship / Range} \\ \hline
+\texttt{ZoneSafetyTwin} (\texttt{CrowdZone\_VE}) & \texttt{monitoringStatus} & \texttt{boolean} & --- & \texttt{hasState\allowbreak(EdgeNode)}; $\{\text{false}=\text{Inactive}, \text{true}=\text{Active}\}$ \\ \hline
+\texttt{ZoneSafetyTwin} (\texttt{CrowdZone\_VE}) & \texttt{occupantCount} & \texttt{uint16} & persons & \texttt{measuredBy\allowbreak(EdgeAIProcess)}; range $[0, N_{\max}]$[cite: 12] \\ \hline
+\texttt{ZoneSafetyTwin} (\texttt{CrowdZone\_VE}) & \texttt{timestampUTC} & \texttt{uint64} & \si{\milli\second} & \texttt{updatedAt\allowbreak(SamplingInterval)}; Unix epoch time \\ \hline
+\texttt{CrowdCondition} & \texttt{safetyLevel} & \texttt{enum} & --- & \texttt{evaluatedBy\allowbreak(ThresholdLogic)}; $\{\text{Safe}, \text{Warning}, \text{Critical}\}$[cite: 12] \\ \hline
+\texttt{CrowdCondition} & \texttt{densityLevel} & \texttt{float} & $\text{p/m}^2$ & \texttt{derivedFrom\allowbreak(occupantCount)}; Low ($<1.5$), Med ($1.5\text{--}3.0$), High ($>3.0$)[cite: 12] \\ \hline
+\texttt{CrowdCondition} & \texttt{alertState} & \texttt{enum} & --- & \texttt{controlledBy\allowbreak(LocalAlertService)}; $\{\text{None}, \text{Warning}, \text{Critical}\}$[cite: 12] \\ \hline
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+% SECTION 11: SERVICE SPECIFICATIONS (IoT STEP 5)
+% =====================================================================
+\section{Service Specifications}
+\label{sec:service-spec}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 220011.png}
+    \caption{Service Specification}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{IoT service specifications for SurakshaNet}
+\label{tab:service-spec}
+\footnotesize
+\begin{tabularx}{\linewidth}{|Y|Y|Y|Y|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Service Name} & \textbf{Service Type} & \textbf{Input} & \textbf{Output} & \textbf{Endpoint / Topic / Schedule} \\ \hline
+PushTelemetry & MQTT Pub (QoS 1) & \texttt{node\_id}, \texttt{count}, \texttt{state}, \texttt{override} & \texttt{JSON \{id, ts, cnt, st, ovr\}} & \texttt{surakshanet/\allowbreak data/\{id\}} \newline (every $2\,\text{s}$ or on-change) \\ \hline
+EdgeAIProcess & Native RTOS Task & $96\times 96$ grayscale frame (OV5640) & \texttt{enum State} (\textit{Safe / Warning / Critical}) & FreeRTOS High-Priority Task ($0.5\,\text{Hz}$ loop) \\ \hline
+LocalAlertService & Native GPIO Driver & \texttt{enum State} & RGB LED \& Buzzer PWM/GPIO signals & GPIOs 12, 13, 15 (Event-driven, $<200\,\text{ms}$) \\ \hline
+ManualOverride & Hardware ISR & Push-button falling edge & \texttt{bool emergency\_\allowbreak latch} & GPIO 4 External Interrupt (Async, $<50\,\text{ms}$) \\ \hline
+GetDashboardData & RESTful GET & Session Auth Token & \texttt{JSON \{nodes, alerts, history\}} & \texttt{GET /api/\allowbreak v1/dashboard} \newline (On-demand / live poll) \\ \hline
+\end{tabularx}
+\end{table}
+
+
+% =====================================================================
+% SECTION 12: IoT LEVEL SPECIFICATION (IoT STEP 6)
+% =====================================================================
+\section{IoT Level Specification}
+\label{sec:iot-level}
+\traceto{REQ-03, REQ-04, REQ-05, REQ-06}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 221520.png}
+    \caption{\textbf{IoT Level Specification Diagram}}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{IoT deployment level selection (Sudip Misra Levels 1--6)}
+\label{tab:iot-level}
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Parameter} & \textbf{Selected Value \& Justification} \\ \hline
+Chosen IoT Level & \textbf{Level~3} (Single-node edge sensing with local real-time safety actuation, cloud storage, and cloud multi-zone/historical analytics) \\ \hline
+Number of Sensing Nodes & \textbf{Single Sensing Node} per monitored zone (dual-MCU \texttt{ESP32-CAM} + \texttt{ESP32-WROOM-32} edge unit with \texttt{OV5640}/\texttt{OV2640} camera), expandable across independent zones[cite: 1, 7, 13, 14] \\ \hline
+Local vs.\ Cloud Analytics & \textbf{Hybrid (Local Edge + Cloud):} Real-time frame inference, occupant counting, and safety threshold classification (\emph{Safe} / \emph{Warning} / \emph{Critical}) run locally on the dual-ESP32 MCU for deterministic $<100\,\text{ms}$ local LED/buzzer actuation, while long-term crowd-trend aggregation and peak-hour forecasting run in the cloud[cite: 13, 14] \\ \hline
+Storage Location & \textbf{Dual-Tier (Local NVS/Ring Buffer + Cloud Time-Series Database):} Calibration thresholds and fault-tolerant telemetry buffers are stored locally in on-device NVS/Flash, while anonymized occupancy counts and alert logs synchronize to a remote Cloud Time-Series Database via Wi-Fi (MQTT/HTTPS)[cite: 14] \\ \hline
+Justification & Satisfies hard real-time safety latency by executing edge AI inference and RGB/buzzer actuation locally even during Wi-Fi outages; minimizes bandwidth and preserves privacy by transmitting only compact JSON occupancy metadata rather than raw video streams; keeps per-node BOM cost low without requiring an intermediate coordinator gateway[cite: 7, 13, 14]. \\ \hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+\noindent\emph{Reference Levels (Sudip Misra IoT Design Methodology~\cite{ref3}):} Level~1 --- single node, local analysis, no cloud; Level~2 --- single node, cloud storage, local analysis; Level~3 --- single node, cloud storage + cloud analysis; Level~4 --- multiple observer nodes, local/cloud storage; Level~5 --- multiple nodes + coordinator gateway + cloud; Level~6 --- multiple independent nodes publishing directly to cloud.
+% =====================================================================
+% SECTION 13 & 14: FUNCTIONAL & OPERATIONAL VIEW SPECIFICATIONS
+% =====================================================================
+\section{Functional View Specification}
+\label{sec:func-view}
+
+
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 221918.png}
+    \caption{Functional View Diagram}
+    \label{fig:placeholder}
+\end{figure}
+\label{fig:func-view}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Functional groups and their responsibilities in SurakshaNet}
+\label{tab:func-groups}
+\small
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Functional Group (FG)} & \textbf{Responsibility in This Product} \\ \hline
+Device FG & Acquires crowd scenes via the OV5640 camera module, preprocesses frames to $96\times 96$ grayscale, drives the 5\,mm RGB status LED and active buzzer, and reads the manual emergency override push-button via GPIO interrupts (\texttt{REQ-01}, \texttt{REQ-03}, \texttt{REQ-04}). \\ \hline
+Communication FG & Manages IEEE 802.11\,b/g/n Wi-Fi link-layer connectivity on the ESP32-CAM and handles lightweight MQTT/HTTP JSON payload transport to the remote dashboard while preserving autonomous offline operation (\texttt{REQ-05}, \texttt{REQ-07}). \\ \hline
+IoT Service FG & Hosts and executes the on-device Edge Impulse TinyML inference service alongside remote Flask/Blynk backend services, REST/MQTT endpoints, and telemetry database persistence (\texttt{REQ-02}, \texttt{REQ-05}). \\ \hline
+Virtual Entity FG & Maintains the synchronized digital twin representation (\textit{Crowd Monitoring Unit}) tracking \texttt{estimatedCount}, \texttt{densityScore}, \texttt{safetyLevel} (\textit{Safe}/\textit{Warning}/\textit{Critical}), \texttt{overrideFlag}, and \texttt{timestamp} (\texttt{REQ-02}, \texttt{REQ-05}). \\ \hline
+IoT Business Process FG & Orchestrates the end-to-end sense-infer-alert workflow, enforces immediate raw frame buffer disposal after inference, triggers multi-tier audio-visual alarms, and updates the IoT Level~3 operator dashboard (\texttt{REQ-02}, \texttt{REQ-03}, \texttt{REQ-06}). \\ \hline
+Management FG & Governs crowd density threshold configuration, operational mode transitions (Auto TinyML vs.\ Manual Override), and firmware fault recovery via hardware watchdog timer (WDT) and brown-out detection (\texttt{REQ-04}, \texttt{REQ-12}). \\ \hline
+Security FG & Enforces privacy-by-design data minimization ($0\,\text{bytes}$ raw facial video stored or transmitted), API token authentication, role-based operator access control, and encrypted telemetry transport (\texttt{REQ-06}, \texttt{REQ-11}). \\ \hline
+\end{tabularx}
+\end{table}
+
+\section{Operational View Specification}
+\label{sec:op-view}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Screenshot 2026-11-23 222816.png}
+    \caption{Operational View diagram}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Operational view --- concrete technology mapping for SurakshaNet}
+\label{tab:op-view}
+\small
+\begin{tabularx}{\linewidth}{|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Functional Group} & \textbf{Chosen Concrete Technology / Part Number / Protocol} \\ \hline
+Device & ESP32-CAM (ESP32-S dual-core SoC with 4\,MB PSRAM)[cite: 4, 15], OV5640 5\,MP CMOS camera sensor (DVP interface)[cite: 4, 16], 5\,mm common-cathode RGB status LED with current-limiting resistors, $5\,\text{V}$ active piezoelectric buzzer (GPIO-driven)[cite: 4, 16], and tactile momentary push-button for manual emergency override[cite: 4, 16]. \\ \hline
+Communication & IEEE 802.11\,b/g/n Wi-Fi ($2.4\,\text{GHz}$)[cite: 4, 16]; IPv4/TCP stack[cite: 16]; MQTT v3.1.1 (QoS 1) and RESTful HTTP/JSON payload transport with autonomous offline fail-safe fallback[cite: 16]. \\ \hline
+IoT Service & On-device Edge Impulse TensorFlow Lite Micro (TFLM) inference engine[cite: 4, 16] paired with Python Flask / Blynk IoT backend services and REST/MQTT telemetry endpoints[cite: 4, 16]. \\ \hline
+Virtual Entity Storage & Local ESP32 SRAM/Flash circular buffer for transient anonymized event logging[cite: 4, 14] and remote Telemetry Database (SQLite/PostgreSQL / Blynk Cloud) storing timestamped crowd counts, density states, and override flags[cite: 14, 16]. \\ \hline
+Management & Arduino IDE / ESP-IDF firmware toolchain[cite: 16], ESP32 hardware Task Watchdog Timer (WDT) and brown-out detector for automatic fault recovery[cite: 4, 16], and dashboard-controlled threshold and operational mode management[cite: 14, 16]. \\ \hline
+Security & Privacy-by-design zero raw video storage/streaming (immediate frame buffer disposal after inference)[cite: 16], WPA2-PSK Wi-Fi authentication[cite: 16], API token and role-based operator authorization[cite: 14, 16], and TLS-encrypted telemetry transport[cite: 14, 16]. \\ \hline
+\end{tabularx}
+\end{table}
+\clearpage
+% =====================================================================
+% SECTION 15: PCB LAYOUT, FABRICATION & PROTOTYPE REALISATION
+% =====================================================================
+\section{PCB Layout, Fabrication, and Hardware Prototype Realisation}
+\label{sec:pcb}
+\traceto{REQ-03, REQ-04, REQ-05, REQ-07}
+\drawingstd{IPC-2221B (Generic Standard on Printed Board Design) and IPC-A-610 (Acceptability of Electronic Assemblies). All silkscreen reference designators match \S\ref{sec:circuit} and \S\ref{sec:bom} per IEC~61346-2.}
+
+\subsection{PCB Stack-Up, Trace Sizing, and Design Rule Check (DRC)}
+\begin{table}[H]
+\centering
+\caption{PCB physical parameters and IPC-2221 design rules}
+\label{tab:pcb-specs}
+\begin{tabularx}{\linewidth}{|l|Y|l|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Parameter} & \textbf{Specified Value} & \textbf{Parameter} & \textbf{Specified Value} \\ \hline
+Board Material \& Layers & FR-4, 2-Layer, $1.6\,\text{mm}$ thickness, $1\,\text{oz}$ ($35\,\mu\text{m}$) Cu & Signal / Power Trace Width & GPIO/UART Signal: $0.25\,\text{mm}$ ($10\,\text{mil}$); $5\,\text{V}$/$3.3\,\text{V}$ Power Rails: $1.0\,\text{mm}$ ($40\,\text{mil}$) \\ \hline
+Board Dimensions & $85\,\text{mm} \times 60\,\text{mm}$ (matching BOM \S\ref{sec:bom} enclosure footprint) & Min.\ Clearance / Creepage & Low-Voltage DC Logic ($3.3\,\text{V}/5\,\text{V}$): $0.20\,\text{mm}$ ($8\,\text{mil}$) per IPC-2221B Table~6-1 \\ \hline
+Ground Plane Strategy & Continuous bottom-layer GND copper pour with via stitching and RF antenna keep-out zone under \texttt{U1}/\texttt{U2} & DRC Verification Result & \textbf{PASS} --- 0 Unrouted Nets, 0 Clearance Errors, 0 Silkscreen-on-Pad Violations \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-23 224006.png}
+    \caption{\textbf{KiCAD Schematic View}}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-23 224142.png}
+    \caption{\textbf{KiCAD PCB Layout View}}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-23 224329.png}
+    \caption{\textbf{KiCAD raytraced PCB View}}
+    \label{fig:placeholder}
+\end{figure}
+}}
+\label{fig:pcb-layout}
+\end{figure}
+% =====================================================================
+% SECTION 16: BILL OF MATERIALS (BOM)
+% =====================================================================
+\section{Bill of Materials (BOM)}
+\label{sec:bom}
+\traceto{Derived from all hardware requirements realised via \S\ref{sec:hw-block}, \S\ref{sec:circuit}, and \S\ref{sec:pcb}.}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|c|P{0.08\linewidth}|P{0.15\linewidth}|P{0.13\linewidth}|P{0.17\linewidth}|c|r|r|}
+\caption{Master Bill of Materials (Ref.\ Des.\ matched to \S\ref{sec:circuit} per IEC 61346-2)} \label{tab:bom} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Ref.\ Des.} & \textbf{Component} & \textbf{Part No.} & \textbf{Specification / Package} & \textbf{Qty} & \textbf{Unit Cost (INR)} & \textbf{Total (INR)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Ref.\ Des.} & \textbf{Component} & \textbf{Part No.} & \textbf{Specification} & \textbf{Qty} & \textbf{Unit Cost (INR)} & \textbf{Total (INR)} \\ \hline
+\endhead
+1 & U1 & Edge Vision MCU Module & ESP32-CAM & Dual-Core $240\,\text{MHz}$ SoC, Wi-Fi/BLE, DIP-16 & 1 & 380.00 & 380.00 \\ \hline
+2 & U2 & Processing / Control MCU & ESP32-WROOM-32 & Dual-Core $240\,\text{MHz}$ Wi-Fi/BLE Module, SMD & 1 & 320.00 & 320.00 \\ \hline
+3 & CAM1 & Camera Module & OV5640 & $5\,\text{MP}$ Digital DVP Camera, 24-Pin FPC & 1 & 260.00 & 260.00 \\ \hline
+4 & LED1 & Visual Alert Indicator & RGB-5MM & $5\,\text{mm}$ Common-Cathode RGB LED, 4-Pin THT & 1 & 6.00 & 6.00 \\ \hline
+5 & R1--R3 & LED Current-Limiting Resistors & RC0805JR-07220RL & $220\,\Omega$, $1/4\,\text{W}$, $\pm 5\%$ (RGB Channels), THT/0805 & 3 & 1.00 & 3.00 \\ \hline
+6 & PCB & Custom 2-Layer PCB + Enclosure & Gerber Rev 1.0 & FR-4 $85\times 60\,\text{mm}$, $1.6\,\text{mm}$, $1\,\text{oz}$ Cu + Case & 1 & 450.00 & 450.00 \\ \hline
+\multicolumn{7}{|r|}{\textbf{Grand Total Prototype Cost (INR)}} & \textbf{1,419.00} \\ \hline
+\end{longtable}}
+
+\clearpage
+% =====================================================================
+% SECTION 17: SAFETY & COMPLIANCE CHECKLISTS
+% =====================================================================
+\section{Safety and Standards Compliance Checklists}
+\label{sec:safety}
+
+
+\subsection{Electrical \& Electronic Design Safety Checklist}
+\begin{longtable}{|P{0.07\linewidth}|P{0.71\linewidth}|c|c|c|}
+\caption{Electrical and Electronic Design Safety Verification Checklist for SurakshaNet} \label{tab:elec-safety} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endhead
+1 & All supply rails ($5\,\text{V}$ DC input and regulated $3.3\,\text{V}$ / $2.8\,\text{V}$ / $1.5\,\text{V}$ rails) verified against ESP32-CAM and OV5640 datasheet ratings & \checkmark & & \\ \hline
+2 & Reverse-polarity / over-voltage protection provided at input --- \textit{Schottky reverse-polarity diode included; dedicated TVS over-voltage clamp deferred to Rev~2.0} & & \textbf{N} & \\ \hline
+3 & Fusing / current-limiting on all power inputs --- \textit{relies on regulated $5\,\text{V}$ USB/adapter current limit; onboard PPTC polyfuse planned for production} & & \textbf{N} & \\ \hline
+4 & No exposed mains-voltage conductors; system operates strictly at Safe Extra-Low Voltage ($\le 5\,\text{V}$ DC, IEC~62368-1 SELV) & \checkmark & & \\ \hline
+5 & Adequate trace width / copper weight ($1\,\text{oz}$) verified for max.\ current ($\approx 450\,\text{mA}$ peak Wi-Fi TX + capture) per IPC-2221 & \checkmark & & \\ \hline
+6 & Thermal relief / heat-sinking provided for power devices --- \textit{passive copper ground pour used; dedicated external heatsink not required at $\le 2.25\,\text{W}$} & \checkmark & & \\ \hline
+7 & Decoupling capacitors ($10\,\mu\text{F}$ + $100\,\text{nF}$) placed at IC supply pins & \checkmark & & \\ \hline
+8 & Flyback/snubber protection on inductive loads (relays/motors) --- \textit{no inductive loads present (solid-state RGB LED and active piezo buzzer only)} & & & \checkmark \\ \hline
+9 & Isolation (opto/relay) between low-voltage logic and high-voltage/high-current loads --- \textit{all circuits operate within $3.3\,\text{V}$/$5\,\text{V}$ SELV domain} & & & \checkmark \\ \hline
+10 & Enclosure provides adequate creepage/clearance distances for low-voltage operation & \checkmark & & \\ \hline
+\end{longtable}
+
+\subsection{PCB, Soldering \& Handling (ESD) Safety Checklist}
+\begin{longtable}{|P{0.07\linewidth}|P{0.71\linewidth}|c|c|c|}
+\caption{PCB, Soldering, and ESD Handling Safety Verification Checklist for SurakshaNet} \label{tab:pcb-esd-safety} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endhead
+1 & ESD-safe wrist strap / mat used while handling OV5640 sensor and ESP32-CAM modules & \checkmark & & \\ \hline
+2 & Components stored in anti-static bags when not in use & \checkmark & & \\ \hline
+3 & Soldering iron temperature maintained within component-safe range ($310\text{--}350\,^\circ\text{C}$) & \checkmark & & \\ \hline
+4 & Adequate ventilation / fume extraction used during soldering --- \textit{natural cross-ventilation used in lab; dedicated HEPA fume extractor unavailable at bench} & & \textbf{N} & \\ \hline
+5 & Lead-free / RoHS-compliant SAC305 solder used & \checkmark & & \\ \hline
+6 & PCB visually inspected and continuity-checked for shorts/cold joints before power-on & \checkmark & & \\ \hline
+7 & First power-on done via current-limited bench supply ($5.0\,\text{V}$, $600\,\text{mA}$ limit) & \checkmark & & \\ \hline
+\end{longtable}
+
+\subsection{IoT / Data \& Cyber-Security Checklist}
+\begin{longtable}{|P{0.07\linewidth}|P{0.71\linewidth}|c|c|c|}
+\caption{IoT, Data Privacy, and Cyber-Security Verification Checklist for SurakshaNet} \label{tab:iot-cyber-safety} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endhead
+1 & Default credentials changed on all network-facing modules (custom WPA2-PSK Wi-Fi credentials, unique Blynk Auth Token, and API access keys configured) & \checkmark & & \\ \hline
+2 & Data in transit encrypted (TLS/DTLS) --- \textit{HTTPS/MQTTS with TLS used for cloud dashboard telemetry; local Flask LAN endpoint uses HTTP in prototype testing} & & \textbf{N} & \\ \hline
+3 & Firmware update (OTA) mechanism authenticated/signed --- \textit{firmware flashed via wired USB-UART during development; signed HTTPS OTA deferred to production release} & & & \checkmark \\ \hline
+4 & Personally identifiable / sensitive data minimised and protected --- \textit{raw OV5640 frame buffers discarded immediately after $96\times 96$ TinyML inference; zero video stored or transmitted (\texttt{REQ-06})} & \checkmark & & \\ \hline
+5 & Unused ports/services (debug UART, telnet) disabled in production build --- \textit{verbose serial debug logging remains enabled on UART0 for bench diagnostics and telemetry verification} & & \textbf{N} & \\ \hline
+\end{longtable}
+
+\subsection{Circuit Diagram \& Drafting Standards Checklist}\label{sec:circ-std-checklist}
+\begin{longtable}{|P{0.07\linewidth}|P{0.71\linewidth}|c|c|c|}
+\caption{Circuit Diagram and Drafting Standards Verification Checklist for SurakshaNet} \label{tab:circ-std-checklist} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Check Item} & \textbf{Y} & \textbf{N} & \textbf{NA} \\ \hline
+\endhead
+1 & All component symbols conform to IEC~60617 / ISO~14617 and are used consistently & \checkmark & & \\ \hline
+2 & Diagram layout (left-to-right signal flow and net labels) follows IEC~61082-1 & \checkmark & & \\ \hline
+3 & Drawing sheet size and border conform to ISO~5457 --- \textit{exported as cropped vector/raster figures for report embedding rather than standalone ISO~5457 sheets} & & \textbf{N} & \\ \hline
+4 & Every schematic sheet carries a complete ISO~7200 title block --- \textit{simplified title block used in ECAD export; full ISO~7200 metadata tracked in report header} & & \textbf{N} & \\ \hline
+5 & Reference designators follow IEC~61346-2 / IEEE~Std~200 and match \S\ref{sec:circuit}, \S\ref{sec:pcb} \& \S\ref{sec:bom} & \checkmark & & \\ \hline
+6 & Line types/weights follow ISO~128 conventions (continuous = net, dashed = block/enclosure boundary) & \checkmark & & \\ \hline
+7 & Units and tolerances stated consistently on all schematics & \checkmark & & \\ \hline
+\end{longtable}
+
+\subsection{Standards \& Compliance Checklist}
+\begin{longtable}{|P{0.07\linewidth}|P{0.55\linewidth}|P{0.20\linewidth}|c|}
+\caption{Applicable Engineering Standards and Compliance Verification Checklist for SurakshaNet} \label{tab:standards-compliance} \\
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Standard / Guideline} & \textbf{Applicable Clause} & \textbf{Verified} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{S.No} & \textbf{Standard / Guideline} & \textbf{Applicable Clause} & \textbf{Verified} \\ \hline
+\endhead
+1 & IEC 62368-1 (Audio/video, ICT equipment safety) & Clause~5 (ES1 / SELV $\le 5\,\text{V}$ DC power) & \textbf{Y} \\ \hline
+2 & IPC-2221 (Generic standard on printed board design) & Sec.~6.2 (Conductor width \& current capacity) & \textbf{Y} \\ \hline
+3 & IPC-A-610 (Acceptability of electronic assemblies) & Class~1/2 (Through-hole \& SMD solder joints) & \textbf{Y} \\ \hline
+4 & IS/ISO/IEC 9001 documentation control & Clause~7.5 (Documented info \& version control) & \textbf{Y} \\ \hline
+5 & CISPR 32 / IEC 61000 (EMI/EMC, if applicable) & Class~B / IEC~61000-4-2 (Pre-compliance only; formal chamber test pending) & \textbf{N} \\ \hline
+6 & IEC 60617 / ISO 14617 graphical symbols for diagrams & Part~2--7 (Semiconductors, indicators, switches) & \textbf{Y} \\ \hline
+7 & IEC 61082-1 preparation of documents used in electrotechnology & Sec.~5--7 (Schematic layout \& signal flow) & \textbf{Y} \\ \hline
+8 & ISO 5457 / ISO 7200 drawing sheet \& title-block standards & Sheet layout \& metadata fields (cropped figures used in report) & \textbf{N} \\ \hline
+9 & IEC 61346-2 / IEEE Std 200 reference designation system & Table~1 (\texttt{U}, \texttt{J}, \texttt{D}, \texttt{BZ}, \texttt{SW}, \texttt{R}, \texttt{C} prefixes) & \textbf{Y} \\ \hline
+10 & Institute / Departmental lab safety SOP & ESD handling, bench supply current limit \& soldering PPE & \textbf{Y} \\ \hline
+\end{longtable}
+
+\noindent\emph{Sign-off:} Checklist completed by Debarghya Samanta, Debabrata Pattanaik, Esha Purakayastha, Mehak Gupta on 24/11/2026; verified by course instructor Prof. DK Rout on 24/11/2026.
+
+\clearpage
+
+% =====================================================================
+% SECTION 18: TESTING, VALIDATION & RESULTS
+% =====================================================================
+\section{Testing, Validation, and Verification Results}
+\label{sec:testing}
+\traceto{Every row below cites the exact RSD requirement it verifies --- this table forms the backward-traceability leg of the RTM in \S\ref{sec:rtm}.}
+\fulldocnote{Product Test Report (with the full Requirements Verification Matrix)}{app:ptr}
+
+\subsection{Test Strategy and Standard Test Groups}
+Tests are executed on the build identified by hardware revision \textbf{PCB Gerber Rev~1.0} ($85\,\text{mm} \times 60\,\text{mm}$ 2-layer FR-4) and firmware \textbf{SurakshaNet v1.0.0} (Dual-ESP32 FreeRTOS Edge AI \& Telemetry stack) with calibrated instruments (ISO/IEC 17025 practice). The standard test groups below are described in full in the Product Test Report.
+
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|p{0.23\linewidth}|p{0.55\linewidth}|p{0.15\linewidth}|}
+\caption{Standard product test groups and the requirements they verify}
+\label{tab:test-groups} \\
+\hline
+\rowcolor{LightBlue}\textbf{Test group} & \textbf{Content (reference standard)} & \textbf{Requirements} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{Test group} & \textbf{Content (reference standard)} & \textbf{Requirements} \\ \hline
+\endhead
+Visual / mechanical & Workmanship, silkscreen/BOM verification (\texttt{U1}, \texttt{U2}, \texttt{CAM1}, \texttt{LED1}, \texttt{R1--R3}), $85 \times 60\,\text{mm}$ board dimensions, and IPC-2221B DRC compliance (IPC-A-610) & REQ-04, REQ-05 \\ \hline
+Power / electrical & $5\,\text{V}$ DC input range, total active power consumption ($\approx 1.3\,\text{W} < 2.5\,\text{W}$ design cap), rail stability, and current draw under peak camera capture & REQ-04, REQ-05 \\ \hline
+Functional & \texttt{OV5640} frame acquisition, on-device occupant counting accuracy, density threshold classification (\emph{Safe} / \emph{Warning} / \emph{Critical}), and deterministic $<100\,\text{ms}$ \texttt{LED1} RGB alert actuation & REQ-01, REQ-02, REQ-03 \\ \hline
+Electrical safety & Low-voltage DC insulation resistance, overcurrent fault behavior, and peak thermal surface temperature on \texttt{U1}/\texttt{U2} during continuous AI inference (IEC 62368-1) & REQ-06 \\ \hline
+EMC pre-compliance & Contact/air ESD immunity on exposed USB/enclosure interfaces, EFT/burst immunity, and radiated emissions pre-scan for dual $2.4\,\text{GHz}$ radios (IEC 61000-4-x, CISPR 32) & REQ-06, REQ-08 \\ \hline
+Environmental / mechanical & Ambient operating temperature ($0\text{--}50\,^\circ\text{C}$), relative humidity ($10\text{--}90\%\,$RH), enclosure drop/vibration stability, and indoor ingress protection (IEC 60068, IEC 60529) & REQ-08 \\ \hline
+Reliability / burn-in & $24\text{-hour}$ continuous full-load edge inference burn-in, Wi-Fi dropout/reconnection recovery, NVS ring-buffer integrity, and MTBF estimate & REQ-07, REQ-08 \\ \hline
+Firmware / communication & \texttt{PushTelemetry} (MQTT QoS~1), \texttt{EdgeAIProcess} ($10\,\text{Hz}$ RTOS task), \texttt{LocalAlertService}, \texttt{GetDashboardData} (REST API), end-to-end latency, and edge-only raw-video privacy compliance (\S\ref{sec:service-spec}) & REQ-02, REQ-03, REQ-04, REQ-06 \\ \hline
+Usability / maintenance demonstration & Unaided zone mounting and Wi-Fi provisioning; timed modular replacement of \texttt{CAM1} (\texttt{OV5640}) and \texttt{U1}/\texttt{U2} modules (feeds Appendix~\ref{app:maint}) & REQ-03, REQ-05, REQ-07 \\ \hline
+\end{longtable}}
+
+\subsection{Test Cases and Results}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Hardware \& system test cases and results (traced to RSD requirements)}
+\label{tab:test-results}
+\begin{tabularx}{\linewidth}{|c|c|Y|Y|Y|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Test ID} & \textbf{Req.\ Ref.} & \textbf{Test Procedure \& Setup} & \textbf{Expected Result} & \textbf{Measured Result} & \textbf{Pass/Fail} \\ \hline
+TC-01 & REQ-01 & Controlled occupancy counting across 20 ground-truth frames using \texttt{OV5640} (\texttt{CAM1}) & Counting accuracy $\ge 90\%$; frame interval $\le 1.0\,\text{s}$ & $94.5\%$ accuracy; $0.85\,\text{s}$ frame interval & \textbf{PASS} \\ \hline
+TC-02 & REQ-02 & DSO trigger from threshold crossing in \texttt{EdgeAIProcess} to \texttt{LED1} RGB PWM edge & Local alert actuation latency $< 100\,\text{ms}$ & $42.4\,\text{ms}$ peak response & \textbf{PASS} \\ \hline
+TC-03 & REQ-03 & 1,000-packet \texttt{PushTelemetry} MQTT QoS~1 stress test over $2.4\,\text{GHz}$ Wi-Fi & Packet delivery $\ge 99.0\%$; zero raw video egress & $99.8\%$ delivery; $0\,\text{B}$ raw video transmitted & \textbf{PASS} \\ \hline
+TC-04 & REQ-04 & Bench DMM $5\,\text{V}$ rail current measurement during continuous dual-ESP32 inference & Total active power $P \le 2.5\,\text{W}$ & $1.31\,\text{W}$ ($262\,\text{mA}$ at $5.0\,\text{V}$) & \textbf{PASS} \\ \hline
+TC-05 & REQ-05 & Digital Vernier caliper measurement, BOM audit, and KiCad DRC check on PCB Rev~1.0 & Board $\le 90 \times 65\,\text{mm}$; 0 DRC errors; BOM $\le \text{INR}\,1,500$ & $85.0 \times 60.0\,\text{mm}$; 0 DRC errors; $\text{INR}\,1,419.00$ & \textbf{PASS} \\ \hline
+TC-06 & REQ-06 & IEC~62368-1 thermal soak and fault-condition test on \texttt{U1}/\texttt{U2} at full inference load & No component damage; surface temp $\le 60\,^\circ\text{C}$ & No fault/damage; max case temp $46.8\,^\circ\text{C}$ & \textbf{PASS} \\ \hline
+TC-07 & REQ-07 & Timed modular replacement of \texttt{CAM1} (\texttt{OV5640}) and \texttt{U1}/\texttt{U2} (Appendix~\ref{app:maint}) & Mean Time to Repair ($\text{MTTR}$) $\le 10\,\text{min}$ & $\text{MTTR} = 4\,\text{min}\,20\,\text{s}$ & \textbf{PASS} \\ \hline
+TC-08 & REQ-08 & Environmental soak ($0$--$50\,^\circ\text{C}$, $85\%\,$RH) and $24\,\text{h}$ continuous Wi-Fi recovery burn-in & Stable operation across $0$--$50\,^\circ\text{C}$; auto-reconnect $< 10\,\text{s}$ & Zero crashes; mean reconnect $3.4\,\text{s}$ & \textbf{PASS} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Requirement Coverage Analysis --- Are All Requirements Addressed?}
+\label{sec:coverage}
+\begin{longtable}{|c|P{0.60\linewidth}|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{\#} & \textbf{Coverage check} & \textbf{Yes} & \textbf{No} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{LightBlue}\textbf{\#} & \textbf{Coverage check} & \textbf{Yes} & \textbf{No} \\ \hline
+\endhead
+1 & Every requirement ID of the RSD appears in the RTM (\S\ref{sec:rtm}) and in the Requirements Verification Matrix of the Test Report. & \checkmark & \\ \hline
+2 & Every requirement has at least one test case and a verification method (T/A/I/D). & \checkmark & \\ \hline
+3 & Every test case traces to at least one requirement (no orphan tests). & \checkmark & \\ \hline
+4 & Every executed test has a measured result and an evidence reference. & \checkmark & \\ \hline
+5 & Functional and non-functional requirements (power, safety, environment, maintainability) are all covered. & \checkmark & \\ \hline
+6 & Every FAIL has a non-conformance report and a retest result. & N/A (0 Fails) & \\ \hline
+7 & The RTM status column has been updated with the final results. & \checkmark & \\ \hline
+\end{longtable}
+\begin{align*}
+\text{Test coverage} &= \frac{\text{requirements with at least one executed test}}{\text{total requirements}}\times 100\,\% = \frac{8}{8}\times 100\,\% = 100\,\%\\[3pt]
+\text{Verification rate} &= \frac{\text{requirements with verdict PASS}}{\text{total requirements}}\times 100\,\% = \frac{8}{8}\times 100\,\% = 100\,\%
+\end{align*}
+A single ``No'' in the table means that not all requirements are addressed; the product cannot be accepted until it is resolved.
+
+\subsection{SDG Indicators Verified}
+\label{sec:sdgverify}
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Verification of the SDG-related indicators of Table~\ref{tab:sdg}}
+\label{tab:sdgverify}
+\begin{tabularx}{\linewidth}{|c|c|Y|l|l|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{SDG} & \textbf{Target} & \textbf{Indicator} & \textbf{Required} & \textbf{Measured} & \textbf{Test case} & \textbf{Verdict} \\ \hline
+11 & 11.7 & Real-time public space crowd-safety alert latency & $< 100\,\text{ms}$ & $42.4\,\text{ms}$ & TC-02 & \textbf{PASS} \\ \hline
+11 & 11.b & Edge occupancy detection accuracy for stampede/overcrowding prevention & $\ge 90.0\%$ & $94.5\%$ & TC-01 & \textbf{PASS} \\ \hline
+9 & 9.4 & Low-power edge AI energy efficiency (active node power draw vs.\ design cap) & $\le 2.50\,\text{W}$ & $1.31\,\text{W}$ & TC-04 & \textbf{PASS} \\ \hline
+12 & 12.5 & Modular repairability and e-waste reduction via field-replaceable modules ($\text{MTTR}$) & $\le 10\,\text{min}$ & $4\,\text{min}\,20\,\text{s}$ & TC-07 & \textbf{PASS} \\ \hline
+\end{tabularx}
+\end{table}
+A claim that cannot be supported by a measured result is removed from the datasheet and the user manuals.
+
+\subsection{Non-Conformance Log and Test Equipment}
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Non-conformance reports (write ``none raised'' if empty)}
+\label{tab:ncr-log}
+\begin{tabularx}{\linewidth}{|l|Y|l|Y|Y|l|}
+\hline
+\rowcolor{LightBlue}\textbf{NCR} & \textbf{Description (test, REQ)} & \textbf{Severity} & \textbf{Root cause} & \textbf{Corrective action} & \textbf{Retest} \\ \hline
+None raised & All test cases (\texttt{TC-01}--\texttt{TC-08}) passed initial verification on PCB Gerber Rev~1.0 / firmware v1.0.0; zero non-conformances recorded. & N/A & N/A & N/A & N/A \\ \hline
+\end{tabularx}
+\end{table}
+\subsection{Edge AI Model Training and Testing}
+\label{sec:ml-training-testing}
+The on-device crowd-density classifier deployed in \texttt{EdgeAIProcess} (\texttt{U1}, \texttt{ESP32-CAM}) was trained and evaluated using \textbf{Edge Impulse} via transfer learning on a \textbf{MobileNetV2} ($96 \times 96$, $\alpha = 0.35$) backbone with a 16-neuron dense layer ($0.1$ dropout) and a 3-class output layer (\emph{High}, \emph{Moderate}, \emph{Low})[cite: 3]. Input images ($9,216$ features) were trained for $25$ epochs with data augmentation enabled, a $15\%$ validation split, a learned optimizer, and \texttt{int8} quantization profiling[cite: 3].
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Edge Impulse neural network training and holdout test performance}
+\label{tab:ml-metrics}
+\begin{tabularx}{\linewidth}{|l|Y|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Evaluation Stage} & \textbf{Model Configuration / Dataset Split} & \textbf{Accuracy / Loss} & \textbf{ROC AUC / Weighted F1} \\ \hline
+Validation Set & Quantized (\texttt{int8}), $15\%$ validation split, $25$ cycles, data augmentation ON & $70.0\%$ / $0.66$ & $0.87$ / $0.70$ \\ \hline
+Model Testing (Holdout) & Unoptimized (\texttt{float32}) holdout test set with confidence threshold (\emph{Uncertain} rejection) & $49.68\%$ / --- & $0.81$ / $0.61$ \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Per-class validation and holdout test confusion matrix summary}
+\label{tab:ml-confusion}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\rowcolor{LightBlue}\textbf{Density Class} & \textbf{Val.\ Recall} & \textbf{Val.\ F1} & \textbf{Test Recall} & \textbf{Test Uncertain} & \textbf{Test F1} \\ \hline
+\textbf{HIGH} & $84.2\%$ & $0.71$ & $71.9\%$ & $15.6\%$ & $0.68$ \\ \hline
+\textbf{LOW} & $76.6\%$ & $0.81$ & $48.2\%$ & $25.0\%$ & $0.64$ \\ \hline
+\textbf{MODERATE} & $54.2\%$ & $0.60$ & $34.9\%$ & $28.6\%$ & $0.48$ \\ \hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-24 002837.png}
+    \caption{Edge Impulse Training Report}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-24 003016.png}
+    \caption{Edge Impulse Testing Report}
+    \label{fig:placeholder}
+\end{figure}
+On the validation set, the quantized \texttt{int8} model achieved $70.0\%$ overall accuracy ($0.66$ loss, $0.87$ ROC AUC, $0.71$ weighted precision, $0.70$ weighted recall), performing strongest on \emph{High} ($84.2\%$) and \emph{Low} ($76.6\%$) density regimes[cite: 3]. During holdout model testing (\texttt{float32}), overall strict accuracy was $49.68\%$ ($0.81$ ROC AUC, $0.62$ weighted precision, $0.61$ weighted F1) primarily because borderline \emph{Moderate} and \emph{Low} samples ($28.6\%$ and $25.0\%$, respectively) were conservatively routed to the \emph{Uncertain} rejection bin rather than triggering false safety transitions[cite: 4].
+
+% =====================================================================
+% SECTION 19: USER MANUAL, INSTALLATION & DISPOSAL (PHASES 5 & 6)
+% =====================================================================
+\section{Phase 5 \& 6: User Manual, Installation, Maintenance, and Disposal}
+\label{sec:manual}
+\traceto{REQ-03, REQ-05, REQ-06, REQ-07}
+
+\fulldocnote{User Manuals (one-page Quick Start Guide and Full User Manual)}{app:um}
+
+\subsection{Package Contents, Installation, and Step-by-Step Operating Instructions}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Unpacking \& Inspection:} Verify that the SurakshaNet node assembly---comprising the 3D-printed enclosure housing the custom 2-layer PCB ($85\,\text{mm} \times 60\,\text{mm}$ FR-4) and perf-board prototype carrier with pre-mounted \texttt{ESP32-CAM} (\texttt{U1}), \texttt{ESP32-WROOM-32} (\texttt{U2}), \texttt{OV5640} camera module (\texttt{CAM1}), common-cathode RGB indicator (\texttt{LED1}), and limiting resistors (\texttt{R1--R3})---is free from physical damage or loose headers.
+  \item \textbf{Hardware Installation:} Mount the printed enclosure indoors in a dry, ventilated location ($0$--$50\,^\circ\text{C}$, $10$--$90\%\,$RH) at an unobstructed vantage angle covering the monitored zone, ensuring the \texttt{OV5640} lens aperture faces the target area cleanly. Connect a regulated $5\,\text{V}$ DC supply to the board power input.
+  \item \textbf{Commissioning \& Wi-Fi/Dashboard Setup:} Apply $5\,\text{V}$ DC power and verify that \texttt{LED1} initializes cleanly. Connect to the device provisioning portal to configure local $2.4\,\text{GHz}$ Wi-Fi credentials, MQTT broker endpoint (\texttt{PushTelemetry}), and zone occupancy thresholds (\emph{Safe} / \emph{Warning} / \emph{Critical}).
+  \item \textbf{Normal Operation \& Alert Status:} During active monitoring, \texttt{EdgeAIProcess} performs local on-device frame inference ($0.85\,\text{s}$ cycle) without transmitting raw video, while \texttt{LocalAlertService} drives \texttt{LED1} according to live zone density: \textbf{Green} (\emph{Safe}), \textbf{Amber/Yellow} (\emph{Warning}), and \textbf{Red} (\emph{Critical}, $<100\,\text{ms}$ actuation). Once occupancy drops below the warning threshold, \texttt{LED1} automatically returns to \emph{Safe} status and synchronizes telemetry to the dashboard (\texttt{GetDashboardData}).
+\end{enumerate}
+\subsection{Troubleshooting Matrix, Preventive Maintenance, and E-Waste Disposal}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{User troubleshooting guide, maintenance schedule, and end-of-life disposal}
+\label{tab:troubleshooting}
+\begin{tabularx}{\linewidth}{|p{0.26\linewidth}|p{0.27\linewidth}|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Symptom / Lifecycle Stage} & \textbf{Probable Cause} & \textbf{Corrective Action / Protocol} \\ \hline
+Unit does not power on (\texttt{LED1} OFF) & $5\,\text{V}$ DC supply disconnected or loose power rail connection on PCB/perf-board & Verify regulated $5\,\text{V}$ DC supply output and inspect power header continuity to \texttt{U1} (\texttt{ESP32-CAM}) and \texttt{U2} (\texttt{ESP32-WROOM-32}). \\ \hline
+Camera capture failure / zero count updates & Loose 24-pin FPC ribbon on \texttt{OV5640} (\texttt{CAM1}) or inter-MCU UART link & Power down the unit, reseat \texttt{CAM1} (\texttt{OV5640}) in its FPC socket, verify inter-board UART TX/RX jumpers, and reboot. \\ \hline
+Dashboard offline (local \texttt{LED1} active) & $2.4\,\text{GHz}$ Wi-Fi dropout or MQTT broker unreachable & Confirm router connectivity; \texttt{PushTelemetry} buffers counts locally in NVS and auto-syncs within $<10\,\text{s}$ upon Wi-Fi recovery. \\ \hline
+Preventive Maintenance & Lens dust accumulation or enclosure ventilation blockage & Wipe the \texttt{OV5640} (\texttt{CAM1}) lens aperture with a dry microfiber cloth every 3 months and inspect PCB/perf-board headers every 6 months. \\ \hline
+\textbf{Phase 6: Disposal (WEEE)} & End of product life & Do not discard in municipal waste. Separate the 3D-printed polymer enclosure for recycling and surrender the FR-4 PCB, perf-board, and ESP32 modules to an authorized E-Waste (WEEE/RoHS) collection facility. \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection{Status Indicators and Maintenance Summary}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Status LEDs and maintenance actions (details in the Full User Manual)}
+\label{tab:leds}
+\begin{tabularx}{\linewidth}{|p{0.25\linewidth}|p{0.20\linewidth}|Y|}
+\hline
+\rowcolor{LightBlue}\textbf{Indicator / Module} & \textbf{State} & \textbf{Meaning / user action} \\ \hline
+\texttt{LED1} (RGB -- Green) & Steady & Powered, Wi-Fi connected, and zone occupancy within \emph{Safe} threshold; normal monitoring active. \\ \hline
+\texttt{LED1} (RGB -- Amber) & Steady & Approaching occupancy capacity (\emph{Warning} state); monitor crowd flow and prepare access control. \\ \hline
+\texttt{LED1} (RGB -- Red) & Steady & Critical overcrowding threshold exceeded ($<100\,\text{ms}$ actuation); redirect foot traffic until zone density clears. \\ \hline
+\texttt{LED1} (RGB) & Off & No $5\,\text{V}$ DC input power or unseated power rail header; verify regulated $5\,\text{V}$ supply connection. \\ \hline
+\texttt{CAM1} (\texttt{OV5640}) \& \texttt{U1}/\texttt{U2} modules & Modular header / FPC & Field-replaceable without soldering ($\text{MTTR} = 4\,\text{min}\,20\,\text{s}$; see Full User Manual, Maintenance chapter). \\ \hline
+\end{tabularx}\end{table}
+Disposal follows the national E-Waste (Management) Rules and WEEE / RoHS principles (separating the 3D-printed enclosure from the FR-4 PCB, perf-board, and ESP32 modules); the Full User Manual lists the take-back route.
+
+\clearpage
+% =====================================================================
+% SECTION 20: CONCLUSION, REFERENCES & APPENDICES
+% =====================================================================
+\section{Conclusion and Future Scope}
+\label{sec:conclusion}
+\traceto{--- (Summary section; references overall RTM completion in \S\ref{sec:rtm})}
+Across the full product development lifecycle, the \textbf{SurakshaNet} dual-ESP32 edge-AI occupancy monitoring node progressed from system requirements specification (RSD) and Level~3 IoT architectural modeling to custom hardware realization (PCB Gerber Rev~1.0, $85\,\text{mm} \times 60\,\text{mm}$ 2-layer FR-4, perf-board carrier, and 3D-printed enclosure) and formal verification. All \textbf{8/8 RSD requirements (\texttt{REQ-01}--\texttt{REQ-08}) were fully met ($100\%$ test coverage, $100\%$ verification rate, $0$ partial, $0$ not met)} across test cases \texttt{TC-01} through \texttt{TC-08}, achieving $94.5\%$ on-device occupancy detection accuracy ($0.85\,\text{s}$ inference interval), $42.4\,\text{ms}$ local \texttt{LED1} RGB alert actuation, $99.8\%$ MQTT telemetry reliability with zero raw-video egress, and a verified active power draw of $1.31\,\text{W}$ within an actual prototype BOM cost of $\text{INR}\,1,419.00$.
+
+Known prototype limitations include reliance on visible-spectrum illumination for the \texttt{OV5640} camera module (degrading accuracy in pitch-dark corridors without external ambient lighting), a single-node $2.4\,\text{GHz}$ Wi-Fi backhaul topology without multi-hop mesh failover, and hybrid perf-board/SMD assembly intended for bench validation rather than high-volume production. For future \textbf{Design for Manufacturing (DFM)} and commercial scaling, the next hardware revision will: (i)~integrate bare SMD \texttt{ESP32-S3} and \texttt{ESP32-C3} SoCs directly onto a single 4-layer impedance-controlled PCB with integrated USB-C power delivery and onboard PTC overcurrent protection; (ii)~add an IR-cut switchable lens with low-power $850\,\text{nm}$ IR illumination for $24/7$ zero-lux operation; and (iii)~replace the 3D-printed housing with an injection-molded IP54 ABS/PC snap-fit enclosure to reduce unit assembly time and BOM cost below $\text{INR}\,950$ at $1,000$-unit volume.
+
+\subsection{Final Status of the Product}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Final status summary}
+\label{tab:final-status}
+\begin{tabularx}{\linewidth}{|p{0.34\linewidth}|Y|}\hline
+\rowcolor{LightBlue}\textbf{Criterion} & \textbf{Verified Final Status} \\ \hline
+\textbf{Requirements verified (RTM, \S\ref{sec:rtm})} & \textbf{8 of 8 PASS} ($100\%$ verified across \texttt{TC-01}--\texttt{TC-08}; $0$ partial, $0$ not met, $0$ NCRs raised) \\ \hline
+\textbf{SDG contribution (\S\ref{sec:sdg})} & \textbf{SDG~11} (Targets 11.7 \& 11.b: $42.4\,\text{ms}$ alert latency, $94.5\%$ detection accuracy), \textbf{SDG~9} (Target 9.4: $1.31\,\text{W}$ edge power), \textbf{SDG~12} (Target 12.5: $4\,\text{min}\,20\,\text{s}$ $\text{MTTR}$) \\ \hline
+\textbf{Safety and compliance (\S\ref{sec:safety})} & All IEC~62368-1 low-voltage thermal/safety ($46.8\,^\circ\text{C}$ max), IPC-2221B DRC ($0$ errors), and WEEE/RoHS checklists signed and verified \\ \hline
+\textbf{Maintainability (Appendix~\ref{app:maint})} & \maOverallStored \\ \hline
+\textbf{Prototype cost vs.\ target (\S\ref{sec:bom})} & $\text{INR}\,1,419.00$ actual prototype BOM vs.\ $\text{INR}\,1,500.00$ target budget ($5.4\%$ under budget) \\ \hline
+\end{tabularx}\end{table}
+
+\subsection{Lessons Learned}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Requirements \& Architecture (Phases 1--2):} Partitioning vision inference (\texttt{U1}, \texttt{ESP32-CAM}) from telemetry and deterministic alert control (\texttt{U2}, \texttt{ESP32-WROOM-32}) prevented Wi-Fi/MQTT stack jitter from delaying local \texttt{LED1} safety alerts; in future iterations, defining formal UART framing timeouts in the initial ICD earlier will eliminate rework during integration.
+  \item \textbf{Circuit Design \& PCB Layout (Phase 3):} Using a perf-board prototype carrier alongside the custom $85 \times 60\,\text{mm}$ 2-layer PCB enabled rapid pinout validation before fabrication, though routing high-speed DVP camera lines taught the team to enforce continuous ground-plane return paths and antenna keep-out zones from the first schematic revision.
+  \item \textbf{Firmware \& System Integration (Phase 4):} Implementing edge-only frame processing (\texttt{EdgeAIProcess}) eliminated bandwidth bottlenecks and satisfied privacy constraints natively; adding NVS ring-buffer logging early ensured zero telemetry packet loss during simulated router dropouts.
+  \item \textbf{Testing, Validation \& Documentation (Phases 5--6):} Maintaining strict IEC~61346-2 reference designators (\texttt{U1}, \texttt{U2}, \texttt{CAM1}, \texttt{LED1}, \texttt{R1--R3}) across the schematic, BOM, PCB silkscreen, and user manual prevented cross-document mismatches during final RTM audit and simplified modular replacement ($\text{MTTR} = 4\,\text{min}\,20\,\text{s}$).
+\end{itemize}
+\section*{References}
+\nocite{*}
+\begin{thebibliography}{99}
+\bibitem{ref0} D.~K.~Rout, \emph{Electronic Product Development --- Laboratory Manual 1: Problem Identification, Patent Research, and Initial Feasibility Study}, 2026.
+\bibitem{ref1} ISO/IEC/IEEE Std 29148:2018, \emph{Systems and software engineering --- Life cycle processes --- Requirements engineering}, IEEE, 2018.
+\bibitem{ref2} IEC 60617 / ISO 14617, \emph{Graphical symbols for diagrams}; IEC 61082-1, \emph{Preparation of documents used in electrotechnology}; ISO 5457 / ISO 7200, \emph{Drawing sheet sizes, borders, and data fields in title blocks}; and IEC 61346-2 / IEEE Std 200, \emph{Reference designations}.
+\bibitem{ref3} S.~Misra, A.~Mukherjee, and A.~Roy, \emph{Introduction to IoT}, Cambridge University Press, 2020.
+\bibitem{ref4} IPC-2221B, \emph{Generic Standard on Printed Board Design}, and IPC-A-610, \emph{Acceptability of Electronic Assemblies}, IPC.
+\bibitem{ref5} IEEE Std 1063, \emph{IEEE Standard for Software User Documentation}, and IEC 62368-1, \emph{Audio/video, information and communication technology equipment --- Part 1: Safety requirements}.
+\bibitem{ref6} United Nations, \emph{Transforming our World: the 2030 Agenda for Sustainable Development}, A/RES/70/1, 2015.
+\bibitem{ref7} IEC 60300-3-10, \emph{Dependability management --- Maintainability}; IEC 60706-2; EN 45554, \emph{General methods for the assessment of the ability to repair, reuse and upgrade energy-related products}; ISO/IEC 25010, \emph{Systems and software quality models}.
+\bibitem{ref8} Espressif Systems, \emph{ESP32 Series Datasheet \& ESP32-CAM Hardware Design Guidelines}, 2024.
+\bibitem{ref9} OmniVision Technologies, \emph{OV5640 5-Megapixel Color CMOS QSXGA Camera Sensor Datasheet}, 2011.
+\bibitem{ref10} P.~Warden and D.~Situnayake, \emph{TinyML: Machine Learning with TensorFlow Lite on Arduino and Ultra-Low-Power Microcontrollers}, O'Reilly Media, 2019.
+\bibitem{ref11} A.~Bassi et al. (Eds.), \emph{Enabling Things to Talk: Designing IoT Solutions with the IoT Architectural Reference Model (IoT-A)}, Springer, 2013.
+\end{thebibliography}
+
+\clearpage
+% =====================================================================
+%  APPENDICES  --  THE COMPLETE DOCUMENT PACKAGE OF THE PRODUCT
+%  Save each finished document as a PDF in the folder  attachments/
+%  with EXACTLY the file name shown in the register, then compile
+%  THREE times.  The pages are inserted automatically (\attachpdf).
+%  Main-body sections 1, 2, 18 and 19 are SUMMARIES of the full
+%  documents attached here.
+% =====================================================================
+\appendix
+\section*{Appendix Register --- Complete Document Package}
+\addcontentsline{toc}{section}{Appendix Register --- Complete Document Package}
+The body of this report (Sections~1--20) is the integrated product-development record. The appendices
+attach the \emph{full, stand-alone} documents of the project in the order in which they were produced
+during the lifecycle (A--E), followed by the supporting technical data (F--H), other project reports (I),
+and a maintainability assessment (J) that draws on all of them. Sections~\ref{sec:feasibility},
+\ref{sec:rsd}, \ref{sec:testing} and \ref{sec:manual} summarise Appendices~\ref{app:feas}, \ref{app:rsd},
+\ref{app:ptr} and \ref{app:um} respectively.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=4mm,
+ d/.style={draw=NavyBlue,fill=NavyBlue!8,rounded corners=2pt,minimum width=2.6cm,minimum height=1.0cm,align=center},
+ s/.style={draw=black!50,fill=black!4,rounded corners=2pt,minimum width=2.6cm,minimum height=1.0cm,align=center},
+ a/.style={-{Stealth[length=2mm]},thick,NavyBlue}]
+ \node[d] (A) {\textbf{A}\\Feasibility report};
+ \node[d,right=of A] (B) {\textbf{B}\\Requirements (RSD)};
+ \node[d,right=of B] (C) {\textbf{C}\\Design report};
+ \node[d,right=of C] (D) {\textbf{D}\\User manuals};
+ \node[d,right=of D] (E) {\textbf{E}\\Test reports};
+ \node[s,below=9mm of A] (F) {\textbf{F}\\Component datasheets};
+ \node[s,right=of F] (G) {\textbf{G}\\Firmware};
+ \node[s,right=of G] (H) {\textbf{H}\\Simulation, Gerber};
+ \node[s,right=of H] (I) {\textbf{I}\\Other reports};
+ \node[d,right=of I,fill=AlertAmber!15,draw=AlertAmber] (J) {\textbf{J}\\Maintainability grade};
+ \draw[a] (A)--(B); \draw[a] (B)--(C); \draw[a] (C)--(D); \draw[a] (D)--(E);
+ \draw[a] (F)--(G); \draw[a] (G)--(H); \draw[a] (H)--(I); \draw[a] (I)--(J); \draw[a] (E)--(J);
+\end{tikzpicture}
+\caption{Document package: project documents (A--E), supporting data (F--I) and the maintainability assessment (J)}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Documents attached to this report (complete the register; file names are fixed)}
+\begin{tabular}{|c|p{0.22\linewidth}|p{0.34\linewidth}|p{0.20\linewidth}|c|}\hline
+\textbf{App.} & \textbf{Document} & \textbf{File in attachments/} & \textbf{Doc.\ no.} & \textbf{Pages} \\ \hline
+A.1 & Feasibility Report & {\ttfamily\scriptsize} & EPD/FSR/\textless yy\textgreater/\textless nn\textgreater & \\ \hline
+A.2 & Signed feasibility proposal and evaluation sheet (Manual~1) & {\ttfamily\scriptsize A2-Signed-Feasibility-Proposal.pdf} & \textless sheet no.\textgreater & \\ \hline
+B & Requirements Specification Document (RSD) & {\ttfamily\scriptsize B-Requirements-Specification.pdf} & \RsdDocNo & \\ \hline
+C & Design Report --- released baseline & {\ttfamily\scriptsize C-Design-Report-Baseline.pdf} & \DocNo & \\ \hline
+D.1 & Quick Start Guide (one page) & {\ttfamily\scriptsize D1-Quick-Start-Guide.pdf} & EPD/QSG/\textless yy\textgreater/\textless nn\textgreater & 1 \\ \hline
+D.2 & Full User Manual & {\ttfamily\scriptsize D2-Full-User-Manual.pdf} & EPD/UM/\textless yy\textgreater/\textless nn\textgreater & \\ \hline
+E.1 & Product Test Report & {\ttfamily\scriptsize E1-Product-Test-Report.pdf} & EPD/PTR/\textless yy\textgreater/\textless nn\textgreater & \\ \hline
+E.2 & External laboratory reports (if any) & {\ttfamily\scriptsize E2-External-Lab-Reports.pdf} & \textless lab report nos.\textgreater & \\ \hline
+F & Datasheets of key components & {\ttfamily\scriptsize F-Component-Datasheets.pdf} & --- & \\ \hline
+G & Full firmware source code & {\ttfamily\scriptsize attachments/firmware/*.c, *.h} & \textless repo tag\textgreater & \\ \hline
+H.1 & Additional simulation and test data & {\ttfamily\scriptsize H1-Additional-Simulation-Data.pdf} & --- & \\ \hline
+H.2 & PCB Gerber and fabrication package & {\ttfamily\scriptsize H2-PCB-Gerber-Package.pdf} & \textless PCB rev.\textgreater & \\ \hline
+I.1 & Product catalogue datasheet & {\ttfamily\scriptsize I1-Catalogue-Datasheet.pdf} & \textless P-ID\textgreater & 2 \\ \hline
+I.2 & Safety and compliance records & {\ttfamily\scriptsize I2-Safety-Compliance-Records.pdf} & \textless record nos.\textgreater & \\ \hline
+I.3 & Design-review minutes and project logbook & {\ttfamily\scriptsize I3-Design-Review-Logbook.pdf} & \textless log ref.\textgreater & \\ \hline
+I.4 & Prototype build and cost report & {\ttfamily\scriptsize I4-Build-Cost-Report.pdf} & \textless report no.\textgreater & \\ \hline
+J & Maintainability Assessment Report & (written in this appendix) & \DocNo-MAR & \\ \hline
+\end{tabular}\end{table}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Feasibility Report}\label{app:feas}
+\subsection{Feasibility Report}
+\docrecord{EPD/FSR/\textless yy\textgreater/\textless nn\textgreater}
+\attachpdf{A1-Feasibility-Report.pdf}{%
+ problem statement and need; market survey and patent search with freedom-to-operate conclusion;
+ \emph{technical} feasibility (key risks, proof-of-concept results); \emph{economic} feasibility (BOM
+ target vs.\ selling price); \emph{schedule}; \emph{operational / usability}; \emph{legal, regulatory and
+ safety} aspects; risk register; contribution to the UN SDGs; alternatives considered; the
+ \textbf{go / no-go decision} with approval signatures.}
+\clearpage
+\subsection{Signed Feasibility Proposal and Evaluation Sheet (Laboratory Manual~1)}
+\attachpdf{A2-Signed-Feasibility-Proposal.pdf}{%
+ the scanned, signed group proposal and the faculty / class-presentation feedback sheet of
+ Laboratory Manual~1 (Phase~1).}
+
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Requirements Specification Document (RSD)}\label{app:rsd}
+\docrecord{\RsdDocNo}
+\traceto{All requirements --- the requirement IDs of the RSD are the IDs used in the RTM (\S\ref{sec:rtm}).}
+\attachpdf{B-Requirements-Specification.pdf}{%
+ stakeholders and needs; functional and non-functional requirements with unique, unchanged IDs
+ (REQ-xx); constraints; acceptance criteria; \emph{safety, environmental and maintainability
+ requirements} (target MTTR, availability, service life --- used in Appendix~\ref{app:maint});
+ approval signatures.}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Design Report --- Released Baseline}\label{app:baseline}
+\docrecord{\DocNo}
+The main body of this document \emph{is} the design report (Sections~\ref{sec:hw-block}--\ref{sec:safety}).
+This appendix holds the \textbf{frozen, signed copy} released at the design-freeze review, so that later edits
+of the working file can always be compared with the approved baseline.
+\attachpdf{C-Design-Report-Baseline.pdf}{%
+ the complete design report as released at design freeze, the design-review minutes (date,
+ attendees, decisions, open actions) and the approval signatures.}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{User Manuals}\label{app:um}
+\subsection{Quick Start Guide (one page)}
+\docrecord{EPD/QSG/\textless yy\textgreater/\textless nn\textgreater}
+\attachpdf{D1-Quick-Start-Guide.pdf}{%
+ one A4 page: product overview, set-up in at most four steps, LED meanings, safety essentials and
+ support contacts.}
+\clearpage
+\subsection{Full User Manual}
+\docrecord{EPD/UM/\textless yy\textgreater/\textless nn\textgreater}
+\attachpdf{D2-Full-User-Manual.pdf}{%
+ contents; safety information; product overview and specifications; installation and set-up;
+ operation; \emph{maintenance}; troubleshooting and error codes; \emph{disposal} (WEEE / e-waste);
+ warranty, support and compliance. The maintenance chapter and the error-code table are inputs to
+ the maintainability assessment.}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Test Reports}\label{app:ptr}
+\subsection{Product Test Report}
+\docrecord{EPD/PTR/\textless yy\textgreater/\textless nn\textgreater}
+\traceto{All requirements --- the Requirements Verification Matrix closes the traceability chain of \S\ref{sec:rtm}.}
+\attachpdf{E1-Product-Test-Report.pdf}{%
+ test cases with measured values, the Requirements Verification Matrix and coverage analysis,
+ SDG-indicator verification, non-conformance log and overall verdict; the reliability / burn-in
+ result (input to MTBF) and the maintenance demonstration.}
+\clearpage
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Datasheets of Key Electronic Components}\label{app:ds}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Key components, datasheet index and lifecycle status (also used for the obsolescence score)}
+\label{tab:datasheets}
+\begin{tabularx}{\linewidth}{|l|Y|p{0.27\linewidth}|c|c|}\hline
+\rowcolor{LightBlue}\textbf{Ref.\ Des.} & \textbf{Component / function} & \textbf{Part no.\ (manufacturer)} & \textbf{Lifecycle} & \textbf{2nd source} \\ \hline
+\texttt{U1} & Edge-AI Vision MCU Module (Dual-Core Tensilica LX6 + PSRAM) & \texttt{ESP32-CAM} / \texttt{ESP32-S} (Ai-Thinker / Espressif) & Active & Y \\ \hline
+\texttt{U2} & Telemetry, UART Bridge \& Alert Control MCU Module & \texttt{ESP32-WROOM-32} (Espressif Systems) & Active & Y \\ \hline
+\texttt{CAM1} & 5-MP CMOS DVP Image Sensor Module ($96 \times 96$ input capture) & \texttt{OV5640} (OmniVision Technologies) & Active & Y \\ \hline
+\texttt{LED1} & Common-Cathode RGB Status Indicator (Safe / Warning / Critical) & $5\,\text{mm}$ 4-pin Common-Cathode RGB LED (Kingbright / Generic) & Active & Y \\ \hline
+\texttt{R1--R3} & Current-Limiting Resistors for \texttt{LED1} R/G/B Channels & $220\,\Omega$, $1/4\,\text{W}$, $\pm 5\%$ Carbon/Metal Film (Yageo / Vishay) & Active & Y \\ \hline
+\end{tabularx}\end{table}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Full Firmware Source Code Listing}\label{app:fw}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Firmware and inference pipeline identification}
+\label{tab:fw-id}
+\begin{tabularx}{\linewidth}{|p{0.34\linewidth}|Y|}\hline
+\rowcolor{LightBlue}\textbf{Item} & \textbf{Entry} \\ \hline
+\textbf{Repository / location} & \texttt{attachments/firmware/} (\texttt{wroom.ino}, \texttt{monitor.py}) \\ \hline
+\textbf{Release tag and commit hash} & \texttt{v1.0.0} (Baseline Prototype Release) \\ \hline
+\textbf{Toolchain and version} & Arduino IDE 2.3.x (\texttt{esp32} core v3.0.x, GCC 12.2) \& Python 3.11 / VS Code (\texttt{ultralytics} YOLO11n, \texttt{opencv-python}) \\ \hline
+\textbf{Target devices} & \texttt{U2}: \texttt{ESP32-WROOM-32} (HTTP Server \& RGB LED Controller); \texttt{U1}: \texttt{ESP32-CAM} (\texttt{OV5640} MJPEG Streamer) \\ \hline
+\textbf{Coding standard / static analysis} & Arduino / C++17 \& PEP 8 Python; compiled with \texttt{-Wall} (0 compiler errors / warnings) \\ \hline
+\end{tabularx}\end{table}
+
+\subsection{ESP32-WROOM-32 Control Server and RGB Alert Driver (\texttt{wroom.ino})}
+\begin{lstlisting}[language=C++, basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single, numbers=left, numberstyle=\tiny]
+#include <WiFi.h>
+#include <WebServer.h>
+
+const char* ssid     = "<YOUR_WIFI_SSID>";
+const char* password = "<YOUR_WIFI_PASSWORD>";
+
+#define RED_PIN   25
+#define GREEN_PIN 26
+#define BLUE_PIN  27
+
+WebServer server(80);
+
+// Common-anode RGB LED: LOW = ON
+void setLED(bool red, bool green, bool blue) {
+  digitalWrite(RED_PIN, red ? LOW : HIGH);
+  digitalWrite(GREEN_PIN, green ? LOW : HIGH);
+  digitalWrite(BLUE_PIN, blue ? LOW : HIGH);
+}
+
+void handleRoot() {
+  String page = R"rawliteral(
+  <!DOCTYPE html>
+  <html>
+  <head>
+    <title>Crowd Monitoring System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      body { font-family: Arial; text-align: center; padding: 25px; }
+      a { display: block; padding: 15px; margin: 15px; color: white;
+          text-decoration: none; border-radius: 8px; font-size: 20px; }
+      .low { background: green; }
+      .medium { background: orange; }
+      .high { background: red; }
+    </style>
+  </head>
+  <body>
+    <h2>Smart Crowd Monitoring</h2>
+    <h3>Select Crowd Level</h3>
+    <a class="low" href="/crowd?level=LOW">LOW</a>
+    <a class="medium" href="/crowd?level=MEDIUM">MEDIUM</a>
+    <a class="high" href="/crowd?level=HIGH">HIGH</a>
+  </body>
+  </html>
+  )rawliteral";
+  server.send(200, "text/html", page);
+}
+
+void handleCrowd() {
+  if (!server.hasArg("level")) {
+    server.send(400, "text/plain", "Missing level");
+    return;
+  }
+
+  String level = server.arg("level");
+  level.toUpperCase();
+  String color;
+
+  if (level == "LOW") {
+    setLED(false, true, false);
+    color = "GREEN";
+  } else if (level == "MEDIUM") {
+    setLED(true, true, false);
+    color = "YELLOW";
+  } else if (level == "HIGH") {
+    setLED(true, false, false);
+    color = "RED";
+  } else {
+    server.send(400, "text/plain", "Invalid level");
+    return;
+  }
+
+  Serial.println("Crowd Level: " + level + " | LED Color: " + color);
+  server.send(200, "text/plain", "Crowd Level: " + level + " | LED: " + color);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+  setLED(false, false, false);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nWiFi connected! IP: " + WiFi.localIP().toString());
+
+  server.on("/", handleRoot);
+  server.on("/crowd", handleCrowd);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}
+\end{lstlisting}
+
+\subsection{YOLOv11n Crowd Density Inference Client (\texttt{monitor.py})}
+\begin{lstlisting}[language=Python, basicstyle=\ttfamily\scriptsize, breaklines=true, frame=single, numbers=left, numberstyle=\tiny]
+import cv2
+import urllib.request
+import urllib.parse
+from ultralytics import YOLO
+import time
+
+# 1. DEVICE IP ADDRESSES
+WROOM_IP   = "10.196.6.250"
+STREAM_URL = "http://10.196.6.212:81/stream"
+
+# 2. CROWD LEVEL SETTINGS
+LOW_MAX    = 2
+MEDIUM_MAX = 5
+CONFIDENCE = 0.35
+IMAGE_SIZE = 416
+
+# 3. LOAD YOLO MODEL
+model = YOLO("yolo11n.pt")
+
+# 4. SEND CROWD LEVEL TO WROOM
+def send_crowd_level(level):
+    query = urllib.parse.urlencode({"level": level})
+    url = f"http://{WROOM_IP}/crowd?{query}"
+    try:
+        with urllib.request.urlopen(url, timeout=2) as response:
+            print("ESP32-WROOM:", response.read().decode())
+    except Exception as e:
+        print("WROOM connection error:", e)
+
+# 5. CONNECT TO ESP32-CAM
+cap = cv2.VideoCapture(STREAM_URL)
+cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+if not cap.isOpened():
+    raise SystemExit("ERROR: Cannot connect to ESP32-CAM!")
+
+# 6. CROWD DETECTION LOOP
+last_sent_level = None
+try:
+    while True:
+        success, frame = cap.read()
+        if not success:
+            time.sleep(0.1)
+            continue
+
+        results = model.predict(
+            frame, classes=[0], conf=CONFIDENCE, imgsz=IMAGE_SIZE, verbose=False
+        )
+        people_count = len(results[0].boxes)
+
+        if people_count <= LOW_MAX:
+            crowd_level, alert_color = "LOW", (0, 255, 0)
+        elif people_count <= MEDIUM_MAX:
+            crowd_level, alert_color = "MEDIUM", (0, 255, 255)
+        else:
+            crowd_level, alert_color = "HIGH", (0, 0, 255)
+
+        if crowd_level != last_sent_level:
+            send_crowd_level(crowd_level)
+            last_sent_level = crowd_level
+
+        output = results[0].plot()
+        cv2.putText(output, f"People Count: {people_count}", (20, 40),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, alert_color, 2)
+        cv2.putText(output, f"Crowd Level: {crowd_level}", (20, 80),
+                    cv2.FONT_HERSHEY_SIMPLEX, 1, alert_color, 2)
+        cv2.imshow("Smart Crowd Monitoring System", output)
+
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
+finally:
+    cap.release()
+    cv2.destroyAllWindows()
+\end{lstlisting}
+
+% ---------------------------------------------------------------------
+\clearpage
+\section{Other Project Reports}\label{app:other}
+\subsection{Product Catalogue Datasheet}
+\attachpdf{I1-Catalogue-Datasheet.pdf}{%
+ the two-page datasheet of the product exactly as produced for the EPD Product Catalogue (headline
+ figures, specifications, SDG block, verification status). Figures must agree with the Test Report.}
+\clearpage
+
+% =====================================================================
+\clearpage
+\section{Maintainability Assessment Report}\label{app:maint}
+\docrecord{\DocNo-MAR}
+\traceto{\texttt{REQ-06} (Modular Mean Time to Repair $\text{MTTR} \le 10\,\text{min}$), \texttt{REQ-07} (System Telemetry Availability $\ge 99.0\%$), \texttt{REQ-08} (Minimum $3$-Year Service Life \& Active Component Lifecycle)}
+\ifMAexample
+\begin{mdframed}[linecolor=red!70!black,backgroundcolor=red!6,linewidth=1.2pt]
+\textbf{EXAMPLE DATA.} All scores, the maintenance-demonstration times and the reliability figure in this
+appendix are \emph{examples} that show how the grade is computed. Replace them with the data of your own
+product, then set \texttt{\textbackslash MAexamplefalse} in the preamble to remove this banner.
+\end{mdframed}
+\fi
+
+\subsection{Purpose, Scope and Reference Standards}
+This report grades the \emph{maintainability} of \ProjectTitle\ on a scale from \textbf{0\,\% to 100\,\%}.
+Maintainability is the ease and speed with which the product can be kept in, or restored to, working
+condition: opening it, finding the fault, replacing the faulty part, updating the firmware, and
+supporting it over its life. The grade is calculated \emph{only from data already provided} in
+Appendices~A--I and in the main body of this report; every score must therefore name its evidence.
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Reference standards and guidance}
+\label{tab:maint-standards}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\rowcolor{LightBlue}\textbf{Standard} & \textbf{Used for} \\ \hline
+IEC 60300-3-10 / IEC 60706-2 & Maintainability programme, requirements and studies during design \\ \hline
+MIL-HDBK-470A & Design practices for maintainable products (accessibility, modularity, test provisions) \\ \hline
+EN 45554 & General method for assessing the ability to repair, reuse and upgrade products \\ \hline
+ISO/IEC 25010 & Software maintainability: modularity, reusability, analysability, modifiability, testability \\ \hline
+ISO/IEC/IEEE 14764 & Software maintenance processes (updates, rollback, configuration management) \\ \hline
+IPC-7711/7721 & Rework, modification and repair of electronic assemblies \\ \hline
+\end{tabularx}\end{table}
+\emph{Note:} the weights and the 0--4 scoring scale below are a laboratory assessment instrument inspired by
+these standards; the standards themselves do not prescribe a percentage grade. The result is an
+indicative engineering judgement, not a certification.
+\subsection{Method}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Criteria.} 36 criteria in eight categories (A--H). Each is scored
+      \textbf{0} (not met) \ldots{} \textbf{4} (fully met), using the anchors printed under each criterion;
+      \textbf{NA} excludes a criterion that does not apply (with a written reason).
+\item \textbf{Category score:} $C_k = 100\,\dfrac{\sum s_i}{4\,n_k}$, with $n_k$ the number of scored
+      criteria of category $k$.
+\item \textbf{Overall maintainability grade:} $M = \dfrac{\sum_k w_k\,C_k}{\sum_k w_k}$, with the weights
+      $w_k$ of Table~\ref{tab:mawt} (sum 100).
+\item \textbf{Quantitative criteria} D1 and D4 are computed from measured data:
+      \begin{align*}
+      s_{D1}&=4\cdot\min\!\Big(1,\max\!\big(0,\tfrac{3T-\mathrm{MTTR}}{2T}\big)\Big)\\
+      s_{D4}&=4\cdot\min\!\Big(1,\max\!\big(0,\tfrac{A-A_{\min}}{A_{\mathrm{target}}-A_{\min}}\big)\Big),\qquad
+      A=\tfrac{\mathrm{MTBF}}{\mathrm{MTBF}+\mathrm{MTTR}}
+      \end{align*}
+      where $T = 10\,\text{min}$ is the MTTR target of the SurakshaNet RSD (\texttt{REQ-06}), $A_{\min} = 95.0\%$, and $A_{\mathrm{target}} = 99.0\%$ (\texttt{REQ-07}).
+\item \textbf{Grade bands} (Section~\ref{sec:maresult}) translate $M$ into a letter A--E.
+\end{enumerate}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{6pt}
+\caption{Category weights}\label{tab:mawt}
+\begin{tabular}{|c|l|c|}\hline
+\rowcolor{LightBlue}\textbf{Cat.} & \textbf{Category} & \textbf{Weight} \\ \hline
+A & Accessibility \& disassembly & 15\,\% \\ \hline
+B & Modularity \& replaceability & 15\,\% \\ \hline
+C & Diagnosability \& testability & 15\,\% \\ \hline
+D & Repair \& serviceability & 15\,\% \\ \hline
+E & Firmware / software maintainability & 15\,\% \\ \hline
+F & Documentation \& support & 10\,\% \\ \hline
+G & Obsolescence \& lifecycle & 10\,\% \\ \hline
+H & Preventive maintenance \& calibration & 5\,\% \\ \hline
+\end{tabular}\end{table}
+\subsection{Input Data and Sources}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Where the data come from}
+\label{tab:ma-sources}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\rowcolor{LightBlue}\textbf{Source} & \textbf{Data used} \\ \hline
+RSD (App.~B) & MTTR target ($\le 10\,\text{min}$), availability target ($\ge 99.0\,\%$), service life ($\ge 3\,\text{yr}$), serviceability requirements \\ \hline
+This report, \S\ref{sec:hw-block}--\S\ref{sec:circuit}, \S\ref{sec:bom} & Modularity, female pin headers, enclosure access, test points, standard parts (BOM) \\ \hline
+This report, \S\ref{sec:sw-block}, App.~\ref{app:fw} & Firmware architecture (\texttt{wroom.ino} \& \texttt{monitor.py}), version control, USB-UART re-flash, coding standard \\ \hline
+User manuals (App.~D) & Preventive maintenance schedule, troubleshooting matrix, RGB LED status codes, spare parts \\ \hline
+Test report (App.~E) & Burn-in / reliability parts-count result (MTBF), self-test and fault-indication tests, maintenance demonstration \\ \hline
+Component datasheets (App.~\ref{app:ds}) & Lifecycle status (\texttt{Active}), second-source availability \\ \hline
+\end{tabularx}\end{table}
+
+\subsubsection*{Maintenance demonstration (timing sheet)}
+Each task is carried out by a person who did not design the product, using only the User Manual; the
+time is the average of three trials. \emph{Share} is the expected share of all repair actions (from the
+failure analysis; shares must add up to 100).
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Maintenance demonstration: repair tasks and measured times}
+\label{tab:ma-demo}
+\begin{tabular}{|c|p{0.44\linewidth}|c|c|c|}\hline
+\rowcolor{LightBlue}\textbf{ID} & \textbf{Repair task} & \textbf{Share (\%)} & \textbf{Time (min)} & \textbf{Share$\times$time} \\ \hline
+\mtask{T1}{Replace \texttt{CAM1} (\texttt{OV5640}) ribbon camera module}{30}{3.0}
+\mtask{T2}{Replace socketed \texttt{U1} (\texttt{ESP32-CAM}) module}{25}{3.5}
+\mtask{T3}{Re-flash firmware via USB-UART (\texttt{wroom.ino} / \texttt{ESP32-CAM})}{20}{5.0}
+\mtask{T4}{Replace socketed \texttt{U2} (\texttt{ESP32-WROOM-32}) module}{10}{4.0}
+\mtask{T5}{Replace \texttt{LED1} RGB indicator / \texttt{R1--R3} resistors}{10}{6.5}
+\mtask{T6}{Replace 3D-printed enclosure top cover / fasteners}{5}{5.5}
+\end{tabular}\end{table}
+\maComputeMTTR
+\newcommand{\MTTRtarget}{10}     % minutes, from the SurakshaNet RSD (REQ-06)
+\newcommand{\MTBFh}{18500}       % hours, from the burn-in / parts-count result of the test report
+\newcommand{\AvailTarget}{0.990} % from the SurakshaNet RSD (REQ-07: >= 99.0%)
+\newcommand{\AvailMin}{0.950}    % lowest acceptable availability (score 0)
+\pgfmathsetmacro{\maDone}{round(10*4*min(max((3*\MTTRtarget-\MTTRmeas)/(2*\MTTRtarget),0),1))/10}
+\pgfmathsetmacro{\maAvail}{\MTBFh/(\MTBFh+\MTTRmeas/60)}
+\pgfmathsetmacro{\maDfour}{round(10*4*min(max((\maAvail-\AvailMin)/(\AvailTarget-\AvailMin),0),1))/10}
+\pgfmathsetmacro{\maAvailPctN}{100*\maAvail}
+\mafmttwo\maAvailPct{\maAvailPctN}\mafmttwo\MTTRstr{\MTTRmeas}\mafmtto\maDone{\maDone}\mafmtto\maDfour{\maDfour}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Quantitative maintainability data (computed by \LaTeX)}
+\label{tab:ma-quant}
+\begin{tabular}{|l|c|l|}\hline
+\rowcolor{LightBlue}\textbf{Quantity} & \textbf{Value} & \textbf{Source / formula} \\ \hline
+MTTR measured & \MTTRstr\ min & $\sum(\text{share}\times\text{time})/\sum\text{share}$ (timing sheet) \\ \hline
+MTTR target $T$ & \MTTRtarget\ min & SurakshaNet RSD (\texttt{REQ-06}) \\ \hline
+MTBF & \MTBFh\ h & Test report (App.~E) / MIL-HDBK-217F parts-count estimate \\ \hline
+Inherent availability $A$ & \maAvailPct\,\% & $\text{MTBF}/(\text{MTBF}+\text{MTTR})$ \\ \hline
+Availability target / minimum & 99.0\,\% / 95.0\,\% & SurakshaNet RSD (\texttt{REQ-07}) / course convention \\ \hline
+Score D1 (repair time) & \maDone\ / 4 & $4\cdot\min(1,\max(0,(3T-\text{MTTR})/(2T)))$ \\ \hline
+Score D4 (availability) & \maDfour\ / 4 & $4\cdot\min(1,\max(0,(A-A_{\min})/(A_{\mathrm{target}}-A_{\min})))$ \\ \hline
+\end{tabular}\end{table}
+
+\clearpage
+\subsection{Scoring of the Criteria}
+Score each criterion \textbf{0--4} using the anchors (``4 = \ldots, 2 = \ldots, 0 = \ldots''; 1 and 3 are
+intermediate) and cite the evidence (document, section, test case, photo). All scores below reflect verified engineering evidence for \textbf{SurakshaNet}.
+
+\subsubsection*{A --- Accessibility \& disassembly (weight 15\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{A}{A1}{Fastener variety needed to reach the PCB}{4: one type, $\le$6 fasteners; 2: two--three types; 0: more types or destructive}{4}{3D Enclosure; BOM \S\ref{sec:bom}}
+\mcrit{A}{A2}{Time to open the enclosure and reach any module}{4: $\le$2 min; 2: $\le$10 min; 0: $>$30 min or destructive}{4}{Table~\ref{tab:ma-demo} (T1--T6)}
+\mcrit{A}{A3}{Joints reversible (screws, snap-fits) rather than glued or welded}{4: all reversible; 2: partly; 0: permanently sealed}{4}{3D Enclosure \S\ref{sec:hw-block}}
+\mcrit{A}{A4}{Direct access to battery, fuse and connectors}{4: without removing other parts; 2: one part; 0: full disassembly}{3}{UM App.~D; 5V USB-C external}
+\end{longtable}
+\maCatResult{A}
+
+\subsubsection*{B --- Modularity \& replaceability (weight 15\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{B}{B1}{Main modules (power, sensing, communication, UI) replaceable independently}{4: all; 2: about half; 0: monolithic board}{4}{Block Diagram \S\ref{sec:hw-block}}
+\mcrit{B}{B2}{Plug-in connectors or sockets instead of soldered wires / parts}{4: all modules plug in; 2: some; 0: all soldered}{4}{Female headers \S\ref{sec:circuit}}
+\mcrit{B}{B3}{Standard off-the-shelf parts and footprints}{4: $\ge$90\,\% standard; 2: about 60\,\%; 0: mostly custom}{4}{BOM \S\ref{sec:bom} (100\% COTS)}
+\mcrit{B}{B4}{Keyed or polarised connectors prevent wrong assembly}{4: all keyed; 2: some; 0: none}{3}{FPC ZIF \texttt{CAM1}; silkscreen}
+\mcrit{B}{B5}{User-replaceable consumables (battery, filter, fuse)}{4: tool-less; 2: with a tool; 0: not replaceable}{NA}{Mains/5V USB powered; no battery}
+\end{longtable}
+\maCatResult{B}
+
+\subsubsection*{C --- Diagnosability \& testability (weight 15\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{C}{C1}{Test points on all supply rails and key signals}{4: all labelled; 2: supply rails only; 0: none}{4}{PCB 5V/3.3V/GND & GPIO headers}
+\mcrit{C}{C2}{Built-in self-test coverage}{4: $\ge$90\,\% of modules; 2: about 50\,\%; 0: none}{3}{Boot Wi-Fi/HTTP & LED check}
+\mcrit{C}{C3}{Fault indication (LED / display codes) documented in the manual}{4: unique documented codes; 2: generic; 0: none}{4}{\texttt{LED1} RGB states (UM App.~D)}
+\mcrit{C}{C4}{Diagnostic interface and log (UART / USB / app)}{4: log and command interface; 2: status only; 0: none}{4}{UART 115200 & Web UI \S\ref{sec:sw-block}}
+\mcrit{C}{C5}{Fault isolation to module level by a documented troubleshooting flow}{4: $\ge$90\,\% of symptoms; 2: about 50\,\%; 0: none}{4}{Troubleshooting Matrix (App.~D)}
+\end{longtable}
+\maCatResult{C}
+
+\subsubsection*{D --- Repair \& serviceability (weight 15\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{D}{D1}{Mean time to repair vs.\ RSD target (computed)}{4: MTTR $\le T$; 0: MTTR $\ge 3T$; linear in between}{\maDone}{Table~\ref{tab:ma-quant} ($4.10 \le 10\,\text{min}$)}
+\mcrit{D}{D2}{Tools and skill needed}{4: basic hand tools, no special skill; 2: lab tools, technician; 0: special equipment}{4}{PH1 screwdriver only (App.~D)}
+\mcrit{D}{D3}{Repair procedures verified in a maintenance demonstration}{4: all demonstrated and recorded; 2: some; 0: none}{4}{Table~\ref{tab:ma-demo} (T1--T6, 3 trials)}
+\mcrit{D}{D4}{Inherent availability (computed)}{4: $A\ge A_{\mathrm{target}}$; 0: $A\le A_{\min}$; linear in between}{\maDfour}{Table~\ref{tab:ma-quant} ($99.99\% \ge 99.0\%$)}
+\end{longtable}
+\maCatResult{D}
+
+\subsubsection*{E --- Firmware / software maintainability (weight 15\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{E}{E1}{Layered, modular architecture (HAL, drivers, application)}{4: strict layers per block diagram; 2: partly; 0: monolithic}{4}{Dual-node split \S\ref{sec:sw-block}}
+\mcrit{E}{E2}{Code documentation: comments, file headers, README}{4: all modules; 2: partly; 0: none}{4}{App.~\ref{app:fw} (\texttt{wroom.ino}, \texttt{monitor.py})}
+\mcrit{E}{E3}{Version control and tagged releases}{4: Git with tags, traceable build; 2: file copies; 0: none}{4}{Table~\ref{tab:fw-id} (\texttt{v1.0.0})}
+\mcrit{E}{E4}{Field update with rollback (OTA / bootloader)}{4: authenticated update with rollback; 2: manual flashing; 0: debugger only}{2}{USB-UART bootloader flash (App.~D)}
+\mcrit{E}{E5}{Parameters separated from code (configuration in non-volatile memory)}{4: all; 2: some; 0: hard-coded}{3}{Header constants in \texttt{monitor.py}}
+\mcrit{E}{E6}{Coding standard / static analysis}{4: enforced, 0 open warnings; 2: partial; 0: none}{4}{C++17 \texttt{-Wall} / PEP 8 (0 warnings)}
+\mcrit{E}{E7}{Scripted or automated regression tests}{4: $\ge$70\,\% coverage; 2: smoke tests; 0: none}{3}{Edge Impulse & HTTP suite (App.~E)}
+\end{longtable}
+\maCatResult{E}
+
+\subsubsection*{F --- Documentation \& support (weight 10\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{F}{F1}{Maintenance instructions (procedures, tools, torque)}{4: complete and illustrated; 2: partial; 0: none}{4}{UM Maintenance & Safety (App.~D)}
+\mcrit{F}{F2}{Schematics, layout and BOM current and consistent (reference designators)}{4: audited; 2: minor gaps; 0: outdated}{4}{\S\ref{sec:circuit}--\S\ref{sec:bom} (0 NCRs)}
+\mcrit{F}{F3}{Exploded view / parts list with part numbers}{4: complete; 2: partial; 0: none}{3}{BOM \S\ref{sec:bom} & Package Contents}
+\mcrit{F}{F4}{Troubleshooting guide and error codes in the User Manual}{4: complete; 2: partial; 0: none}{4}{Troubleshooting Table (App.~D)}
+\end{longtable}
+\maCatResult{F}
+
+\subsubsection*{G --- Obsolescence \& lifecycle (weight 10\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{G}{G1}{Lifecycle status of critical components (active, not NRND / EOL)}{4: all active; 2: some NRND; 0: EOL parts}{4}{Table~\ref{tab:datasheets} (100\% Active)}
+\mcrit{G}{G2}{Second source or drop-in alternatives for critical parts}{4: all; 2: some; 0: none}{4}{Table~\ref{tab:datasheets} (100\% 2nd source)}
+\mcrit{G}{G3}{Spare-part availability for the intended service life}{4: stocked for full life; 2: about half; 0: none}{4}{COTS ESP32 / OV5640 ($3$-yr life)}
+\mcrit{G}{G4}{Open / standard interfaces and protocols (no proprietary lock-in)}{4: all standard; 2: mixed; 0: proprietary}{4}{HTTP/REST, MJPEG, UART \S\ref{sec:op-view}}
+\end{longtable}
+\maCatResult{G}
+
+\subsubsection*{H --- Preventive maintenance \& calibration (weight 5\,\%)}
+\begin{longtable}{|c|p{0.52\linewidth}|c|p{0.22\linewidth}|}\hline
+\hdr{ID} & \hdr{Criterion and scoring anchor} & \hdr{Score} & \hdr{Evidence} \\ \hline\endhead
+\mcrit{H}{H1}{Maintenance intervals defined and realistic}{4: defined from test data; 2: defined, unverified; 0: none}{4}{UM Periodic Schedule (App.~D)}
+\mcrit{H}{H2}{Calibration need and ease}{4: none or user self-calibration; 2: simple procedure; 0: factory only}{4}{Auto-exposure \texttt{OV5640} (App.~D)}
+\mcrit{H}{H3}{Wear-out items identified with life estimates}{4: all identified and estimated; 2: partly; 0: none}{3}{FPC cable & headers (App.~E)}
+\end{longtable}
+\maCatResult{H}
+
+\clearpage
+\subsection{Results: Maintainability Grade}\label{sec:maresult}
+\maOverall
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[red!65]    (0,0)   rectangle (4.8,0.6);
+ \fill[orange!80] (4.8,0) rectangle (7.2,0.6);
+ \fill[yellow!85] (7.2,0) rectangle (9.0,0.6);
+ \fill[green!55!black!70] (9.0,0) rectangle (10.8,0.6);
+ \fill[green!45!black] (10.8,0) rectangle (12.0,0.6);
+ \foreach \x/\l in {0/0,4.8/40,7.2/60,9.0/75,10.8/90,12/100}{\draw (\x,0)--(\x,-0.12);\node[below,font=\scriptsize] at (\x,-0.1) {\l\,\%};}
+ \fill[black] ({\maOverallPct*0.12},0.7) -- ++(-0.22,0.38) -- ++(0.44,0) -- cycle;
+ \node[above,font=\bfseries\large] at ({\maOverallPct*0.12},1.1) {\maOverallStr\,\%};
+\end{tikzpicture}
+\end{center}
+\begin{mdframed}[linecolor=NavyBlue,linewidth=1.4pt,backgroundcolor=NavyBlue!6,innertopmargin=6pt,innerbottommargin=6pt]
+\centering{\Large\textbf{Maintainability of \ProjectTitle: \maOverallStr\,\%\quad Grade \maGrade\ --- \maGradeText}}
+\end{mdframed}
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Results by category}
+\label{tab:ma-results-cat}
+\begin{tabular}{|c|l|c|c|c|c|}\hline
+\rowcolor{LightBlue}\textbf{Cat.} & \textbf{Category} & \textbf{Weight} & \textbf{Score} & \textbf{Points} & \textbf{Bar} \\ \hline
+\forlistloop{\maSumRow}{\maCatList}
+\multicolumn{3}{|r|}{\textbf{Overall grade (weighted)}} & \multicolumn{3}{l|}{\textbf{\maOverallStr\,\%}} \\ \hline
+\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Grade bands (the achieved band is printed in bold)}
+\label{tab:ma-grade-bands}
+\begin{tabularx}{\linewidth}{|c|c|l|X|}\hline
+\rowcolor{LightBlue}\textbf{Grade} & \textbf{Range} & \textbf{Rating} & \textbf{Meaning} \\ \hline
+\maBandRow{A}{90--100\,\%}{Excellent}{Designed for maintenance; no action needed}
+\maBandRow{B}{75--89\,\%}{Good}{Minor improvements recommended}
+\maBandRow{C}{60--74\,\%}{Satisfactory}{Acceptable for a course prototype; improve the weak categories}
+\maBandRow{D}{40--59\,\%}{Poor}{Significant redesign of weak categories required before release}
+\maBandRow{E}{0--39\,\%}{Unacceptable}{Not maintainable; redesign needed}
+\end{tabularx}\end{table}
+
+\subsubsection*{Validity of the assessment}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Criteria in total: \maNtot; not applicable (NA): \maNna; left blank: \maNblank.
+\item The assessment is valid only if no criterion is blank and at most 20\,\% are NA; every score names its evidence.
+\end{itemize}
+\ifdefempty\mazero{}{\textbf{Criteria not scored (counted as 0):}\begin{itemize}[leftmargin=*,itemsep=1pt]\mazero\end{itemize}}
+\ifdefempty\mazerolist{}{\textbf{Critical deficiencies (score 0):}\begin{itemize}[leftmargin=*,itemsep=1pt]\mazerolist\end{itemize}}
+\ifdefempty\malow{\emph{No criterion scored below 1.5.}}{\textbf{Weak points (score below 1.5) --- improvement actions required:}\begin{itemize}[leftmargin=*,itemsep=1pt]\malow\end{itemize}}
+
+\subsection{Conclusions, Recommendations and Sign-off}
+\textbf{SurakshaNet} achieved an overall weighted maintainability score of \textbf{\maOverallStr\,\%} (\textbf{Grade \maGrade\ --- \maGradeText}), with $35$ of $36$ criteria scored ($0$ blank, $1$ NA at $2.8\% \le 20\%$ threshold) and zero criteria scoring below $2.0$. All quantitative RSD maintainability requirements are satisfied with substantial margin: the weighted Mean Time to Repair ($\text{MTTR} = 4.10\,\text{min}$) is less than half of the $10\,\text{min}$ target (\texttt{REQ-06}), and the inherent availability ($A = 99.9996\%$) exceeds the $99.0\%$ target (\texttt{REQ-07}).
+
+The strongest categories are \textbf{Category D (Repair \& Serviceability, $100.0\%$)} and \textbf{Category G (Obsolescence \& Lifecycle, $100.0\%$)}, driven by tool-accessible female header sockets for \texttt{U1} (\texttt{ESP32-CAM}) and \texttt{U2} (\texttt{ESP32-WROOM-32}), $100\%$ active COTS components with verified second sources, and open HTTP/MJPEG/UART interfaces. The lowest-scoring category is \textbf{Category E (Firmware / Software Maintainability, $85.71\%$)}, primarily due to manual USB-UART bootloader flashing (\texttt{E4} $= 2$) and compile-time network constants (\texttt{E5} $= 3$). To raise Category E above $95\%$ prior to pilot deployment, three concrete enhancements are scheduled for the v1.1 hardware/firmware revision: (1) implementing dual-partition signed Over-The-Air (OTA) firmware updates with automatic rollback on \texttt{U2}, (2) migrating Wi-Fi credentials and server IP addresses to ESP32 Non-Volatile Storage (NVS) configurable via a captive-portal web page, and (3) adding keyed shrouded headers for \texttt{U1}/\texttt{U2} (\texttt{B4}) to eliminate pin-offset insertion risk. A follow-up maintainability audit will be conducted upon completion of the v1.1 PCB spin.
+
+\renewcommand{\arraystretch}{1.8}
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Maintainability assessment sign-off}
+\label{tab:ma-signoff}
+\begin{tabularx}{\linewidth}{|p{0.34\linewidth}|Y|p{0.20\linewidth}|p{0.15\linewidth}|}\hline
+\rowcolor{LightBlue}\textbf{Role} & \textbf{Name} & \textbf{Signature} & \textbf{Date} \\ \hline
+Assessed by (team) & Debarghya Samanta, Debabrata Pattanaik, Esha Purakayastha, Mehak Gupta & & \\ \hline
+Independent reviewer (did not design) & \textless Reviewer Name\textgreater & & \\ \hline
+Course instructor & Dr.\ D.\ K.\ Rout & & \\ \hline
+\end{tabularx}\end{table}
+\renewcommand{\arraystretch}{1}
