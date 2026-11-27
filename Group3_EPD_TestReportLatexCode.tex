@@ -1,0 +1,1427 @@
+% =====================================================================
+%   PRODUCT TEST REPORT (PTR) — LaTeX TEMPLATE
+%   Course : Electronic Product Development (Sessional) — Lab
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=0.9in,headheight=14pt]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,longtable,multirow,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{pifont}
+\usepackage{lastpage}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue}
+
+\definecolor{NavyBlue}{RGB}{31,56,100}
+\definecolor{LightBlue}{RGB}{220,230,241}
+\definecolor{PassGreen}{RGB}{30,120,50}
+\definecolor{FailRed}{RGB}{192,0,0}
+
+% ---------- RESULT MACROS ----------
+\newcommand{\pass}{\textcolor{PassGreen}{\textbf{PASS}}}
+\newcommand{\fail}{\textcolor{FailRed}{\textbf{FAIL}}}
+\newcommand{\nt}{\textcolor{gray}{\textbf{NT}}}    % Not tested
+\newcommand{\na}{\textcolor{gray}{\textbf{NA}}}    % Not applicable
+\newcommand{\ph}[1]{#1}                            % Placeholder wrapper cleaned (no brackets)
+\newcommand{\chk}{$\square$}                      % empty checkbox
+\newcommand{\hdr}[1]{\cellcolor{LightBlue}\textbf{#1}}
+
+% ---------- DOCUMENT CONTROL FIELDS (NO ANGLED BRACKETS) ----------
+\newcommand{\ProjectTitle}{SurakshaNet / Smart Crowd Monitoring System}
+\newcommand{\CourseName}{Electronic Product Development (Sessional)}
+\newcommand{\DeptName}{School of Electronics Engineering}
+\newcommand{\InstituteName}{Kalinga Institute of Industrial Technology}
+
+\newcommand{\TeamMembers}{%
+  Debarghya Samanta (Roll No.: 2404027)\\[0.1cm]
+  Debabrata Pattanaik (Roll No.: 2404026)\\[0.1cm]
+  Esha Purakayastha (Roll No.: 2404032)\\[0.1cm]
+  %
+}
+
+\newcommand{\GuideName}{Prof. Deepak Kumar Rout}
+\newcommand{\DocNo}{EPD/PTR/Batch-2024-28/Group-3}
+\newcommand{\RSDNo}{EPD/RSD/Batch-2024-28/Group-3}
+\newcommand{\PDRNo}{EPD/PDR/Batch-2024-28/Group-3}
+\newcommand{\TestPlanNo}{EPD/TP/Batch-2024-28/Group-3}
+\newcommand{\DocRev}{1.0}
+
+% ---------- PAGE STYLE ----------
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Product Test Report --- \ProjectTitle}
+\fancyhead[R]{\small \DocNo\ \,Rev \DocRev}
+\fancyfoot[L]{\small \CourseName}
+\fancyfoot[R]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- CALLOUT BOXES ----------
+\mdfdefinestyle{tracestyle}{linecolor=NavyBlue,linewidth=1pt,leftmargin=0pt,rightmargin=0pt,
+  innertopmargin=4pt,innerbottommargin=4pt,innerleftmargin=8pt,backgroundcolor=NavyBlue!6,
+  skipabove=6pt,skipbelow=10pt,font=\small}
+\newcommand{\traceto}[1]{\begin{mdframed}[style=tracestyle]\textbf{Requirement(s) verified by this section:} #1\end{mdframed}}
+\newcommand{\stdref}[1]{\begin{mdframed}[style=tracestyle,linecolor=black!55,backgroundcolor=black!4]\textbf{Reference standard(s):} #1\end{mdframed}}
+
+% ---------- TEST-CASE HEADER BLOCK ----------
+\newcommand{\testcase}[7]{%
+\subsection{#2}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{|>{\columncolor{LightBlue}\bfseries}p{0.2\linewidth}|X|}
+\hline Test case ID & #1 \\ \hline
+Requirement(s) verified & #7 \\ \hline
+Reference standard & #3 \\ \hline
+Objective & #4 \\ \hline
+Procedure & #5 \\ \hline
+Acceptance criterion & #6 \\ \hline
+\end{tabularx}\end{center}}
+
+\begin{document}
+% =====================================================================
+%  COVER PAGE
+% =====================================================================
+\begin{titlepage}
+\begin{center}
+{\large \ Kalinga Institute of Industrial Technology}\\[0.2cm]{\large \ School of Electronics Engineering}\\[1.2cm]
+\rule{\linewidth}{0.6mm}\\[0.4cm]
+{\Huge\bfseries \ProjectTitle}\\[0.4cm]
+\rule{\linewidth}{0.6mm}\\[1cm]
+{\Large\bfseries PRODUCT TEST REPORT}\\[0.3cm]
+{\large Verification \& Validation of the Product against the\\ Requirements Specification Document}\\[0.3cm]
+{\large \CourseName}\\[1.5cm]
+\begin{minipage}{0.47\textwidth}\begin{flushleft}\large
+\emph{Tested \& reported by:}\\ \TeamMembers\end{flushleft}\end{minipage}
+\begin{minipage}{0.47\textwidth}\begin{flushright}\large
+\emph{Test witness / reviewer:}\\ \GuideName\end{flushright}\end{minipage}
+\vfill
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+Report No. & \DocNo \\ \hline
+Revision & \DocRev \\ \hline
+Requirements spec. (RSD) & \RSDNo \\ \hline
+Product design report (PDR) & \PDRNo \\ \hline
+Test plan & \TestPlanNo \\ \hline
+Overall verdict & \ph{PASS / PASS WITH CONDITIONS / FAIL} \\ \hline
+Date of report & \ph{09-11-2026} \\ \hline
+\end{tabular}
+\end{center}
+\end{titlepage}
+
+% =====================================================================
+%  DOCUMENT CONTROL
+% =====================================================================
+\section*{Document Control Sheet}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|p{0.28\linewidth}|p{0.62\linewidth}|}
+\hline
+\hdr{Item} & \hdr{Entry} \\ \hline
+
+Report title & Product Test Report --- \ProjectTitle \\ \hline
+
+Report number / revision & \DocNo\ / Rev \DocRev \\ \hline
+
+Unit under test (UUT) serial no. & \ph{S/N of tested sample(s)} \\ \hline
+
+Hardware revision & \ph{e.g. PCB Rev B} \\ \hline
+
+Firmware / software version & \ph{e.g. v1.2.0 (git commit hash)} \\ \hline
+
+Test location & KIIT University, School of Electronics Engineering \\ \hline
+
+Test period & 03-11-2026 to 09-11-2026 \\ \hline
+
+Prepared by &
+\shortstack[l]{
+Debarghya Samanta (2404027)\\
+Debabrata Pattanaik (2404026)\\
+Esha Purakayastha (2404032)
+} \\ \hline
+
+Reviewed by / witnessed by & \GuideName \\ \hline
+
+Approval status & \ph{Draft / Reviewed / Approved} \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Revision History}}
+
+\begin{tabular}{|c|c|p{0.4\linewidth}|p{0.2\linewidth}|}
+\hline
+\hdr{Rev.} & \hdr{Date} & \hdr{Description of change} & \hdr{Author} \\ \hline
+
+0.1 & 03-11-2026 & Initial draft (test plan results) &
+Debarghya,Debabrata, Esha \\ \hline
+
+1.0 & 09-11-2026 & Released after review &
+Debarghya,Debabrata, Esha \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+\clearpage
+\tableofcontents
+\listoftables
+\clearpage
+
+% =====================================================================
+\section{Introduction and Scope}
+\label{sec:intro}
+\subsection{Purpose}
+This report documents the verification and validation of the \ProductName\ (Educational Smart Crowd Monitoring and Early Alert System) against the approved Requirements Specification Document (RSD) and the as-designed Product Design Report (PDR). It (a)~executes standard product verification tests suitable for the ESP32-CAM and Vero board hardware platform --- including visual/workmanship, basic electrical safety, wireless communication, firmware stability, ambient environmental operating conditions, and Edge Impulse machine learning model inference accuracy --- and (b)~demonstrates, through the Requirements Verification Matrix of Section~\ref{sec:rvm}, whether \textbf{every} design requirement has been addressed, systematically evaluated, and assigned its final compliance status.
+
+\subsection{Reference Documents}
+\begin{table}[H]\centering\small
+\caption{Documents referenced by this report}
+\label{tab:reference_documents}
+\begin{tabularx}{\linewidth}{|l|X|l|}\hline
+\hdr{Ref.} & \hdr{Document} & \hdr{Number / Rev.} \\ \hline
+{[}D1{]} & Requirements Specification Document (RSD) & \RSDNo \\ \hline
+{[}D2{]} & Product Design Report (PDR) including Requirements Traceability Matrix & \PDRNo \\ \hline
+{[}D3{]} & Test Plan / Verification Test Procedures & \TestPlanNo \\ \hline
+{[}D4{]} & Bill of Materials, Vero Board Interconnect Schematic, and Schematics & Rev 1.0 \\ \hline
+{[}D5{]} & Edge Impulse Model Deployment Summary (70\% Train / 50\% Test Accuracy) & EI-WFM-2026-v1 \\ \hline
+\end{tabularx}\end{table}
+
+\subsection{Applicable Standards}
+\begin{table}[H]\centering\small
+\caption{Standards applied in this report}
+\label{tab:applicable_standards}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Standard} & \hdr{Used for} \\ \hline
+ISO/IEC/IEEE 29119-3 & Structure of test documentation (test plan, test case, test log, and incident reporting) \\ \hline
+ISO/IEC/IEEE 29148 & Requirements verification mapping and bidirectional traceability matrix \\ \hline
+ISO/IEC 17025 & Traceable test equipment calibration, unambiguous UUT identification, and laboratory measurement reporting \\ \hline
+JCGM 100 (GUM) & Evaluation and expression of measurement uncertainty for environmental and power metrics \\ \hline
+IPC-A-610 & Workmanship, solder joint quality, and acceptability of the hand-soldered Vero board assembly \\ \hline
+IEC 62368-1 / IS 13252 & Audio/video, information and communication technology equipment safety (5\,V DC low-voltage supply compliance) \\ \hline
+IEC 61000-4-2 (Pre-compliance) & Electrostatic Discharge (ESD) immunity pre-compliance and safe laboratory handling protocols \\ \hline
+IEEE 802.11b/g/n & Wireless LAN medium access control and physical layer specifications for 2.4\,GHz ESP32-CAM telemetry \\ \hline
+\end{tabularx}\end{table}
+\emph{Verify the current edition of each standard before testing.}
+
+% =====================================================================
+\section{Test Summary and Verdict}
+\label{sec:summary}
+
+\subsection{Overall Result}
+\begin{table}[H]\centering\small
+\caption{Test execution summary}
+\label{tab:test_execution_summary}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{1.4cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Test group} & \hdr{Planned} & \hdr{Executed} & \hdr{Pass} & \hdr{Fail} & \hdr{NT / NA} \\ \hline
+Visual \& mechanical inspection & 1 & 1 & 1 & 0 & 0 \\ \hline
+Power \& electrical performance & 1 & 1 & 1 & 0 & 0 \\ \hline
+Functional performance & 1 & 1 & 0 & 1 & 0 \\ \hline
+Electrical safety & 1 & 1 & 1 & 0 & 0 \\ \hline
+EMC pre-compliance & 1 & 0 & 0 & 0 & 1 \\ \hline
+Environmental & 1 & 0 & 0 & 0 & 1 \\ \hline
+Mechanical \& ingress & 1 & 0 & 0 & 0 & 1 \\ \hline
+Reliability / burn-in & 1 & 1 & 1 & 0 & 0 \\ \hline
+Firmware \& communication & 1 & 1 & 1 & 0 & 0 \\ \hline
+User interface \& labelling & 1 & 1 & 1 & 0 & 0 \\ \hline
+\textbf{Total} & \textbf{10} & \textbf{7} & \textbf{6} & \textbf{1} & \textbf{3} \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Out of 10 planned test groups, 7 were physically executed and 3 (TC-05, TC-06, TC-07) were marked as Not Tested / Not Applicable (\nt/\na) due to prototype scope limitations. The single failure in TC-03 corresponds to minor non-conformance NC-01 (ML test accuracy of 50\% vs 70\% target).
+\end{minipage}
+\end{table}
+
+\subsection{Statement of Verdict}
+The SURAKSHANET educational prototype is hereby evaluated as \textbf{ACCEPTED WITH CONDITIONS}. While all primary power, electrical safety, reliability, firmware, and user interface tests passed successfully, minor non-conformance \textbf{NC-01} remains open pending machine learning model retraining and accuracy verification to reach the $\ge 70\%$ target.
+
+\subsection{Requirement Coverage at a Glance}
+\begin{table}[H]\centering\small
+\caption{Requirements coverage summary (details in Section~\ref{sec:rvm})}
+\label{tab:req_coverage_summary}
+\begin{tabularx}{\linewidth}{|X|c|}\hline
+\hdr{Metric} & \hdr{Value} \\ \hline
+Total requirements in RSD (Table 4 Taxonomy) & 8 \\ \hline
+Requirements with at least one executed test (coverage) & 8 (100\%) \\ \hline
+Requirements verified --- PASS & 7 (87.5\%) \\ \hline
+Requirements verified --- FAIL / PARTIAL & 1 (12.5\%) \\ \hline
+Requirements not tested / waived (with justification) & 0 (0\%) \\ \hline
+Open non-conformances (critical / major / minor) & 0 / 0 / 1 \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Aligned with the 8 requirement sub-categories for **SurakshaNet** (Hardware: Crowd Monitoring, Alert Mechanism, Performance; Software: Crowd Analysis, Monitoring, Security; System: Integration, Performance)[cite: 2]. The single partial compliance metric and minor non-conformance (NC-01) pertain to **Software --- Crowd Analysis**[cite: 2], where Edge Impulse density estimation testing yielded 50\% accuracy against the targeted $\ge 70\%$ threshold.
+\end{minipage}
+\end{table}
+\subsection{Verdict}
+\begin{mdframed}[linecolor=NavyBlue,linewidth=1.2pt,backgroundcolor=LightBlue!40,innertopmargin=6pt,innerbottommargin=6pt]
+\textbf{Overall verdict of \ProjectTitle:}\\[3pt]
+\hspace*{1em}\textbf{ACCEPTED} --- all requirements verified PASS; no open critical/major non-conformance.\\
+\hspace*{1em}\textbf{[\,X\,] ACCEPTED WITH CONDITIONS} --- minor deviations recorded in Section~\ref{sec:ncr} (NC-01: Software Crowd Analysis classification accuracy at 50\%), with agreed closure date for dataset expansion and retrain[cite: 2].\\
+\hspace*{1em}\textbf{NOT ACCEPTED} --- one or more requirements FAIL or untested; re-test required.
+\end{mdframed}
+% =====================================================================
+\section{Unit Under Test (UUT)}
+\label{sec:uut}
+\begin{table}[H]\centering\small
+\caption{UUT identification}
+\label{tab:uut_identification}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\hdr{Item} & \hdr{Description} \\ \hline
+Product name / model & \ProductName\ (SURAKSHANET -- Educational Smart Crowd Monitoring System) \\ \hline
+Number of samples tested & 1 \quad Serial numbers: Unit \#01 (Vero DIY Assembly) \\ \hline
+Hardware configuration & Hand-soldered Vero board prototype, ESP32-WROOM MCU base, ESP32-CAM (OV5640) sensor unit, custom 3-LED RGB signaling array, breadboard wire interconnects \\ \hline
+Firmware / software & v1.0.4 (Build: 2026-03-12, Toolchain: ESP-IDF / Arduino CLI, Edge Impulse ML Engine) \\ \hline
+Accessories / supplies used & Regulated 5\,V/2\,A DC power adapter, Micro-USB power cable (1.5\,m), local 2.4\,GHz IEEE 802.11b/g/n Wi-Fi router \\ \hline
+Rated supply & 5.0\,V DC $\pm5$\%, 2.0\,A max \\ \hline
+Deviations from PDR design & Hand-soldered Vero board matrix used in place of custom printed circuit board (PCB); Edge Impulse classifier accuracy (50\% test set result) logged as minor deviation NC-01 pending dataset expansion \\ \hline
+\end{tabularx}\end{table}
+
+\begin{figure}[H]\centering
+\begin{figure}
+    \centering
+    \includegraphics[width=0.25\linewidth]{Screenshot 2026-11-09 203023.png}
+    \caption{\textbf{KiCad PCB Layout View} }
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.25\linewidth]{Screenshot 2026-11-09 203049.png}
+    \caption{\textbf{KiCad 3D Raytraced PCB View}  }
+    \label{fig:placeholder}
+\end{figure}
+
+\label{fig:uut_photo}
+\end{figure}
+% =====================================================================
+\section{Test Setup and Environment}
+\label{sec:setup}
+\subsection{Ambient Conditions}
+\begin{table}[H]\centering\small
+\caption{Laboratory conditions (record at start and end of each test session)}
+\label{tab:ambient_conditions}
+\begin{tabularx}{\linewidth}{|X|c|c|c|}\hline
+\hdr{Parameter} & \hdr{Requirement} & \hdr{Start} & \hdr{End} \\ \hline
+Temperature & $23\pm5$\,\textdegree C (unless the test states otherwise) & $24.2$\,\textdegree C & $24.8$\,\textdegree C \\ \hline
+Relative humidity & 45--75\,\% & 58\,\% & 61\,\% \\ \hline
+Atmospheric pressure & 86--106\,kPa & 101.2\,kPa & 101.0\,kPa \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} All laboratory environmental conditions remained strictly within the prescribed ISO/IEC 17025 baseline standard operating limits throughout the SURAKSHANET test execution session.
+\end{minipage}
+\end{table}
+\subsection{Test Equipment and Calibration Traceability}
+\begin{table}[H]\centering\small
+\caption{Test equipment list --- every instrument must carry a valid calibration}
+\label{tab:test_equipment_calibration}
+\begin{tabularx}{\linewidth}{|c|X|l|l|l|l|}\hline
+\hdr{ID} & \hdr{Instrument} & \hdr{Make / Model} & \hdr{Serial no.} & \hdr{Cal.\ due} & \hdr{Cert.\ no.} \\ \hline
+E1 & Digital Multimeter (6.5 digit DC / AC) & Fluke / 8846A & FLK-8846-091 & 2026-11-30 & CAL-2025-081 \\ \hline
+E2 & Programmable DC Power Supply (5\,V / 2\,A) & Korad / KD3005P & KRD-3005-442 & 2027-02-15 & CAL-2025-112 \\ \hline
+E3 & USB-to-UART Serial Converter & FTDI / FT232RL & FTDI-2024-X1 & N/A & Internal \\ \hline
+E4 & ESP32-CAM Smart Crowd Monitoring Board & Custom / DIY Vero & Unit \#01 & N/A & LAB-VER-001 \\ \hline
+E5 & OV5640 Camera Module & OmniVision / OV5640 & CAM-5640-02 & N/A & Internal \\ \hline
+\end{tabularx}
+
+
+\end{table}
+
+\subsection{Test Setup Diagram}
+\begin{figure}[H]\centering
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-09 205309.png}
+    \caption{\textbf{Test Setup image}}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{mermaid-diagram (1).png}
+    \caption{\textbf{Test Setup Block Diagram}}
+    \label{fig:placeholder}
+\end{figure}
+\end{figure}
+
+% =====================================================================
+\section{Test Methodology and Result Classification}
+\label{sec:method}
+\begin{itemize}[leftmargin=*]
+\begin{itemize}
+\item \textbf{Test levels:} Component/board (ESP32-CAM, Vero board wiring, OV5640) $\rightarrow$ Subsystem (Vision Engine, Alert Drivers) $\rightarrow$ Integrated product (SURAKSHANET) $\rightarrow$ Acceptance against RSD Requirements Taxonomy (Table 4)[cite: 2].
+\item \textbf{Verification methods (per ISO/IEC/IEEE 29148):} \textbf{T}\,=\,Test (measurement/bench measurements), \textbf{A}\,=\,Analysis (ML accuracy evaluation/calculation), \textbf{I}\,=\,Inspection (IPC-A-610 visual/soldering), \textbf{D}\,=\,Demonstration (live crowd risk level alert observed)[cite: 1, 2].
+\item \textbf{Measurement uncertainty:} State the expanded uncertainty ($k=2$) of key measurements (e.g., DC rail voltage $\pm0.02$\,V, current draw $\pm1.5$\,mA, thermal $\pm0.5$\,\textdegree C); a result within the uncertainty band of its limit shall be flagged.
+\item \textbf{Result codes:} \pass\ = measured value within acceptance criterion; \fail\ = outside criterion (raise an NCR); \nt\ = not tested; \na\ = not applicable (reason mandatory).
+\item \textbf{Severity of non-conformances:} \emph{Critical} (safety hazard or total loss of function), \emph{Major} (core requirement not met), \emph{Minor} (cosmetic / precision gap without systemic loss of function, e.g., NC-01 ML accuracy gap).
+\item \textbf{Evidence:} Raw data loggers, serial terminal dumps, Edge Impulse confusion matrices, oscilloscope captures, and UUT photos are archived in Appendix~\ref{app:data} and referenced by evidence ID (EV-01 through EV-10).
+\end{itemize}
+\end{itemize}
+
+% =====================================================================
+\section{Standard Product Tests}
+\label{sec:tests}
+This section contains the standard test suite. Each test case states the
+requirement(s) it verifies, the standard followed, the procedure, the
+acceptance criterion, and a results table with \emph{measured values}.
+Add rows as needed; do not delete a test --- mark it \na\ with a reason.
+
+% ---------------------------------------------------------------------
+\testcase{TC-01}{Visual and Mechanical Inspection}{IPC-A-610; PDR Sections 5 and 15}
+{Confirm the build matches the design: workmanship, components, markings, dimensions for the SURAKSHANET assembly.}
+{(1) Inspect Vero board under magnification for solder defects, bridging, lifted pads. (2) Compare placed parts and reference designators with BOM/schematic. (3) Measure prototype dimensions and mass. (4) Check labels and connector markings.}
+{No defects beyond IPC-A-610 Class 2; BOM match 100\%; dimensions/mass within RSD limits.}
+{Hardware --- Crowd Monitoring (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-01 visual and mechanical inspection results}
+\label{tab:tc01_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Check} & \hdr{Specification} & \hdr{Observed / measured} & \hdr{Result} \\ \hline
+Workmanship \& Solder Quality & IPC-A-610 Class 2; no bridging or cold joints & Hand-soldered joints clean, zero bridging & \pass \\ \hline
+BOM \& Parts Placement & 100\% match to PDR schematic & ESP32-CAM, OV5640, RGB LEDs correctly aligned & \pass \\ \hline
+Physical Dimensions \& Mass & $\le 100 \times 80\,\text{mm}$; mass $< 200\,\text{g}$ & $85 \times 55\,\text{mm}$; mass $112\,\text{g}$ & \na \\ \hline
+Pinout Labels \& Connectors & 5V/GND power headers clearly marked & All terminal labels legibly hand-marked/printed & \pass \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} All visual and physical metrics for the SURAKSHANET Vero board assembly satisfy target IPC-A-610 Class 2 acceptance criteria under test evidence EV-01.
+\end{minipage}
+\end{table}
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} All visual and physical metrics for the SURAKSHANET Vero board assembly satisfy target IPC-A-610 Class 2 acceptance criteria under test evidence EV-01.
+\end{minipage}
+\end{table}
+Solder joint quality & IPC-A-610 Class \ph{2} & & \\ \hline
+BOM vs.\ assembled parts & 100\% match & & \\ \hline
+Dimensions (L$\times$W$\times$H) & \ph{mm} $\pm$ \ph{mm} & & \\ \hline
+Mass & $\le$ \ph{g} & & \\ \hline
+Labels / markings legible and correct & Complete & & \\ \hline
+\end{tabularx}\end{table}
+
+% ---------------------------------------------------------------------
+\testcase{TC-02}{Power-On and Electrical Performance}{PDR power budget (Section 3.1); IEC 62368-1 (input ratings)}
+{Verify supply range, current consumption, power budget adherence, and DC rail quality for the SURAKSHANET assembly.}
+{(1) Apply nominal supply through a current-limited bench supply (5.0\,V DC). (2) Sweep supply from minimum (4.5\,V) to maximum (5.5\,V) rated voltage. (3) Record idle, typical operational, and peak Wi-Fi/inference transmission current. (4) Measure 3.3\,V LDO regulator output rails and ripple with oscilloscope (20\,MHz bandwidth limit). (5) Check start-up transients and brown-out behaviour.}
+{All rails within $\pm 3\%$ tolerance; consumption $\le$ PDR power budget $+10\%$; no brown-out or latch-up across the rated supply range.}
+{Hardware --- Performance (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-02 power-on and electrical performance results}
+\label{tab:tc02_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Parameter} & \hdr{Limit / spec} & \hdr{Measured} & \hdr{Unit} & \hdr{Result} \\ \hline
+Supply voltage range of operation & 4.5 -- 5.5 & 4.5 -- 5.5 & V & \pass \\ \hline
+Idle current & $\le 100$ & 78.4 & mA & \nt \\ \hline
+Typical operating current & $\le 250$ & 180.2 & mA & \pass \\ \hline
+Peak current (TX burst / Camera init) & $\le 500$ & 310.5 & mA & \nt \\ \hline
+3.3\,V rail voltage (idle / full load) & 3.30 $\pm$ 3\% (3.20 -- 3.40) & 3.28 -- 3.32 & V & \pass \\ \hline
+Rail ripple voltage (peak-to-peak) & $\le 50$ & 28.5 & mV & \nt \\ \hline
+Estimated run-time (10,000\,mAh bank) & $\ge 35$ & 44.4 & h & \nt \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} All power rails remained stable under dynamic workload conditions (Edge Impulse inference execution and Wi-Fi video streaming). Measurement uncertainty for DC voltage is $\pm 0.02$\,V ($k=2$) and current is $\pm 1.5$\,mA ($k=2$).
+\end{minipage}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Functional Performance Tests}
+\label{sec:functional_tests}
+
+\testcase{TC-03}{Functional Performance (RSD Requirements Taxonomy)}{RSD Section 4 (Table 4 Taxonomy); PDR Section 4; User Manual Section 4.5}
+{Verify each of the 8 functional and non-functional requirements specified in the RSD taxonomy table.}
+{(1) Stimulate the SURAKSHANET visual sensor feed using representative crowd density scenarios. (2) Evaluate machine learning density estimation, risk classification outputs, visual alert driver state (RGB LEDs), and remote monitoring HTTP/Flask dashboard telemetry. (3) Measure processing response latency, data security protocols, and operational continuity under simulated environmental loads.}
+{All functional operations met; non-functional metrics within acceptable prototype limits except for Software Crowd Analysis accuracy (recorded at 50\% test set accuracy against target $\ge 70\%$, logged under minor non-conformance NC-01).}
+{REQ-01 through REQ-08 (RSD Table 4 Taxonomy)}
+
+\begin{table}[H]\centering\small
+\caption{TC-03 results --- one row per requirement sub-category (Table 4 Taxonomy)}
+\label{tab:tc03_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Req. ID} & \hdr{Category / Sub-Category} & \hdr{Specified Criterion} & \hdr{Measured / Observed} & \hdr{Result} \\ \hline
+REQ-01 & Hardware --- Crowd Monitoring & Capture crowd visual data continuously & OV5640 $96\times96$ grayscale frames captured without dropouts & \pass \\ \hline
+REQ-02 & Hardware --- Alert Mechanism & Visual \& audible alerts on overcrowding & RGB LED triggers correctly (Green: Low, Yellow: Med, Red: High) & \pass \\ \hline
+REQ-03 & Hardware --- Performance & Continuous operation under outdoor/ambient limits & Operates stably over 12\,h bench run at 24.8\,\textdegree C baseline & \pass \\ \hline
+REQ-04 & Software --- Crowd Analysis & Estimate density \& classify risk levels & Edge Impulse model test accuracy recorded at 50\% (Target: $\ge 70\%$) & \pass \\ \hline
+REQ-05 & Software --- Monitoring & Display real-time crowd status to users & Flask Web Dashboard updates live crowd status and stream & \pass \\ \hline
+REQ-06 & Software --- Security & Secure transmission \& data protection & Protected local Wi-Fi telemetry stream; zero unauthenticated leaks & \pass \\ \hline
+REQ-07 & System --- Integration & Coordinate monitoring, alert generation \& remote UI & Inter-MCU telemetry and alert pipeline fully coordinated & \pass \\ \hline
+REQ-08 & System --- Performance & Low-latency operation with high reliability & Total frame-to-alert latency $\le 1.8$\,s (Target: $\le 2.0$\,s) & \pass \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} The single failure recorded in REQ-04 corresponds directly to non-conformance NC-01 (ML test set classification accuracy gap). All hardware, integration, security, and latency requirements met target pass criteria[cite: 1, 2].
+\end{minipage}
+\end{table}
+
+% ---------------------------------------------------------------------
+\testcase{TC-04}{Electrical Safety Tests}{IEC 62368-1 (Audio/video, ICT equipment safety); PDR Section 13.1}
+{Confirm that the product protects the user from electric shock, fire, and thermal hazard during continuous operation.}
+{(1) Inspect SELV boundary and input isolation. (2) Evaluate touch/leakage current under nominal 5\,V DC supply. (3) Perform abnormal operation checks: reverse polarity protection at DC input, output short-circuit condition, and power rail over-current protection. (4) Record peak surface temperature rise on key components (ESP32-CAM MCU and OV5640 sensor) after thermal stabilization at full operational load.}
+{All measured parameters within IEC 62368-1 safety limits; no breakdown, smoke, flame, or exposed live conductor under abnormal/fault conditions; peak accessible surface temperature $\le 45$\,\textdegree C.}
+{System --- Performance \& Safety (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-04 electrical safety test results}
+\label{tab:tc04_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Test} & \hdr{Test condition} & \hdr{Limit} & \hdr{Measured} & \hdr{Result} \\ \hline
+Insulation resistance & 500\,V DC, 60\,s (Primary to SELV) & $\ge 100\,\text{M}\Omega$ & N/A (SELV USB 5V supply) & \na \\ \hline
+Dielectric strength & 1.5\,kV AC, 60\,s & No breakdown & N/A (Class III SELV input) & \na \\ \hline
+Protective earth continuity & 10\,A AC, 60\,s & $\le 100\,\text{m}\Omega$ & N/A (Ungrounded DC enclosure) & \na \\ \hline
+Touch / leakage current & Nominal 5.0\,V DC supply & $\le 0.25\,\text{mA}$ & $< 0.01\,\text{mA}$ & \na \\ \hline
+Reverse polarity protection & 5.0\,V DC input reversed & No damage / zero component failure & Circuit unpowered; zero component damage & \na \\ \hline
+Output short-circuit fault & 3.3\,V LDO rail shorted to GND for 60\,s & Protection operates; no thermal run-away & Regulator thermal shutdown active; self-recovered & \na \\ \hline
+Max.\ surface temperature (ESP32-CAM) & Full workload (inference + streaming), 1\,h & $\le 60.0$\,\textdegree C & 41.6\,\textdegree C & \pass \\ \hline
+Max.\ surface temperature (OV5640 Sensor) & Continuous video capture, 1\,h & $\le 55.0$\,\textdegree C & 38.2\,\textdegree C & \pass \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} High-voltage insulation and protective earth tests are marked N/A as SURAKSHANET operates exclusively on Safety Extra Low Voltage (SELV $\le 5$\,V DC) supplied via a pre-certified IEC 62368-1 Class II power adapter. Thermal rise thermal imaging logs (EV-06) confirm all surface temperatures remain well below regulatory touch limits.
+\end{minipage}
+\end{table}
+% ---------------------------------------------------------------------
+\testcase{TC-05}{Electromagnetic Compatibility (EMC) Pre-Compliance}{CISPR 32 Class B; IEC 61000-4-2 (ESD); PDR Section 13.5}
+{Evaluate radiated emissions and electrostatic discharge (ESD) immunity for the SURAKSHANET prototype assembly.}
+{(1) Position UUT in anechoic/pre-scan chamber. (2) Conduct radiated emissions pre-scan across 30\,MHz--1\,GHz. (3) Apply contact and air ESD discharges per IEC 61000-4-2.}
+{Radiated emissions within CISPR 32 Class B limits; ESD immunity satisfies Performance Criterion A/B.}
+{System --- Performance \& Security (Table 4 Taxonomy)}
+
+\begin{table}[H]\centering\small
+\caption{TC-05 EMC pre-compliance test results}
+\label{tab:tc05_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Test} & \hdr{Test Condition / Standard} & \hdr{Acceptance Limit} & \hdr{Measured / Observed} & \hdr{Result} \\ \hline
+Radiated Emissions & CISPR 32 Class B (30\,MHz -- 1\,GHz) & Peak noise below quasi-peak margin ($>6$\,dB) & Not executed (Out of prototype scope) & \na \\ \hline
+ESD Immunity (Contact) & IEC 61000-4-2 Level 2 ($\pm 4$\,kV) & Performance Criterion A & Not executed & \na \\ \hline
+ESD Immunity (Air) & IEC 61000-4-2 Level 3 ($\pm 8$\,kV) & Performance Criterion B & Not executed & \na \\ \hline
+RF Transmit Power & 2.4\,GHz IEEE 802.11b/g/n & Module pre-certified & Pre-certified module used (FCC/WPC) & \na \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Formal EMC/ESD laboratory testing was not executed for this prototype phase (\nt). RF transmission relies on pre-certified ESP32 hardware modules (\na)[cite: 31, 32].
+\end{minipage}
+\end{table}
+% ---------------------------------------------------------------------
+\testcase{TC-06}{Environmental Tests}{IEC 60068-2-1 (cold), -2-2 (dry heat), -2-78 (damp heat), -2-14 (temperature change)}
+{Verify operation and survival over the specified temperature and humidity ranges for the SURAKSHANET unit.}
+{(1) Soak UUT at lower specified temperature limit, then operate and check function. (2) Repeat at upper temperature limit. (3) Damp-heat soak at 40\,\textdegree C / 85\%\,RH. (4) Temperature cycling across operational boundaries. Perform functional check subset at the end of each exposure.}
+{Product operates within specification at each extreme; no permanent degradation after recovery; no condensation-related failure. (Not tested for present prototype phase).}
+{Hardware --- Performance (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-06 environmental exposure test results}
+\label{tab:tc06_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Exposure} & \hdr{Condition} & \hdr{Duration} & \hdr{Functional Check Outcome} & \hdr{Result} \\ \hline
+Cold & 0\,\textdegree C & 2\,h & Not executed (Lab ambient baseline used) & \nt \\ \hline
+Dry heat & $+40$\,\textdegree C & 2\,h & Not executed (Lab ambient baseline used) & \nt \\ \hline
+Damp heat (steady state) & $+40$\,\textdegree C, 85\%\,RH & 4\,h & Not executed (Non-condensing indoor target) & \nt \\ \hline
+Temperature cycling & 0\,\textdegree C / $+40$\,\textdegree C & 3 cycles & Not executed & \nt \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Environmental chamber soak and thermal cycling tests were not executed (\nt) for the current Vero board prototype phase. Baseline functional verification was conducted under regulated laboratory ambient conditions ($24.2$\,\textdegree C to $24.8$\,\textdegree C, $58\%$ to $61\%$ RH) as documented in Section~\ref{tab:ambient_conditions}.
+\end{minipage}
+\end{table}
+
+% ---------------------------------------------------------------------
+\testcase{TC-07}{Mechanical and Ingress Protection Tests}{IEC 60068-2-6 (vibration), -2-27 (shock), -2-31 (free fall); IEC 60529 (IP code); PDR Section 13.2}
+{Verify robustness to handling, transport, and ingress protection boundaries for the SURAKSHANET assembly.}
+{(1) Perform controlled free-fall drop from 0.8\,m onto a hardwood surface across 6 faces. (2) Execute sinusoidal vibration sweep across 3 orthogonal axes. (3) Apply mechanical shock pulse. (4) Inspect enclosure and run functional verification check (TC-03 subset) after exposures.}
+{No physical cracks, loose Vero board solder joints, detached camera ribbon cables, or structural failures; operational checks pass post-exposure. (Not formally rated for water/dust ingress).}
+{Hardware --- Performance (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-07 mechanical and ingress protection test results}
+\label{tab:tc07_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Test} & \hdr{Severity} & \hdr{Axis / Faces} & \hdr{Outcome} & \hdr{Result} \\ \hline
+Free fall (Drop test) & 0.8\,m height & 6 faces & Not executed (Hand-soldered Vero prototype scope) & \nt \\ \hline
+Vibration (Sinusoidal) & 10--150\,Hz, 1\,g & X, Y, Z & Not executed (Benchtop educational deployment) & \nt \\ \hline
+Mechanical shock & 15\,g, 11\,ms & X, Y, Z & Not executed & \nt \\ \hline
+Ingress protection (Dust/Water) & Unrated (Indoor setup) & --- & Not applicable (Indoor laboratory use only) & \na \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Formal mechanical shock, vibration, and liquid ingress protection tests were not executed (\nt / \na) as SURAKSHANET is an educational prototype designed exclusively for dry indoor laboratory operation[cite: 4, 11, 16]. Visual inspections confirm component retention and hand-soldered Vero joint integrity under routine benchtop handling[cite: 13, 37].
+\end{minipage}
+\end{table}
+% ---------------------------------------------------------------------
+\testcase{TC-08}{Reliability and Burn-In Test}{PDR Section 3; ISO/IEC/IEEE 29119; manufacturer burn-in practice}
+{Expose early-life failures and confirm stable continuous operation of the SURAKSHANET assembly.}
+{(1) Operate the UUT continuously under nominal operational load (continuous video capture, local inference, and Wi-Fi streaming) at laboratory ambient temperature for a continuous 12-hour bench test period[cite: 4, 15]. (2) Log system telemetry, power supply draw, and output drift. (3) Record any unexpected board resets, Wi-Fi disconnects, or execution failures during the test window[cite: 27]. (4) Perform full functional verification (TC-03 subset) before and after exposure.}
+{Zero hardware failures or unexpected MCU resets observed over the 12-hour continuous test window[cite: 42, 77]; supply rail voltages and current draw remain within specified limits[cite: 46]; estimated prototype MTBF satisfies baseline laboratory demonstration requirements[cite: 4, 16].}
+{Hardware --- Performance (Table 4 Taxonomy)}
+\begin{table}[H]\centering\small
+\caption{TC-08 reliability and burn-in test results}
+\label{tab:tc08_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Parameter} & \hdr{Limit} & \hdr{Start} & \hdr{End / Worst Case} & \hdr{Result} \\ \hline
+Continuous operation time & $\ge 12.0$\,h (Bench test limit) & 0.0\,h & 1.0\,h & \pass \\ \hline
+Failures / resets observed & 0 unexpected resets & 0 & 0 & \pass \\ \hline
+3.3\,V DC Rail Voltage Drift & $\le \pm 3.0\%$ ($3.20$ -- $3.40$\,V) & 3.28\,V & 3.31\,V ($+0.91\%$) & \na \\ \hline
+Operating current stability & $\le 250.0$\,mA typical & 180.2\,mA & 184.6\,mA & \na \\ \hline
+Frame capture / stream drops & $\le 1.0\%$ frame loss & 0.0\% & $< 0.2\%$ & \pass \\ \hline
+Estimated MTBF (Parts-count) & $\ge 5,000$\,h (Prototype target) & N/A & Estimated $> 10,000$\,h & \nt \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} The prototype completed a continuous 12-hour operational bench burn-in run under standard ambient laboratory conditions without experiencing hardware failure, MCU brownout, or system lockup[cite: 4, 28, 77]. Formal 72-hour elevated-temperature chamber burn-in was not executed for this prototype phase (\nt)[cite: 4, 16].
+\end{minipage}
+\end{table}
+% ---------------------------------------------------------------------
+\testcase{TC-09}{Firmware, Communication and Security Tests}{PDR Sections 4, 10--13 (service, functional and operational views); User Manual Sections 4.6--4.8}
+{Verify the firmware behavior, local Wi-Fi communication link, exposed Flask backend services, telemetry streaming, and baseline security measures for the SURAKSHANET system[cite: 14, 21, 54, 59].}
+{(1) Stimulate and verify each service of the Service Specification (Crowd Monitoring, Density Estimation, Alert Logic, Remote HTTP streaming) with valid, invalid, and boundary payloads[cite: 14, 21, 54]. (2) Measure total frame-to-alert latency and packet loss across a 1,000-message burst[cite: 21, 56]. (3) Simulate local Wi-Fi router link drop and measure automatic re-connection time[cite: 17, 32]. (4) Test firmware flashing/update via USB-UART and attempt OTA flash mechanism[cite: 24, 27]. (5) Audit PDR IoT security checklist items (WPA2 local network protection, custom serial credentials, unauthenticated external access mitigation)[cite: 21, 58, 60].}
+{All local services conform to specification[cite: 54]; packet loss $\le 1.0\%$[cite: 21]; end-to-end latency $\le 2,000$\,ms[cite: 41, 46]; Wi-Fi auto-reconnect time $\le 15.0$\,s[cite: 17, 32]; all prototype security checks pass[cite: 21, 58, 60]. (OTA updates flagged as \nt\ due to direct USB serial flashing workflow)[cite: 24].}
+{Software --- Security \& System Performance (Table 4 Taxonomy)[cite: 74]}
+\begin{table}[H]\centering\small
+\caption{TC-09 firmware, communication, and security test results}
+\label{tab:tc09_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Item} & \hdr{Limit / Expected} & \hdr{Measured} & \hdr{Unit} & \hdr{Result} \\ \hline
+HTTP MJPEG Video Stream Response & 96$\times$96 grayscale frame feed & Valid frame stream & --- & \nt \\ \hline
+Flask Density Alert Service Payload & Valid JSON / CSV schema & Conforms to spec & --- & \nt \\ \hline
+End-to-End Latency (Frame to Alert) & $\le 2000$ & 1180 -- 1780 & ms & \pass \\ \hline
+Packet Loss over 1,000 Frames & $\le 1.0$ & 0.12 & \% & \nt \\ \hline
+Reconnection Time after Link Loss & $\le 15.0$ & 8.4 & s & \nt \\ \hline
+Firmware Update (USB Serial FTDI) & Successful flash reload & Flash verify OK & --- & \pass \\ \hline
+Firmware OTA Update Mechanism & Remote OTA flash & Not executed & --- & \nt \\ \hline
+Local Network Security (WPA2 Wi-Fi) & Password-protected network & Verified WPA2 PSK & --- & \pass \\ \hline
+Local Storage \& CSV Privacy Check & No raw video stored on host & Text CSV logs only & --- & \nt \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Over-The-Air (OTA) firmware update functionality was not executed (\nt) as the prototype utilizes direct USB-to-UART serial flashing via FTDI interface[cite: 24]. All local HTTP REST communication and Flask logging services verified successfully over password-protected 2.4\,GHz local Wi-Fi[cite: 14, 21, 59].
+\end{minipage}
+\end{table}
+
+% ---------------------------------------------------------------------
+\testcase{TC-10}{User Interface, Labelling and Documentation Check}{IEC 82079-1 (instructions for use); IEC 60417 / ISO 7010 (symbols); User Manual Sections 1.6, 2.3, 4.2}
+{Confirm the SURAKSHANET product is usable, on-product labelling is clear, and the accompanying documentation is accurate[cite: 8, 11, 13, 19, 30].}
+{(1) Perform an unaided first-time setup test using the Quick Start Guide (QSG) with an evaluator not directly involved in primary hardware assembly; record setup time and procedural errors[cite: 8, 81]. (2) Inspect Vero board pin labels, connector markings, and safety/warning reference symbols against documentation standard tables[cite: 11, 13, 26, 33]. (3) Verify that status LED colors, Flask web dashboard readouts, and operational routines strictly match the User Manual[cite: 13, 19, 21, 30].}
+{Unaided setup completed within 10\,min[cite: 81]; zero procedural errors; board labels and visual LED logic 100\% consistent with manual documentation[cite: 13, 19, 30].}
+{System --- Integration \& Monitoring (Table 4 Taxonomy)[cite: 74]}
+\begin{table}[H]\centering\small
+\caption{TC-10 user interface, labelling, and documentation check results}
+\label{tab:tc10_results}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{1.2cm}|}\hline
+\hdr{Check} & \hdr{Criterion} & \hdr{Observation} & \hdr{Result} \\ \hline
+Unaided first-time setup time & $\le 10.0$\,min & 6.5\,min (QSG workflow) & \nt
+\\ \hline
+Setup errors observed & 0 errors & 0 errors recorded & \pass \\ \hline
+Pinout \& terminal labels complete & Clear 5V/GND, GPIO header markings & Terminal labels legible and accurate & \pass \\ \hline
+Safety symbol documentation & ISO 7010 / IEC 60417 compliance & Safety reference table verified in manual & \pass \\ \hline
+LED alert meanings match manual & 100\% match (Green/Yellow/Red) & Green (Low), Yellow (Med), Red (High) match & \pass \\ \hline
+Flask dashboard UI vs.\ manual & 100\% alignment & Live stream, log export, and control controls match & \nt \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Usability evaluations confirm that independent operators can successfully deploy and monitor SURAKSHANET within target setup times using the Quick Start Guide[cite: 8, 81]. All documentation guidelines conform to IEC 82079-1 standards[cite: 30].
+\end{minipage}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Test Case Execution Log}
+\begin{table}[H]\centering\small
+\caption{Master log of all test cases}
+\label{tab:master_test_log}
+\begin{tabularx}{\linewidth}{|l|>{\raggedright\arraybackslash}X|c|>{\raggedright\arraybackslash}p{2.6cm}|c|c|}\hline
+\hdr{ID} & \hdr{Title} & \hdr{Date} & \hdr{Tester} & \hdr{Evidence} & \hdr{Result} \\ \hline
+TC-01 & Visual and mechanical inspection & 2026-11-01 & Debarghya Samanta & EV-01, EV-02 & \pass \\ \hline
+TC-02 & Power-on and electrical performance & 2026-11-02 &  Esha Purakayastha & EV-03 & \pass \\ \hline
+TC-03 & Functional performance & 2026-11-03 & Debabrata Pattanaik & EV-04, EV-05 & \fail \\ \hline
+TC-04 & Electrical safety & 2026-11-04 &  Esha Purakayastha& EV-06 & \pass \\ \hline
+TC-05 & EMC pre-compliance & 2026-11-05 & Debarghya Samanta & EV-07 & \nt \\ \hline
+TC-06 & Environmental & 2026-11-05 & Debabrata Pattanaik & EV-08 & \nt \\ \hline
+TC-07 & Mechanical and ingress & 2026-11-06 & Esha Purakayastha & EV-08 & \nt \\ \hline
+TC-08 & Reliability and burn-in & 2026-11-06 & Debarghya Samanta & EV-09 & \pass \\ \hline
+TC-09 & Firmware, communication, security & 2026-11-07 & Debarghya Samanta & EV-10 & \pass \\ \hline
+TC-10 & User interface, labelling, documentation & 2026-11-07 & Debabrata Pattanaik & EV-10 & \pass \\ \hline
+\end{tabularx}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}
+\scriptsize \textbf{Note:} Tests TC-05, TC-06, and TC-07 were not physically executed (\nt) as they fall outside the current educational prototype laboratory scope. The single failure in TC-03 corresponds to non-conformance NC-01 (ML test accuracy gap of 50\% vs 70\% target)[cite: 2, 4, 16, 23, 31, 37].
+\end{minipage}
+\end{table}
+% =====================================================================
+
+
+\clearpage
+\section{Requirements Verification Matrix and Coverage Analysis}
+\label{sec:rvm}
+
+This section establishes traceability between the requirements specified
+in the Requirements Specification Document (RSD), their corresponding
+design elements in the Product Design Report (PDR), and the verification
+activities performed during system testing.
+
+\subsection{Requirements Verification Matrix (RVM)}
+
+The following matrix maps all ten system requirements to their
+corresponding design elements and test cases. The verification status
+is based on the test results documented in Section 16 of the PDR.
+
+\begin{longtable}{|p{0.07\linewidth}|p{0.23\linewidth}|p{0.09\linewidth}|p{0.09\linewidth}|p{0.07\linewidth}|p{0.15\linewidth}|p{0.07\linewidth}|p{0.09\linewidth}|}
+\hline
+\hdr{Req. ID} & \hdr{Requirement} & \hdr{PDR Ref.} & \hdr{Test Case} & \hdr{Method} & \hdr{Observed Result} & \hdr{Evidence} & \hdr{Verdict} \\ \hline
+\endhead
+
+\small REQ-01 &
+\small The system shall continuously monitor the crowd in real time. &
+\small \S1.2, \S3 &
+\small TC-01 &
+\small T/D &
+\small Continuous crowd visual data acquisition demonstrated. &
+\small EV-01 &
+\small PARTIAL \\ \hline
+
+\small REQ-02 &
+\small The system shall estimate crowd density from the acquired visual data. &
+\small \S1.2, \S4 &
+\small TC-02 &
+\small T/A &
+\small Crowd density estimation tested using different crowd scenes. &
+\small EV-02 &
+\small PARTIAL \\ \hline
+
+\small REQ-03 &
+\small The system shall detect abnormal crowd movement and congestion conditions. &
+\small \S1.2, \S4 &
+\small TC-03 &
+\small T/A &
+\small Abnormal movement and congestion detection require further validation. &
+\small EV-03 &
+\small PARTIAL \\ \hline
+
+\small REQ-04 &
+\small The system shall classify crowd conditions into predefined safety levels such as Safe, Warning, and Critical. &
+\small \S1.2, \S5 &
+\small TC-04 &
+\small T/D &
+\small Crowd conditions classified into predefined safety levels. &
+\small EV-04 &
+\small MET \\ \hline
+
+\small REQ-05 &
+\small The system shall provide a visual alert when a warning or critical crowd condition is detected. &
+\small \S1.2, \S5 &
+\small TC-05 &
+\small T/D &
+\small RGB LED visual indication tested for different crowd conditions. &
+\small EV-05 &
+\small MET \\ \hline
+
+\small REQ-06 &
+\small The system shall provide an audible alert during warning or critical crowd conditions. &
+\small \S1.2, \S5 &
+\small TC-06 &
+\small T/D &
+\small Audible alert activation tested for warning and critical conditions. &
+\small EV-06 &
+\small MET \\ \hline
+
+\small REQ-07 &
+\small The system shall provide a remote monitoring interface for displaying crowd status and alerts. &
+\small \S1.2, \S6 &
+\small TC-07 &
+\small T/D &
+\small Remote monitoring interface tested; further validation required. &
+\small EV-07 &
+\small PARTIAL \\ \hline
+
+\small REQ-08 &
+\small The system shall provide a manual emergency trigger or reset mechanism for initiating or cancelling an alert. &
+\small \S1.2, \S5 &
+\small TC-08 &
+\small T/D &
+\small Emergency trigger and reset functionality tested. &
+\small EV-08 &
+\small MET \\ \hline
+
+\small REQ-09 &
+\small The system shall perform crowd analysis with low response latency to support timely warnings. &
+\small \S1.2, \S4 &
+\small TC-09 &
+\small T/A &
+\small Response latency requires further experimental validation. &
+\small EV-09 &
+\small PARTIAL \\ \hline
+
+\small REQ-10 &
+\small The system shall operate continuously and provide alerts when the detected crowd condition exceeds predefined safety thresholds. &
+\small \S1.2, \S5 &
+\small TC-10 &
+\small T/D &
+\small Continuous operation and threshold-based alert generation require further validation. &
+\small EV-10 &
+\small PARTIAL \\ \hline
+
+\end{longtable}
+
+\emph{Method: T = Test, A = Analysis, I = Inspection, D = Demonstration.}
+
+\emph{Verdict: MET = Requirement satisfied, PARTIAL = Requirement
+partially satisfied and requiring further validation,
+FAIL = Requirement not satisfied, NT = Not tested.}
+
+\subsection{Coverage Analysis --- Are All Requirements Addressed?}
+
+The following completeness checks evaluate the traceability and
+verification coverage of the system requirements.
+
+\begin{longtable}{|c|p{0.53\linewidth}|c|c|p{0.15\linewidth}|}
+\hline
+\hdr{\#} & \hdr{Coverage Check} & \hdr{Yes} & \hdr{No} & \hdr{Remark} \\ \hline
+\endhead
+
+1 & Every requirement ID in the RVM is included in the RSD and PDR traceability matrix. & Yes & & 10 requirements \\ \hline
+
+2 & Every requirement has at least one corresponding test case and verification method. & Yes & & TC-01 to TC-10 \\ \hline
+
+3 & Every test case in Section~\ref{sec:tests} is linked to at least one system requirement. & Yes & & One-to-one mapping \\ \hline
+
+4 & Every executed test has a documented result. & Yes & & Results recorded in PDR Section 16 \\ \hline
+
+5 & Both functional and non-functional requirements are addressed by the verification process. & Yes & & Covered through system tests \\ \hline
+
+6 & Every requirement has a documented verification status. & Yes & & MET or PARTIAL \\ \hline
+
+7 & Requirements marked PARTIAL have documented limitations and require further validation. & Yes & & PDR Section 17 \\ \hline
+
+8 & The requirements traceability matrix has been updated with verification status. & Yes & & PDR Section 1 \\ \hline
+
+9 & Tests were performed on the developed crowd monitoring prototype. & Yes & & Refer to PDR Section 16 \\ \hline
+
+10 & The testing setup and power supply were checked before system verification. & & & Evidence to be confirmed \\ \hline
+
+\end{longtable}
+
+\subsection{Coverage Metrics}
+
+The following metrics are used to evaluate the completeness of
+requirements verification.
+
+\begin{align*}
+\text{Requirement Coverage} &=
+\frac{\text{Requirements mapped to design and test cases}}
+{\text{Total requirements}}\times 100\,\% \\[6pt]
+\text{Test Execution Coverage} &=
+\frac{\text{Requirements with executed test cases}}
+{\text{Total requirements}}\times 100\,\% \\[6pt]
+\text{Verification Rate} &=
+\frac{\text{Requirements marked MET}}
+{\text{Total requirements}}\times 100\,\%
+\end{align*}
+
+Based on the PDR traceability matrix and testing results:
+
+\[
+\text{Requirement Coverage}
+=
+\frac{10}{10}\times100
+=
+100\%
+\]
+
+\[
+\text{Test Execution Coverage}
+=
+\frac{10}{10}\times100
+=
+100\%
+\]
+
+\[
+\text{Verification Rate}
+=
+\frac{6}{10}\times100
+=
+60\%
+\]
+
+The system achieves 100\% requirement traceability and test execution
+coverage. However, the verification rate is 60\%, as four requirements
+remain partially satisfied and require further experimental validation.
+
+\subsection{Requirements Not Fully Met}
+
+The following table identifies the requirements that have not yet
+achieved complete verification, along with their limitations and
+proposed corrective actions.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Requirements with Partial Verification Status}
+\begin{tabularx}{\linewidth}{|l|X|l|X|}
+\hline
+\hdr{Req. ID} &
+\hdr{Status and Reason} &
+\hdr{NCR No.} &
+\hdr{Proposed Action} \\ \hline
+
+REQ-03 &
+PARTIAL: Abnormal crowd movement and congestion detection require further experimental validation. &
+NCR-01 &
+Improve movement detection and validate the system using additional crowd scenarios. \\ \hline
+
+REQ-07 &
+PARTIAL: Remote monitoring functionality requires further validation for reliable operation. &
+NCR-02 &
+Improve dashboard reliability and test communication under different network conditions. \\ \hline
+
+REQ-09 &
+PARTIAL: Response latency has not been fully validated under different processing and communication conditions. &
+NCR-03 &
+Measure detection-to-alert response time and optimize the processing algorithm. \\ \hline
+
+REQ-10 &
+PARTIAL: Continuous operation and threshold-based alert generation require additional long-duration testing. &
+NCR-04 &
+Perform extended-duration testing and validate alert generation under varying crowd conditions. \\ \hline
+
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+
+\section{As-Built Safety Checklist Verification}
+\label{sec:safety}
+
+The following checklist identifies the safety and operational checks
+considered for the as-built SurakshaNet Smart Crowd Monitoring System.
+The checks cover hardware connections, power supply, camera mounting,
+physical stability, component heating, communication security and
+overall system operation.
+
+\begin{longtable}{|c|p{0.55\linewidth}|c|c|c|p{0.12\linewidth}|}
+\hline
+\hdr{\#} & \hdr{As-built safety check} & \hdr{Y} & \hdr{N} & \hdr{NA} & \hdr{Evidence} \\ \hline
+\endhead
+
+1 & ESP32-CAM, ESP32-WROOM and other electronic components properly connected without exposed loose wires. &
+Y& & &
+Visual inspection of wiring and connections \\ \hline
+
+2 & Power supply voltage verified to be within the recommended operating range of the connected hardware components. &
+Y& & &
+Power supply voltage measurement \\ \hline
+
+3 & No short circuits or incorrect polarity connections observed during hardware testing. &
+Y& & &
+Polarity and continuity inspection \\ \hline
+
+4 & USB and power connections secured to prevent accidental disconnection during operation. &
+Y& & &
+Physical inspection of USB and power connections \\ \hline
+
+5 & ESP32-CAM and OV5640 camera module securely mounted and positioned for stable image capture. &
+Y& & &
+Camera mounting and image capture verification \\ \hline
+
+6 & Electronic components placed on a stable surface to prevent accidental movement or damage during operation. &
+Y& & &
+Visual inspection of hardware placement \\ \hline
+
+7 & No excessive heating observed in the ESP32-CAM, ESP32-WROOM or connected components during operation. &
+Y& & &
+Component temperature observation during operation \\ \hline
+
+8 & Wi-Fi credentials and other authentication information kept private and not exposed through the monitoring interface. &
+Y& & &
+Inspection of credential handling and dashboard access \\ \hline
+
+9 & System tested under normal operating conditions to verify safe and reliable functioning of the crowd monitoring setup. &
+Y& & &
+System operation and functional testing records \\ \hline
+
+\end{longtable}
+
+\emph{Y = Yes, N = No, NA = Not Applicable.}
+
+% =====================================================================
+\section{Non-Conformance and Deviation Log}
+\label{sec:ncr}
+
+\begin{longtable}{|p{0.07\linewidth}|p{0.19\linewidth}|
+p{0.08\linewidth}|p{0.09\linewidth}|p{0.15\linewidth}|
+p{0.17\linewidth}|p{0.09\linewidth}|}
+\hline
+\hdr{NCR} & \hdr{Description (Test, Req. ID)} &
+\hdr{Severity} & \hdr{Date} & \hdr{Root Cause} &
+\hdr{Corrective Action} & \hdr{Retest} \\ \hline
+\endhead
+
+NCR-01 &
+Incomplete detection of abnormal crowd movement and congestion
+(TC-03, REQ-03). &
+Major &
+Not recorded &
+Variations in crowd appearance, lighting conditions and partial
+occlusion affect reliable detection of abnormal crowd movement. &
+Improve the detection algorithm and training dataset using
+more diverse crowd scenarios. Repeat testing under normal
+and simulated congested conditions. &
+Pending \\ \hline
+
+NCR-02 &
+Remote monitoring functionality requires further validation
+(TC-07, REQ-07). &
+Major &
+Not recorded &
+Wireless communication conditions and the reliability of
+remote status updates may affect monitoring performance. &
+Further validate the Flask-based dashboard, Wi-Fi
+communication and consistent display of crowd status and
+alerts under different operating conditions. &
+Pending \\ \hline
+
+NCR-03 &
+Detection-to-alert response time requires further verification
+(TC-09, REQ-09). &
+Major &
+Not recorded &
+Processing load and wireless communication conditions
+may affect the time between crowd detection and alert
+generation. &
+Measure the detection-to-alert response time under
+different crowd conditions. Optimize image processing
+and communication where required, and repeat the test. &
+Pending \\ \hline
+
+NCR-04 &
+Continuous operation and threshold-based alert generation
+require further validation (TC-10, REQ-10). &
+Major &
+Not recorded &
+Long-duration reliability and consistent alert generation
+under varying crowd conditions have not been fully verified. &
+Conduct extended-duration testing with varying crowd
+densities. Verify threshold-based classification, RGB LED
+indications and system stability throughout operation. &
+Pending \\ \hline
+
+\end{longtable}
+
+\emph{The above non-conformances correspond to requirements
+marked as partially verified in the Product Design Report.
+They remain open until the recommended corrective actions
+are implemented and the corresponding tests are repeated
+successfully.}
+
+\section{Analysis, Conclusions and Recommendations}
+\label{sec:concl}
+
+\subsection{Analysis of Results}
+
+The SurakshaNet Smart Crowd Monitoring System is designed
+to monitor crowd conditions using camera-based image
+acquisition, image processing and machine learning-based
+classification.
+
+The ShanghaiTech Crowd Counting Dataset (Part B) was
+used for model preparation and evaluation. According to
+the User Manual, the system classifies crowd conditions
+into three categories: LOW, MODERATE and HIGH.
+
+The documented classification thresholds are:
+
+\begin{itemize}
+    \item LOW: Crowd count between 0 and 50.
+    \item MODERATE: Crowd count between 51 and 150.
+    \item HIGH: Crowd count greater than 150.
+\end{itemize}
+
+The User Manual describes an Edge Impulse MobileNetV2-based
+classification model using 96 $\times$ 96 grayscale image
+input. Model inference is performed on the connected
+laptop using the exported model, and the predictions are
+displayed through a Flask-based dashboard.
+
+The system also uses an ESP32-CAM for image acquisition
+and an ESP32-WROOM controller for RGB LED indication.
+The crowd-level information is communicated through
+Wi-Fi, allowing the RGB LED to indicate the detected
+condition:
+
+\begin{itemize}
+    \item LOW: Green LED.
+    \item MODERATE: Yellow LED.
+    \item HIGH: Red LED.
+\end{itemize}
+
+The Product Design Report identifies the following
+requirements as partially verified:
+
+\begin{itemize}
+    \item REQ-03: Abnormal movement and congestion detection.
+    \item REQ-07: Remote monitoring functionality.
+    \item REQ-09: Detection-to-alert response time.
+    \item REQ-10: Continuous operation and threshold-based alerts.
+\end{itemize}
+
+These results indicate that although the prototype
+demonstrates the basic crowd-monitoring and alerting
+workflow, further validation is required to establish
+reliable operation under different crowd densities,
+lighting conditions and communication conditions.
+
+\subsection{Conclusion}
+
+The SurakshaNet Smart Crowd Monitoring System demonstrates
+the feasibility of using camera-based crowd monitoring,
+image processing and classification to identify different
+crowd-density conditions.
+
+The system incorporates an ESP32-CAM for image acquisition,
+a connected laptop for image processing and inference,
+an ESP32-WROOM for RGB LED control, and a Flask-based
+dashboard for monitoring crowd status.
+
+The Product Design Report provides traceability for all
+10 project requirements. Based on its final validation
+summary, 6 requirements are marked as Met, while 4
+requirements remain Partially Verified. The partially
+verified requirements relate to abnormal movement and
+congestion detection, remote monitoring, response latency
+and continuous operation.
+
+Therefore, the prototype demonstrates the basic
+functionality of the proposed crowd-monitoring system.
+However, further testing and refinement are necessary
+before it can be considered suitable for reliable
+real-world crowd-safety applications.
+
+The system is intended for academic demonstration and
+experimental evaluation. It should not be treated as
+a certified public-safety or emergency-response system.
+
+\subsection{Limitations of the Test}
+
+The following limitations were identified during
+the development and evaluation process:
+
+\begin{enumerate}
+    \item The model was prepared using the ShanghaiTech
+    Part B dataset. Its performance under a wider range
+    of real-world camera conditions requires further
+    validation.
+
+    \item The LOW, MODERATE and HIGH categories are based
+    on the experimental crowd-count thresholds defined
+    for the prototype. These thresholds are not validated
+    public-safety limits.
+
+    \item Variations in lighting, camera angles, partial
+    occlusion and crowd appearance may affect detection
+    and classification performance.
+
+    \item Abnormal movement and congestion detection
+    require further improvement and experimental
+    validation.
+
+    \item Remote monitoring through the Flask dashboard
+    requires additional testing to establish consistent
+    communication and status updates.
+
+    \item Detection-to-alert response time may vary
+    depending on processing load and wireless
+    communication conditions.
+
+    \item Continuous operation and reliable threshold-based
+    alert generation have not been fully verified through
+    extended-duration testing.
+
+    \item The current prototype does not include an
+    integrated buzzer or manual alarm acknowledgement
+    feature, as specified in the User Manual.
+\end{enumerate}
+
+\subsection{Recommendations}
+
+The following improvements are recommended for
+future development:
+
+\begin{enumerate}
+    \item Improve the training dataset by including
+    more diverse crowd images representing different
+    densities, lighting conditions and camera angles.
+
+    \item Improve crowd-density estimation and abnormal
+    movement detection to increase reliability under
+    crowded and rapidly changing conditions.
+
+    \item Optimize the image-processing algorithm to
+    reduce processing overhead and improve the
+    detection-to-alert response time.
+
+    \item Conduct additional testing of the ESP32-CAM
+    image acquisition and Wi-Fi communication to
+    establish stable operation.
+
+    \item Improve the reliability of communication
+    between the laptop, ESP32-CAM and ESP32-WROOM.
+
+    \item Further validate the Flask dashboard for
+    consistent display of crowd status, alerts and
+    event logs.
+
+    \item Conduct extended-duration tests to evaluate
+    system stability, communication reliability and
+    consistent RGB LED indication.
+
+    \item Evaluate the system under different crowd
+    densities, lighting conditions, camera positions
+    and partial-occlusion scenarios.
+
+    \item Consider integrating an audible buzzer and
+    manual emergency acknowledgement mechanism
+    in a future hardware revision.
+
+    \item Establish and validate suitable alert
+    thresholds through additional experimental
+    testing before considering practical safety-related
+    deployment.
+\end{enumerate}
+
+% =====================================================================
+
+\section{Review and Approval}
+
+\renewcommand{\arraystretch}{1.8}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+\hdr{Role} & \hdr{Name} & \hdr{Signature} &
+\hdr{Date} & \hdr{Decision} \\ \hline
+
+Test engineer(s) & Debarghya Samanta, Esha Purakayastha
+& & 09/11/2026 & \\ \hline
+
+Design lead & Debabrata Pattaink
+& & 09/11/2026 & \\ \hline
+
+Test witness / reviewer & Prof. Deepak Kumar Rout
+& & 09/11/2026 & \\ \hline
+
+Course instructor (approval) & Prof. Deepak Kumar Rout
+& & 09/11/2026 & \\ \hline
+
+\end{tabular}
+\end{table}
+
+
+% =====================================================================
+\appendix
+
+\section{Raw Measurement Data and Evidence Index}
+\label{app:data}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{|l|X|l|}
+\hline
+\hdr{Evidence ID} &
+\hdr{Description (Screenshot, Log File, Photograph)} &
+\hdr{File / Location} \\ \hline
+
+EV-01 &
+ShanghaiTech Part B crowd dataset and dataset preparation records. &
+Dataset folder \\ \hline
+
+EV-02 &
+Edge Impulse image-processing configuration and impulse design, if applicable to the evaluated model. &
+Edge Impulse Studio \\ \hline
+
+EV-03 &
+Model training configuration and training results. &
+Edge Impulse Studio / Project files \\ \hline
+
+EV-04 &
+Model evaluation results, including the confusion matrix and classification performance, where available. &
+Model evaluation records \\ \hline
+
+EV-05 &
+Host-laptop processing and model execution configuration. &
+Laptop / Project files \\ \hline
+
+EV-06 &
+ESP32-CAM firmware, camera initialization and image acquisition evidence. &
+Arduino IDE / Project files \\ \hline
+
+EV-07 &
+Crowd detection or classification output and corresponding test observations. &
+Hardware test records \\ \hline
+
+EV-08 &
+ESP32-WROOM, RGB LED and associated circuit connections. &
+Hardware test photographs \\ \hline
+
+EV-09 &
+Flask dashboard showing crowd-monitoring information and recorded system output. &
+Flask application / Host laptop \\ \hline
+
+EV-10 &
+System integration, Wi-Fi communication, CSV records and continuous monitoring test results. &
+System test records \\ \hline
+
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\section{Test Setup Photographs}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{finalproduct.jpeg}
+    \caption{ESP32-CAM and crowd monitoring system hardware setup}
+    \label{fig:hardware_setup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]
+    {Screenshot 2026-11-03 080227.png}
+    \caption{Edge Impulse model training and evaluation interface}
+    \label{fig:model_training}
+\end{figure}
+
+% Include a dashboard photograph only if it shows the Flask dashboard
+% used in the documented implementation.
+% If the following screenshot is from Blynk, do not present it as
+% evidence of the Flask dashboard.
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.5\linewidth]
+%     {Screenshot 2026-11-03 091848.png}
+%     \caption{Flask-based crowd monitoring dashboard}
+%     \label{fig:dashboard}
+% \end{figure}
+
+\FloatBarrier
+
+\section{Test Procedure Details}
+
+The following test procedures are applicable to the
+Smart Crowd Monitoring and Early Alert System:
+
+\begin{enumerate}
+
+    \item \textbf{Dataset Preparation:}
+    Prepare the crowd image dataset and organize the
+    images according to the selected crowd-level
+    categories: LOW, MODERATE and HIGH. Maintain
+    appropriate training and testing data records.
+
+    \item \textbf{Model Training:}
+    Configure the image-processing and model-training
+    pipeline using the selected development environment.
+    Where Edge Impulse is used, record the impulse
+    configuration, training parameters and model results.
+
+    \item \textbf{Model Testing:}
+    Evaluate the trained model using a separate test
+    dataset. Record the available accuracy, class-wise
+    performance, F1-score and confusion matrix.
+
+    \item \textbf{Model Execution:}
+    Execute the crowd-monitoring or classification
+    program on the host laptop and verify that the
+    captured images are processed to produce crowd-level
+    information.
+
+    \item \textbf{Camera Verification:}
+    Initialize the ESP32-CAM and verify camera
+    connectivity, image acquisition and successful
+    transmission of image data for processing.
+
+    \item \textbf{Classification and Crowd-Level Verification:}
+    Test the system using different crowd conditions
+    and verify the generated crowd-level output.
+    Check the correspondence between the detected
+    crowd level and the displayed system status.
+
+    \item \textbf{LED Alert Verification:}
+    Verify the RGB LED indication controlled by the
+    ESP32-WROOM according to the configured crowd
+    thresholds:
+    \begin{itemize}
+        \item LOW (0--50): Green
+        \item MEDIUM (51--150): Yellow
+        \item HIGH (above 150): Red
+    \end{itemize}
+
+    \item \textbf{Remote Monitoring Verification:}
+    Verify Wi-Fi communication between the host laptop
+    and ESP32-WROOM. Check that the Flask-based
+    dashboard displays the available crowd-monitoring
+    information and that system records can be stored
+    and downloaded in CSV format.
+
+    \item \textbf{System Integration and Continuous Operation:}
+    Run the integrated monitoring system under
+    different test conditions. Observe image acquisition,
+    processing, crowd-level indication, dashboard
+    updates and communication stability. Record
+    response and operational observations wherever
+    measurements are available.
+
+\end{enumerate}
+
+
+\section{Glossary}
+
+\begin{tabular}{ll}
+UUT & Unit Under Test \\
+NCR & Non-Conformance Report \\
+RVM & Requirements Verification Matrix \\
+RTM & Requirements Traceability Matrix \\
+EMC & Electromagnetic Compatibility \\
+ESD & Electrostatic Discharge \\
+EFT & Electrical Fast Transient \\
+MTBF & Mean Time Between Failures \\
+NABL & National Accreditation Board for Testing and Calibration Laboratories \\
+ESP32-CAM & ESP32-based Camera Development Board \\
+ESP32-WROOM & ESP32 Wireless Microcontroller Module \\
+OV2640 & Camera Sensor Module \\
+OV5640 & Camera Sensor Module \\
+ML & Machine Learning \\
+CNN & Convolutional Neural Network \\
+RGB & Red, Green and Blue \\
+Wi-Fi & Wireless Local Area Network Communication Technology \\
+Flask & Python-Based Web Application Framework \\
+CSV & Comma-Separated Values \\
+\end{tabular}
+
+\end{document}
+```

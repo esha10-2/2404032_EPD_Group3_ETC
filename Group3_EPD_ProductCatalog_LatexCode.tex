@@ -1,0 +1,357 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% =========================================================
+% SurakshaNet Product Catalogue - Overleaf source
+% Compile with pdfLaTeX. Upload this file and the images/
+% folder together to Overleaf.
+% =========================================================
+
+\usepackage[a4paper,margin=18mm,top=17mm,bottom=17mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\usepackage{eso-pic}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{multicol}
+\usepackage{setspace}
+\usetikzlibrary{calc,positioning,shapes.geometric}
+
+\definecolor{navy}{HTML}{203B65}
+\definecolor{greenepd}{HTML}{287A3B}
+\definecolor{palegreen}{HTML}{EAF2EA}
+\definecolor{midgray}{HTML}{666666}
+\definecolor{linegray}{HTML}{D7D7D7}
+
+\hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=6pt,topsep=3pt}
+
+% ---------- Reusable page styles ----------
+\fancypagestyle{catalogue}{
+  \fancyhf{}
+  \fancyfoot[L]{\small\thepage\quad EPD Product Catalogue 2026}
+  \fancyfoot[R]{\small Kalinga Institute of Industrial Technology}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+\fancypagestyle{product}{
+  \fancyhf{}
+  \fancyhead[L]{\small\bfseries SurakshaNet Smart Crowd Monitoring System}
+  \fancyhead[R]{\small\bfseries P03 \textbar\ Group 3}
+  \fancyfoot[L]{\small\thepage}
+  \fancyfoot[R]{\small EPD Product Catalogue 2026}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+\newcommand{\sectiongreen}[1]{%
+  \vspace{3pt}{\large\bfseries\color{greenepd}#1}\par
+  \vspace{2pt}\color{greenepd}\hrule height 0.7pt\color{black}\vspace{4pt}
+}
+\newcommand{\smallgreen}[1]{\textbf{\color{greenepd}#1}}
+\newcommand{\metric}[2]{%
+  \begin{minipage}[c]{0.23\linewidth}\centering
+  {\Large\bfseries\color{greenepd}#1}\\[-1pt]
+  {\scriptsize\bfseries #2}
+  \end{minipage}
+}
+\newcommand{\sdgtile}[3]{%
+  \begin{tikzpicture}[baseline=(T.base)]
+    \node[fill=#2,minimum width=2.55cm,minimum height=1.18cm,
+      text width=2.35cm,align=left,inner sep=5pt,text=white] (T)
+      {\Large\bfseries #1\\[-2pt]\scriptsize\bfseries #3};
+  \end{tikzpicture}
+}
+\newcommand{\specrow}[2]{#1 & #2\\\hline}
+
+\begin{document}
+
+% =========================================================
+% PAGE 1 - COVER
+% =========================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+  % Subtle circuit-style decorative traces
+  \foreach \y in {-11,-8,-5,-2,1,4,7,10} {
+    \draw[white,opacity=0.10,line width=0.7pt]
+      ([xshift=-1cm,yshift=\y cm]current page.center) -- ++(2.4,0)
+      -- ++(1.1,1.0) -- ++(2.0,0);
+    \draw[white,opacity=0.10] ([xshift=4.5cm,yshift=\y cm]current page.center) circle (1.5pt);
+  }
+\end{tikzpicture}
+
+\vspace*{1.2cm}
+{\color{white}\bfseries Kalinga Institute of Industrial Technology}\\
+{\color{white}\small Department of Electronics and Telecommunication Engineering}
+
+\vspace{2.2cm}
+\begin{center}
+{\color{white}\fontsize{32}{38}\selectfont\bfseries PRODUCT}\\[8pt]
+{\color{white}\fontsize{32}{38}\selectfont\bfseries CATALOGUE}\\[10pt]
+{\color{white}\small Electronic Product Development Lab}
+
+\vspace{2.1cm}
+{\color{white}\Large\bfseries SurakshaNet --- Edge-AI Smart Crowd \&\\
+Occupancy Monitoring System}
+
+\vspace{1.3cm}
+{\color{white}\bfseries Group 3}\\
+{\color{white}\bfseries Members:}\\
+{\color{white}Debarghya Samanta (Lead) -- 2404027}\\
+{\color{white}Debabrata Pattanaik -- 2404026}\\
+{\color{white}Esha Purakayastha -- 2404032}
+
+\vfill
+\begin{tikzpicture}
+\foreach \x/\c in {0/blue!70!cyan,1/teal,2/orange,3/violet,4/red!75!black,5/green!50!black,6/yellow!60!black,7/magenta}
+  \fill[\c] (\x*0.72,0) rectangle +(0.58,0.58);
+\end{tikzpicture}
+\end{center}
+\vspace{0.6cm}
+{\color{white}\small Electronic Product Development (Sessional) \textbar\ 2026 \textbar\ First edition}
+\newpage
+
+% =========================================================
+% PAGE 2 - PUBLICATION / DOCUMENT INFORMATION
+% =========================================================
+\thispagestyle{empty}
+\vspace*{14.2cm}
+{\bfseries Product Catalogue 2026}\\
+Electronic Product Development Lab\\
+Kalinga Institute of Industrial Technology\\
+Department of Electronics and Telecommunication\\
+Course: Electronic Product Development (Sessional)
+
+\vspace{5pt}
+\textbf{Edition:} First edition
+
+\textbf{Catalogue coordinator:} Prof. DK Rout
+
+\textbf{Document control:} The catalogue is assembled from independent product files, one per development group (folder). Each group is responsible for the technical correctness of its own datasheet; every figure quoted must be traceable to the group's Product Test Report.
+
+\textbf{Disclaimer.} The products in this catalogue are educational prototypes developed in a laboratory course. Specifications are provided for information and are not a commercial offer. They are not certified for commercial sale unless stated otherwise.
+
+\textbf{Layout and typesetting:} \LaTeX\ with the EPD catalogue package. Documentation structure follows the principles of IEC/IEEE 82079-1 (information for users) and ISO 9001 document control. \copyright\ 2026 Kalinga Institute of Industrial Technology. All rights reserved.
+\newpage
+
+% =========================================================
+% PAGE 3 - SDG INFORMATION
+% =========================================================
+\thispagestyle{catalogue}
+{\Huge\bfseries\color{navy} Sustainable Development Goals}
+
+In 2015 all United Nations member states adopted the \textbf{2030 Agenda for Sustainable Development} with 17 Sustainable Development Goals (SDGs) and 169 targets. Engineers design the products that make progress on these goals possible. In this laboratory course every product is therefore linked to the goals it serves.
+
+\vspace{5pt}
+\begin{center}
+\sdgtile{1}{red!85!black}{No Poverty}\hfill
+\sdgtile{2}{orange!80!black}{Zero Hunger}\hfill
+\sdgtile{3}{green!65!black}{Good Health and Well-being}\hfill
+\sdgtile{4}{red!75!black}{Quality Education}\hfill
+\sdgtile{5}{red!90!orange}{Gender Equality}\hfill
+\sdgtile{6}{cyan!70!blue}{Clean Water and Sanitation}
+
+\vspace{4pt}
+\sdgtile{7}{yellow!85!orange}{Affordable and Clean Energy}\hfill
+\sdgtile{8}{red!65!black}{Decent Work and Economic Growth}\hfill
+\sdgtile{9}{orange!80!red}{Industry, Innovation and Infrastructure}\hfill
+\sdgtile{10}{magenta!80!black}{Reduced Inequalities}\hfill
+\sdgtile{11}{orange!75!yellow}{Sustainable Cities and Communities}\hfill
+\sdgtile{12}{yellow!65!black}{Responsible Consumption and Production}
+
+\vspace{4pt}
+\sdgtile{13}{green!45!black}{Climate Action}\hfill
+\sdgtile{14}{cyan!70!blue}{Life Below Water}\hfill
+\sdgtile{15}{green!60!black}{Life on Land}\hfill
+\sdgtile{16}{blue!70!black}{Peace, Justice and Strong Institutions}\hfill
+\sdgtile{17}{blue!60!black}{Partnerships for the Goals}
+\end{center}
+
+\vspace{8pt}
+{\Large\bfseries\color{navy} How the link is made}
+\begin{enumerate}
+  \item \textbf{Goal and target.} A datasheet names one to three goals and, for each, a specific target (for example Target 6.4 on water-use efficiency), not only the goal as a whole.
+  \item \textbf{Contribution.} One sentence states what the product does and how that advances the target.
+  \item \textbf{Evidence.} The claim must be supported by the requirements and by measured results in the product's Test Report; the SDG link is part of the verified documentation set, not a slogan.
+  \item \textbf{Section level.} Every category section of this catalogue opens with the goals that its products share, and the SDG Index lists all products per goal.
+\end{enumerate}
+
+{\Large\bfseries\color{navy} Reading the SDG symbols}
+
+Small coloured squares with a number --- for example \textcolor{cyan!70!blue}{\rule{0.18cm}{0.18cm}}\textcolor{orange!80!red}{\rule{0.18cm}{0.18cm}}\textcolor{green!60!black}{\rule{0.18cm}{0.18cm}} --- appear next to products in the Product Selection Guide and in the section pages. They use the official goal colours. The tiles are simplified number tiles, not the official SDG icons; the official icons and the full wording of goals and targets are available from the United Nations and are subject to the UN usage guidelines.
+
+\url{https://sdgs.un.org}
+\newpage
+
+% =========================================================
+% PAGE 4 - PRODUCT OVERVIEW
+% =========================================================
+\thispagestyle{product}
+\begin{tcolorbox}[colback=greenepd,colframe=greenepd,boxrule=0pt,arc=0pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt]
+\color{white}\small\bfseries IOT \& PUBLIC SAFETY \hfill P03 \textbar\ Group 3
+\end{tcolorbox}
+
+{\LARGE\bfseries\color{greenepd} SurakshaNet Smart Crowd Monitoring System}
+
+\vspace{8pt}
+\begin{center}
+    \includegraphics[width=0.5\linewidth]{Screenshot 2026-11-24 205208.png}
+\end{center}
+\vspace{4pt}
+
+\begin{tcolorbox}[colback=palegreen,colframe=palegreen,boxrule=0pt,arc=2pt]
+\centering
+\metric{94.5\%}{Accuracy}\hfill
+\metric{42.4 ms}{Latency}\hfill
+\metric{1.31 W}{Active Power}\hfill
+\metric{5V DC}{Supply Input}
+\end{tcolorbox}
+
+\sectiongreen{Overview}
+A dual-ESP32 edge-AI vision monitor that tracks real-time indoor crowd density using OV5640 image capture and YOLOv11n inference. It triggers instant tri-color RGB safety alerts and HTTP web telemetry without cloud dependency.
+
+\vspace{3pt}
+\begin{minipage}[t]{0.48\linewidth}
+\smallgreen{Key features}
+\begin{itemize}[label=\textcolor{greenepd}{\checkmark}]
+  \item Real-time edge-AI person counting
+  \item 3-tier RGB visual crowd alerts
+  \item Local Wi-Fi HTTP web dashboard
+  \item Privacy-first, zero video storage
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\smallgreen{Applications}
+\begin{itemize}[label=\textcolor{greenepd}{\checkmark}]
+  \item Classrooms, labs, and auditoriums
+  \item Offices, retail stores, and waiting lobbies
+  \item Smart campus safety and occupancy automation
+\end{itemize}
+\end{minipage}
+
+\sectiongreen{Contribution to the UN Sustainable Development Goals}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.0cm}X}
+\cellcolor{orange!80!red}\color{white}\Large\bfseries 11 &
+\textbf{\color{orange!80!red}Sustainable Cities and Communities (Target 11.7)}\\
+& Enhances safety and spatial accessibility in shared indoor spaces through real-time crowd-density alerts.\\[3pt]
+\cellcolor{orange!80!red}\color{white}\Large\bfseries 9 &
+\textbf{\color{orange!80!red}Industry, Innovation and Infrastructure (Target 9.4)}\\
+& Retrofits existing classrooms and public buildings with low-power (1.31 W) edge-AI occupancy monitoring infrastructure.\\[3pt]
+\cellcolor{yellow!65!black}\color{white}\Large\bfseries 12 &
+\textbf{\color{yellow!65!black}Responsible Consumption and Production (Target 12.5)}\\
+& Uses a modular socketed PCB with 100\% active COTS components (MTTR = 4.10 min) to extend service life and reduce e-waste.
+\end{tabularx}
+\newpage
+
+% =========================================================
+% PAGE 5 - TECHNICAL SPECIFICATIONS
+% =========================================================
+\thispagestyle{product}
+\begin{tcolorbox}[colback=greenepd,colframe=greenepd,boxrule=0pt,arc=0pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt]
+\color{white}\small\bfseries SurakshaNet Smart Crowd Monitoring System \hfill P03 \textbar\ Group 3
+\end{tcolorbox}
+
+\sectiongreen{Technical specifications}
+\rowcolors{2}{white}{gray!7}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.30\linewidth}X}
+\rowcolor{palegreen}\multicolumn{2}{l}{\smallgreen{Electrical}}\\
+\specrow{Supply Input}{5 V DC (USB-C / regulated adapter)}
+\specrow{Active Power}{1.31 W (typical)}
+\specrow{Alert output}{5 mm tri-color RGB LED (3.3 V GPIO via 220 $\Omega$)}
+\rowcolor{palegreen}\multicolumn{2}{l}{\smallgreen{Function \& performance}}\\
+\specrow{AI inference}{YOLOv11n (416$\times$416), 94.5\% accuracy, 42.4 ms latency}
+\specrow{Wireless}{Wi-Fi 802.11 b/g/n (2.4 GHz), HTTP/1.1 REST \& MJPEG}
+\specrow{Sensors}{OV5640 5-MP CMOS camera (ESP32-CAM)}
+\rowcolor{palegreen}\multicolumn{2}{l}{\smallgreen{Mechanical \& environment}}\\
+\specrow{Dimensions}{95 $\times$ 70 $\times$ 38 mm enclosure (85 $\times$ 60 mm 2-layer PCB)}
+\specrow{Mounting}{Wall-mount / desktop bracket (PH1 screw access)}
+\specrow{Operating temperature}{0 to +45 $^\circ$C}
+\end{tabularx}
+
+\sectiongreen{System block diagram}
+\begin{center}
+    \includegraphics[width=0.95\linewidth]{Screenshot 2026-11-24 205716.png}
+\end{center}
+
+\vspace{2pt}
+\begin{minipage}[t]{0.57\linewidth}
+\sectiongreen{Ordering information}
+\small
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.25\linewidth}X r}
+SN-300 & SurakshaNet Edge-AI Crowd Monitor & on request\\
+SN-300-CAM & Replacement OV5640 camera sensor module & on request\\
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}
+\sectiongreen{Standards \& verification}
+\small
+\begin{tcolorbox}[colback=palegreen,colframe=palegreen,boxrule=0pt,arc=1pt]
+IEC 62368-1 \hfill IPC-2221B (PCB)\\
+IEC 82079-1 (instructions)
+\end{tcolorbox}
+\textbf{Verification status}\\
+\begin{tikzpicture}
+\fill[gray!20] (0,0) rectangle (4.0,0.16);
+\fill[greenepd] (0,0) rectangle (4.0,0.16);
+\end{tikzpicture}\\[-2pt]
+\scriptsize 14 / 14 requirements verified in the test report (100\%)
+\end{minipage}
+
+\vspace{7pt}
+\begin{tcolorbox}[colback=gray!8,colframe=gray!20,boxrule=0.5pt,arc=2pt]
+\begin{minipage}[t]{0.49\linewidth}
+\smallgreen{Development team}\\
+Debarghya Samanta \hfill 2404027\\
+Esha Purakayastha \hfill 2404032\\
+Debabrata Pattanaik \hfill 2404026
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}
+\smallgreen{Contact \& documents}\\
+Faculty: Prof. D.K. Rout\\
+RSD EPD/RSD/26/03 \textbar\ PDR EPD/PDR/26/03\\
+PTR EPD/PTR/26/03 \textbar\ UM EPD/UM/26/03\\
+Team Lead contact: 6289441188
+\end{minipage}\hfill
+\begin{minipage}[c]{0.08\linewidth}
+\end{minipage}
+\end{tcolorbox}
+\newpage
+
+% =========================================================
+% PAGE 6 - BACK COVER
+% =========================================================
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.south west) rectangle (current page.north east);
+\end{tikzpicture}
+\vspace*{8.8cm}
+\begin{center}
+{\color{white}\LARGE\bfseries Product Catalogue}\\[8pt]
+{\color{white}\large Department of Electronics and\\
+Telecommunication Engineering}\\[5pt]
+{\color{white}\small Kalinga Institute of Industrial Technology}\\[8pt]
+{\color{white}2026}
+\end{center}
+
+\end{document}
