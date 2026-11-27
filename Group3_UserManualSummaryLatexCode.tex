@@ -1,0 +1,219 @@
+% =====================================================================
+%  QUICK START GUIDE (SHORT USER MANUAL, ONE PAGE) — LaTeX TEMPLATE
+%  Course : Electronic Product Development (Sessional) — Lab
+%  Follows: IEC/IEEE 82079-1 (instructions for use: task-oriented,
+%           safety information first, plain language),
+%           ISO 7010 / IEC 60417 style safety & equipment symbols,
+%           ANSI Z535.6 / ISO 3864 signal-word conventions.
+%
+%  RULES FOR THIS PAGE
+%  * It MUST stay on ONE A4 page (check: pdfinfo shows "Pages: 1").
+%  * Maximum 4 set-up steps; one action per step; verb first.
+%  * Replace every <ANGLE-BRACKET> text; replace the sketch drawings
+%    (TikZ) with your own product illustrations if you have them.
+%  * Full details (operation, maintenance, disposal) belong in the
+%    Full User Manual — refer to it, do not repeat it here.
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=8mm,bottom=8mm,left=9mm,right=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx,array,enumitem,qrcode}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\definecolor{NavyBlue}{RGB}{31,56,100}
+\definecolor{LightBlue}{RGB}{220,230,241}
+\definecolor{WarnYellow}{RGB}{255,204,0}
+\newcommand{\ph}[1]{\textless #1\textgreater}
+
+% ---------- DOCUMENT FIELDS ----------
+\newcommand{\ProductName}{\ph{Product Name}}
+\newcommand{\ModelNo}{\ph{1}}
+\newcommand{\DocNo}{EPD/QSG/\ph{Batch-Year : 2024-28}/\ph{Group-No : 3}}
+\newcommand{\DocRev}{1.0}
+
+% ---------- SYMBOLS (drawn, ISO 7010-style) ----------
+\newcommand{\warnsym}[1][0.55cm]{\begin{tikzpicture}[baseline=-0.1ex]
+ \fill[WarnYellow,draw=black,line width=0.6pt,rounded corners=1pt] (0,0)--(#1,0)--(#1/2,#1*0.87)--cycle;
+ \node[font=\bfseries\scriptsize] at (#1/2,#1*0.3) {!};\end{tikzpicture}}
+\newcommand{\elecsym}[1][0.55cm]{\begin{tikzpicture}[baseline=-0.1ex]
+ \fill[WarnYellow,draw=black,line width=0.6pt,rounded corners=1pt] (0,0)--(#1,0)--(#1/2,#1*0.87)--cycle;
+ \fill[black] (#1*0.55,#1*0.68)--(#1*0.33,#1*0.34)--(#1*0.48,#1*0.34)--(#1*0.40,#1*0.12)--(#1*0.68,#1*0.45)--(#1*0.52,#1*0.45)--cycle;
+ \end{tikzpicture}}
+\newcommand{\weeesym}[1][0.5cm]{\begin{tikzpicture}[baseline=0pt,scale=#1/0.5cm]
+ \draw[line width=0.6pt] (0.1,0.05) rectangle (0.4,0.32);\draw[line width=0.6pt] (0.05,0.32)--(0.45,0.32);
+ \draw[line width=0.6pt] (0.2,0.32) arc(180:0:0.05);
+ \draw[line width=0.8pt,red] (0,0)--(0.5,0.5);\draw[line width=0.8pt,red] (0,0.5)--(0.5,0);
+ \fill (0,-0.12) rectangle (0.5,-0.04);\end{tikzpicture}}
+\newcommand{\stepno}[1]{\tikz[baseline=-0.6ex]\node[circle,fill=NavyBlue,text=white,inner sep=1.6pt,font=\bfseries\small]{#1};}
+\newcommand{\callout}[1]{\tikz[baseline=-0.6ex]\node[circle,draw=NavyBlue,fill=white,text=NavyBlue,inner sep=1pt,font=\bfseries\scriptsize]{#1};}
+\newcommand{\led}[1]{\tikz[baseline=-0.5ex]\fill[#1,draw=black!60,line width=0.3pt] (0,0) circle (0.11cm);}
+
+
+% ---------- SECTION HEADING BOX ----------
+\newtcolorbox{qbox}[2][]{enhanced,colback=white,colframe=NavyBlue,boxrule=0.6pt,arc=2pt,
+  fonttitle=\bfseries\small,title={#2},coltitle=white,colbacktitle=NavyBlue,
+  left=3pt,right=3pt,top=2pt,bottom=2pt,boxsep=1pt,toptitle=1pt,bottomtitle=1pt,#1}
+
+
+\begin{document}
+\renewcommand{\baselinestretch}{1.08}\small
+% ================= HEADER BAND =================
+\begin{tcolorbox}[enhanced,colback=NavyBlue,colframe=NavyBlue,arc=3pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+{\color{white}\begin{tabularx}{\linewidth}{@{}X r@{}}
+{\large\bfseries SurakshaNet\ --- Quick Start Guide} & {\footnotesize Model \ModelNo\ $|$ \DocNo\ Rev \DocRev}\\
+{\footnotesize Read the \textbf{Safety Essentials} below before first use. Full details: see the \emph{Full User Manual}.} & {\footnotesize English}
+\end{tabularx}}
+\end{tcolorbox}
+\vspace{-3pt}
+
+% ================= ROW 1 =================
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{qbox}{Package Contents}
+\renewcommand{\arraystretch}{1.25}
+\index{package contents}\index{inventory}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+$\square$ SurakshaNet unit & $\square$ 5\,V DC power adapter (2\,A)\\
+$\square$ Micro-USB power cable (1.5\,m) & $\square$ OV5640 Camera module\\
+$\square$ Wall mounting kit (screws \& plugs) & $\square$ Quick start guide + warranty card\\
+\end{tabularx}
+\end{qbox}
+
+\vspace{2pt}
+\begin{qbox}{B \ \ Know your product}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,font=\scriptsize]
+ % body
+ \draw[fill=black!8,draw=black!70,line width=0.8pt,rounded corners=6pt] (0,0) rectangle (6,3.2);
+ % display
+ \draw[fill=cyan!10,draw=black!70,rounded corners=2pt] (0.4,1.2) rectangle (3.2,2.8);
+\node at (1.8,2.0) {
+    \includegraphics[width=10cm,height=2.5cm,keepaspectratio]
+    {finalproduct.jpeg}
+}; % LEDs
+ \fill[green!60!black] (4.0,2.5) circle (0.15);\fill[orange] (4.5,2.5) circle (0.15);\fill[red!80!black] (5.0,2.5) circle (0.15);
+ % button
+ \draw[fill=white,draw=black!70,line width=0.8pt] (4.5,1.5) circle (0.38);
+ \draw[line width=0.8pt] (4.5,1.35)--(4.5,1.65);\draw[line width=0.8pt] (4.32,1.42) arc(210:-30:0.2);
+ % ports
+ \draw[fill=black!30] (0.6,-0.18) rectangle (1.4,0.0);\draw[fill=black!30] (1.8,-0.18) rectangle (2.6,0.0);
+ % antenna
+ \draw[line width=1.2pt,black!60] (5.6,3.2)--(5.6,3.9);
+ % callouts
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c1) at (1.8,3.7) {1}; \draw[NavyBlue] (c1)--(1.8,2.8);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c2) at (4.5,3.7) {2}; \draw[NavyBlue] (c2)--(4.5,2.7);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c3) at (4.5,0.45) {3}; \draw[NavyBlue] (c3)--(4.5,1.1);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c4) at (1.0,-0.75) {4}; \draw[NavyBlue] (c4)--(1.0,-0.2);
+ \node[circle,draw=NavyBlue,fill=white,inner sep=1pt,text=NavyBlue,font=\bfseries\scriptsize] (c5) at (2.2,-0.75) {5}; \draw[NavyBlue] (c5)--(2.2,-0.2);
+\end{tikzpicture}\\[-1pt]
+{\scriptsize\textbf{Front view} \ph{replace with your product sketch/photo}}
+\end{center}
+\vspace{-4pt}
+{\scriptsize \callout{1} Display \ \callout{2} Status LEDs \ \callout{3} Power button \ \callout{4} \ph{Power port} \ \callout{5} \ph{Sensor port} \ 
+\end{qbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{qbox}{C \ \ Set up in 4 steps}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\centering\arraybackslash}m{0.55cm} >{\raggedright\arraybackslash}m{\dimexpr\linewidth-3.2cm\relax} >{\centering\arraybackslash}m{2.2cm}@{}}
+\stepno{1} & \textbf{Connect power.} Connect the recommended power adapter to the system's power input and switch on the supply. &
+\begin{tikzpicture}[scale=0.55]
+\draw[rounded corners=2pt,fill=black!8] (0,0) rectangle (1.6,1);
+\draw[fill=black!30] (0.4,-0.15) rectangle (1.0,0);
+\draw[line width=1.2pt,black!70] (0.7,-0.15)--(0.7,-0.7)--(2.2,-0.7);
+\draw[fill=black!70] (2.2,-0.85) rectangle (2.6,-0.55);
+\end{tikzpicture}\\[20pt]
+
+\stepno{2} & \textbf{Power on.} Switch on the power supply and allow the ESP32 and ESP32-CAM to initialize. Check the status LEDs during startup. &
+\begin{tikzpicture}[scale=0.55]
+\draw[rounded corners=2pt,fill=black!8] (0,0) rectangle (1.8,1);
+\draw[fill=black!30] (0.2,0.2) rectangle (1.6,0.8);
+\fill[green!60!black] (1.3,0.5) circle (0.12);
+\draw[fill=black!50] (0.4,0.35) rectangle (0.9,0.65);
+\end{tikzpicture}\\[20pt]
+
+\stepno{3} & \textbf{Connect to Wi-Fi.} Connect the ESP32-based system to the configured Wi-Fi network. If configuration mode is enabled, connect to the device hotspot and open its configuration page. &
+\begin{tikzpicture}[scale=0.55]
+\draw[rounded corners=3pt,fill=black!8] (0,0) rectangle (0.8,1.4);
+\draw[fill=white] (0.1,0.25) rectangle (0.7,1.15);
+\foreach \r in {0.5,0.8,1.1}
+{\draw[NavyBlue,line width=0.7pt] (1.0,0.7)+(-40:\r) arc(-40:40:\r);}
+\draw[rounded corners=2pt,fill=black!8] (2.2,0.2) rectangle (3.2,1.0);
+\end{tikzpicture}\\[20pt]
+
+\stepno{4} & \textbf{Start monitoring.} Ensure the camera is correctly positioned. Verify the crowd count and corresponding LED indication to confirm that the system is functioning properly. &
+\begin{tikzpicture}[scale=0.55]
+\draw[rounded corners=2pt,fill=black!8] (0,0) rectangle (2.2,1.2);
+\draw[fill=black!30] (0.3,0.25) rectangle (1.9,0.95);
+\draw[fill=black!60] (1.1,0.6) circle (0.22);
+\fill[red] (0.5,0.6) circle (0.09);
+\fill[yellow] (0.8,0.6) circle (0.09);
+\fill[red] (1.5,0.6) circle (0.09);
+\end{tikzpicture}\\[20pt] &
+\begin{tikzpicture}[scale=0.55]\draw[fill=green!50!black,draw=none] (0.7,0.7) circle (0.6);\draw[white,line width=1.6pt] (0.4,0.7)--(0.65,0.45)--(1.05,0.95);\end{tikzpicture}\\
+\end{tabular}
+\end{qbox}
+\vspace{4pt}
+\begin{qbox}{G \ \ Tips for best results}
+\begin{itemize}[leftmargin=10pt,itemsep=1pt,topsep=1pt,parsep=0pt]
+\item Place the unit \ph{away from heat sources, direct sunlight and moisture}, with at least \ph{5\,cm} free space around it for ventilation.
+\item Keep the ESP32 antenna upright and away from metal objects or electronic interference sources for better Wi-Fi connectivity.
+\item Clean the enclosure and camera lens with a dry, soft cloth only; switch off and unplug the power supply first.
+\item Periodically inspect the Vero board, solder joints and wiring for loose connections, dust accumulation or damage.
+\item Keep the firmware and crowd-monitoring software up to date; refer to the \emph{Maintenance} section of the Full User Manual.
+\end{itemize}
+\end{qbox}
+\end{minipage}
+
+\vspace{10pt}
+% ================= ROW 2 =================
+\begin{minipage}[t]{0.315\linewidth}\vspace{0pt}
+\begin{qbox}{D \ \ Status LEDs}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\led{green} & Steady: Low Crowd Density (0--50 people)\\
+\led{yellow} & Steady: Medium Crowd Density (51--150 people)\\
+\led{red} & Steady: High Crowd Density (Above 150 people)\\
+\led{white} & LED OFF: System Inactive\\
+\end{tabularx}
+\end{qbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.365\linewidth}\vspace{0pt}
+\begin{qbox}[colframe=red!70!black,colbacktitle=red!70!black]{E \ \ Safety essentials}
+\begin{tabularx}{\linewidth}{@{}c X@{}}
+\warnsym & Read the Full User Manual before use. Use only the recommended power adapter.\\[2pt]
+\elecsym & Do not touch exposed wires, solder joints or live connections while powered.\\[2pt]
+\warnsym & Ensure all Vero board connections are properly soldered and insulated to prevent short circuits.\\[2pt]
+\warnsym & Operating range: \ph{0--40}\,\textdegree C, \ph{max 85}\% RH, indoors only. Keep away from water and moisture.\\[2pt]
+\warnsym & Disconnect the power supply before modifying, soldering or troubleshooting circuit connections.\\[2pt]
+\weeesym & Do not dispose of electronic components in household waste --- return them to an authorised e-waste collection point.\\
+\end{tabularx}
+\end{qbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.285\linewidth}\vspace{0pt}
+\begin{qbox}{F \ \ Help \& support}
+\begin{tabularx}{\linewidth}{@{}X c@{}}
+\raggedright\scriptsize \newline
+\scriptsize Email: \ph{2404027@kiit.ac.in}\newline Classroom: \ph{School of Electronics., Room-CLA-, Phone-6289441188}\newline
+\scriptsize Factory reset: hold \callout{3} for 10~s. &
+\end{tabularx}
+\end{qbox}
+\end{minipage}
+
+\vfill
+% ================= FOOTER =================
+\begin{tcolorbox}[enhanced,colback=LightBlue,colframe=LightBlue,arc=2pt,left=4pt,right=4pt,top=1pt,bottom=1pt]
+\scriptsize \textbf{Compliance:} \ph{marks and standards, e.g.\ RoHS, BIS/CE as applicable}\hfill
+\textbf{Manufacturer:} \ph{Institute / Department, address}\hfill
+\DocNo\ Rev \DocRev\ \textbar\ \ph{Month Year}
+\end{tcolorbox}
+\end{document}
